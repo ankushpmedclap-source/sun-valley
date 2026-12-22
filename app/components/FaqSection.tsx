@@ -1,8 +1,4 @@
-"use client";
-
-import { useState } from "react";
 import SectionHeading from "./SectionHeading";
-import GoalOptions from "./GoalOptions";
 
 const FAQS = [
   {
@@ -33,8 +29,6 @@ const FAQS = [
 ];
 
 export default function FaqSection() {
-  const [selectedGoal, setSelectedGoal] = useState("20–50 lbs");
-
   return (
     <section className="faqs" id="faq">
       <div className="wrap">
@@ -57,40 +51,11 @@ export default function FaqSection() {
             </a>
           </div>
 
-          <aside className="cta-card rv">
-            <svg className="mini" viewBox="0 0 300 160" aria-hidden="true">
-              <path
-                d="M20 150 A130 130 0 0 1 280 150"
-                fill="none"
-                stroke="rgba(255,255,255,.25)"
-                strokeWidth="2"
-              />
-              <path
-                d="M20 150 A130 130 0 0 1 230 60"
-                fill="none"
-                stroke="#fff"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-              <circle cx="230" cy="60" r="12" fill="rgba(255,255,255,.3)" />
-              <circle cx="230" cy="60" r="5" fill="#fff" />
-            </svg>
-            <h3>
-              Your journey
-              <br />
-              starts with you.
-            </h3>
-            <span className="goal-q">How much would you like to lose?</span>
-            <GoalOptions className="opts" value={selectedGoal} onChange={setSelectedGoal} />
-            <a href="#" className="btn btn-ink">
-              See if I&apos;m eligible →
-            </a>
-            <div className="cta-trust">
-              <span>Licensed providers</span>
-              <span>Ships nationwide</span>
-              <span>No insurance</span>
-            </div>
-          </aside>
+          <div
+            className="faq-photo rv"
+            role="img"
+            aria-label="A woman enjoying an active, healthy day"
+          />
         </div>
       </div>
     </section>

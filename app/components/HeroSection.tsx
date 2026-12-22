@@ -162,7 +162,6 @@ export default function HeroSection() {
               <br />
               behind your plan
             </h2>
-            <span className="t-arrow">↗</span>
           </a>
 
           <a
@@ -187,7 +186,6 @@ export default function HeroSection() {
             </div>
             <div className="chk-foot">
               <span>5–15 min · 100% online</span>
-              <span className="go">→</span>
             </div>
           </a>
         </div>

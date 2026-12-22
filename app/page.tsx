@@ -21,12 +21,12 @@ export default function Home() {
         <HeroSection />
         <TrustBar />
         <WillpowerSection />
-        <TreatmentPanel />
-        <HowItWorksSection />
-        <DoctorsSection />
-        <HolidayOfferSection />
-        <ReviewsSection />
         <BmiSection />
+        <HowItWorksSection />
+        <TreatmentPanel />
+        <HolidayOfferSection />
+        <DoctorsSection />
+        <ReviewsSection />
         <FaqSection />
       </main>
       <Footer />
