@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import SectionHeading from "./SectionHeading";
 
 const STEPS = [
   {
@@ -84,11 +85,7 @@ export default function HowItWorksSection() {
       <div className="wrap">
         <div className="hx-grid">
           <div className="hx-left">
-            <h2 className="rv">
-              Three steps.
-              <br />
-              <span>Zero waiting rooms.</span>
-            </h2>
+            <SectionHeading align="left" title="Three steps." accent="Zero waiting rooms." />
             <ol
               className="hx-steps"
               id="hxSteps"

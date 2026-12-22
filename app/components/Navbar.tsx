@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import NavLinks from "./NavLinks";
 import SidebarMenu from "./SidebarMenu";
 
 const MENU_ID = "site-menu";
@@ -13,8 +14,17 @@ export default function Navbar() {
   return (
     <>
       <div className="announce">
-        Doctor visits now available in all 50 states{" "}
-        <a href="#">Start now →</a>
+        <div className="wrap">
+          <p>Doctor visits now available in all 50 states</p>
+          <div className="announce-ctas">
+            <a href="mailto:info@ongoweightloss.com" className="btn btn-outline">
+              Contact us
+            </a>
+            <a href="#" className="btn btn-ink">
+              Start now <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
       </div>
 
       <nav>
@@ -27,17 +37,8 @@ export default function Navbar() {
               height={64}
             />
           </a>
+          <NavLinks />
           <div className="nav-r">
-            <a href="#" className="hide-m">
-              Log in
-            </a>
-            <a
-              href="#"
-              className="btn btn-ink"
-              style={{ padding: "10px 16px", fontSize: "13px" }}
-            >
-              Get started
-            </a>
             <button
               type="button"
               className="burger"

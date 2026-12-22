@@ -71,7 +71,7 @@ export default function Footer() {
           <a href="#how">How it works</a>
           <a href="#">Am I eligible?</a>
           <a href="#doctors">Our doctors</a>
-          <a href="#pricing">Pricing</a>
+          <a href="#plans">Pricing</a>
           <a href="#">Locations</a>
           <a href="#">Blog</a>
         </div>

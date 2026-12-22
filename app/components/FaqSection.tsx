@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import SectionHeading from "./SectionHeading";
+import GoalOptions from "./GoalOptions";
 
 const FAQS = [
   {
@@ -30,8 +32,6 @@ const FAQS = [
   },
 ];
 
-const GOAL_OPTIONS = ["10–20 lbs", "20–50 lbs", "50+ lbs", "Not sure"];
-
 export default function FaqSection() {
   const [selectedGoal, setSelectedGoal] = useState("20–50 lbs");
 
@@ -40,19 +40,7 @@ export default function FaqSection() {
       <div className="wrap">
         <div className="faq-grid">
           <div className="rv">
-            <h2
-              style={{
-                fontSize: "clamp(34px,4.6vw,58px)",
-                fontWeight: 500,
-                letterSpacing: "-.045em",
-                lineHeight: 1,
-                marginBottom: "34px",
-              }}
-            >
-              Questions,
-              <br />
-              <span style={{ color: "var(--muted)" }}>answered honestly.</span>
-            </h2>
+            <SectionHeading align="left" title="Questions," accent="answered honestly." />
             <div className="acc">
               {FAQS.map((item) => (
                 <details key={item.q} open={item.open}>
@@ -93,18 +81,7 @@ export default function FaqSection() {
               starts with you.
             </h3>
             <span className="goal-q">How much would you like to lose?</span>
-            <div className="opts">
-              {GOAL_OPTIONS.map((opt) => (
-                <button
-                  key={opt}
-                  type="button"
-                  className={`opt${selectedGoal === opt ? " on" : ""}`}
-                  onClick={() => setSelectedGoal(opt)}
-                >
-                  {opt}
-                </button>
-              ))}
-            </div>
+            <GoalOptions className="opts" value={selectedGoal} onChange={setSelectedGoal} />
             <a href="#" className="btn btn-ink">
               See if I&apos;m eligible →
             </a>

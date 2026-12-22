@@ -579,9 +579,8 @@ export default function HolidayOfferSection() {
       <div className="wrap">
         <div className="xm-head rv">
           <span className="xm-tag">✦ Holiday offer · Limited time</span>
-          <h2>
+          <h2 className="sec-title">
             This Christmas,
-            <br />
             <span>give yourself a head start.</span>
           </h2>
           <p className="xm-sub">

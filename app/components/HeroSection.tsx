@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import GoalOptions from "./GoalOptions";
 
 const ROTATING_PHRASES = [
   "doctor-led.",
@@ -17,7 +18,6 @@ const ELIGIBILITY_QUESTIONS = [
   "Ready for your doctor visit",
 ];
 
-const GOAL_OPTIONS = ["10–20 lbs", "20–50 lbs", "50+ lbs", "Not sure"];
 
 export default function HeroSection() {
   const rotRef = useRef<HTMLSpanElement>(null);
@@ -199,19 +199,8 @@ export default function HeroSection() {
           }}
         >
           <span className="goal-q">How much would you like to lose?</span>
-          <div className="goal-opts" role="radiogroup">
-            {GOAL_OPTIONS.map((opt) => (
-              <button
-                key={opt}
-                type="button"
-                className={`opt${selectedGoal === opt ? " on" : ""}`}
-                onClick={() => setSelectedGoal(opt)}
-              >
-                {opt}
-              </button>
-            ))}
-          </div>
-          <a href="#" className="btn btn-orange goal-go">
+          <GoalOptions className="goal-opts" value={selectedGoal} onChange={setSelectedGoal} />
+          <a href="#" className="btn btn-ink goal-go">
             Check eligibility →
           </a>
         </form>

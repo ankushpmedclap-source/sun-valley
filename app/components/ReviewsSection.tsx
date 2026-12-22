@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import SectionHeading from "./SectionHeading";
 
 const REVIEWS = [
   {
@@ -159,13 +160,7 @@ export default function ReviewsSection() {
       id="stories"
       ref={secRef}
     >
-      <div className="rvw-head rv">
-        <h2>
-          Real patients.
-          <br />
-          Real stories.
-        </h2>
-      </div>
+      <SectionHeading title="Real patients." accent="Real stories." />
       <div
         className="rvw-stage rv"
         id="rvw"

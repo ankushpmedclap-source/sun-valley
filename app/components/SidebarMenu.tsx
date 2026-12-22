@@ -7,9 +7,8 @@ const LINKS = [
   { n: "01", label: "How it works", href: "#how" },
   { n: "02", label: "Medications", href: "#plans" },
   { n: "03", label: "Our doctors", href: "#doctors" },
-  { n: "04", label: "Pricing", href: "#pricing" },
-  { n: "05", label: "Patient stories", href: "#stories" },
-  { n: "06", label: "FAQ", href: "#faq" },
+  { n: "04", label: "Patient stories", href: "#stories" },
+  { n: "05", label: "FAQ", href: "#faq" },
 ];
 
 const MEDS = [
@@ -161,7 +160,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
 
         <div className="sb-meds">
           {MEDS.map((m) => (
-            <a key={m.name} href="#pricing" className="sb-med" onClick={onLinkClick}>
+            <a key={m.name} href="#plans" className="sb-med" onClick={onLinkClick}>
               <img src={m.img} alt="" />
               <span>
                 <b>{m.name}</b>
@@ -190,7 +189,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
         <div className="sb-bottom">
           <div className="sb-btns">
             <a href="#" className="sb-login" onClick={onClose}>Log in</a>
-            <a href="#pricing" className="sb-elig" onClick={onLinkClick}>
+            <a href="#plans" className="sb-elig" onClick={onLinkClick}>
               See if I&apos;m eligible <span aria-hidden="true">→</span>
             </a>
           </div>
