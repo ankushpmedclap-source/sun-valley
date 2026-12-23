@@ -3,8 +3,11 @@
 import { useCallback, useRef, useState } from "react";
 import NavLinks from "./NavLinks";
 import SidebarMenu from "./SidebarMenu";
+import { ONBOARD_URL } from "../lib/onboard";
 
 const MENU_ID = "site-menu";
+// Sidebar menu is hidden for now; set to true to bring back the Menu button
+const SHOW_MENU = false;
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -16,14 +19,33 @@ export default function Navbar() {
       <div className="announce">
         <div className="wrap">
           <p>Doctor visits now available in all 50 states</p>
-          <div className="announce-ctas">
-            <a href="mailto:info@ongoweightloss.com" className="btn btn-outline">
-              Contact us
-            </a>
-            <a href="#" className="btn btn-ink">
-              Start now <span aria-hidden="true">→</span>
-            </a>
-          </div>
+          <ul className="announce-contact">
+            <li>
+              <a href="tel:+18886555267">
+                <span className="ac-ico" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
+                  </svg>
+                </span>
+                <span className="ac-text">
+                  <span className="ac-label">Call us at:</span> <b>+1 (888) 655-5267</b>
+                </span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@ongoweightloss.com">
+                <span className="ac-ico" aria-hidden="true">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="2" y="4" width="20" height="16" rx="3" />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                </span>
+                <span className="ac-text">
+                  <span className="ac-label">Email us at:</span> <b>info@ongoweightloss.com</b>
+                </span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 
@@ -39,27 +61,38 @@ export default function Navbar() {
           </a>
           <NavLinks />
           <div className="nav-r">
-            <button
-              type="button"
-              className="burger"
-              ref={burgerRef}
-              aria-label="Menu"
-              aria-expanded={open}
-              aria-controls={MENU_ID}
-              aria-haspopup="dialog"
-              onClick={() => setOpen(true)}
-            >
-              <span className="burger-t">Menu</span>
-              <span className="burger-i" aria-hidden="true">
-                <i />
-                <i />
-              </span>
-            </button>
+            {/* Swap these hrefs for the real login and signup routes once they exist */}
+            <a href="#" className="btn btn-outline">
+              Log in
+            </a>
+            <a href={ONBOARD_URL} className="btn btn-ink">
+              Get started <span aria-hidden="true">→</span>
+            </a>
+            {SHOW_MENU && (
+              <button
+                type="button"
+                className="burger"
+                ref={burgerRef}
+                aria-label="Menu"
+                aria-expanded={open}
+                aria-controls={MENU_ID}
+                aria-haspopup="dialog"
+                onClick={() => setOpen(true)}
+              >
+                <span className="burger-t">Menu</span>
+                <span className="burger-i" aria-hidden="true">
+                  <i />
+                  <i />
+                </span>
+              </button>
+            )}
           </div>
         </div>
       </nav>
 
-      <SidebarMenu id={MENU_ID} open={open} onClose={close} returnFocusRef={burgerRef} />
+      {SHOW_MENU && (
+        <SidebarMenu id={MENU_ID} open={open} onClose={close} returnFocusRef={burgerRef} />
+      )}
     </>
   );
 }

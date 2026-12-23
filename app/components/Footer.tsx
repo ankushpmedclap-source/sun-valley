@@ -1,3 +1,4 @@
+import { ONBOARD_URL } from "../lib/onboard";
 export default function Footer() {
   return (
     <footer>
@@ -69,7 +70,7 @@ export default function Footer() {
         <div className="f-col">
           <h4>For you</h4>
           <a href="#how">How it works</a>
-          <a href="#">Am I eligible?</a>
+          <a href={ONBOARD_URL}>Am I eligible?</a>
           <a href="#doctors">Our doctors</a>
           <a href="#plans">Pricing</a>
           <a href="#">Locations</a>

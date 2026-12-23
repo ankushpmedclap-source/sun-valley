@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import GoalOptions from "./GoalOptions";
+import { ONBOARD_URL } from "../lib/onboard";
 
 const ROTATING_PHRASES = [
   "doctor-led.",
@@ -131,7 +132,7 @@ export default function HeroSection() {
         </div>
 
         <div className="bento rv">
-          <a href="#" className="tile t-main">
+          <a href={ONBOARD_URL} className="tile t-main">
             <div
               className="ph"
               style={
@@ -165,7 +166,7 @@ export default function HeroSection() {
           </a>
 
           <a
-            href="#"
+            href={ONBOARD_URL}
             className="t-stat t-check"
             aria-label="Check if you're eligible"
           >
@@ -198,7 +199,7 @@ export default function HeroSection() {
         >
           <span className="goal-q">How much would you like to lose?</span>
           <GoalOptions className="goal-opts" value={selectedGoal} onChange={setSelectedGoal} />
-          <a href="#" className="btn btn-ink goal-go">
+          <a href={ONBOARD_URL} className="btn btn-ink goal-go">
             Check eligibility →
           </a>
         </form>

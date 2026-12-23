@@ -2,8 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
+import { ONBOARD_URL } from "../lib/onboard";
 
-const STEPS = [
+export const STEPS = [
   {
     num: "1",
     title: "Online assessment",
@@ -111,7 +112,7 @@ export default function HowItWorksSection() {
                 </li>
               ))}
             </ol>
-            <a href="#" className="btn btn-ink hx-cta rv">
+            <a href={ONBOARD_URL} className="btn btn-ink hx-cta rv">
               See if I&apos;m eligible <span className="arr">→</span>
             </a>
           </div>

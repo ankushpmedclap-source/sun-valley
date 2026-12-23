@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
+import { ONBOARD_URL } from "../lib/onboard";
 
 // Transparent cut-out images for the middle card. Add or swap file paths here.
 const PHOTOS = ["/images/panel-girl.png", "/images/hero-main-model.png"];
@@ -9,6 +10,9 @@ const PHOTOS = ["/images/panel-girl.png", "/images/hero-main-model.png"];
 // Average loss in the STEP 1 trial (FDA-approved semaglutide 2.4 mg, 68 weeks, with diet and exercise)
 const AVG_LOSS = 0.15;
 const MIN_BMI = 27;
+
+// Page that explains the calculator. Change this to your BMI calculator page.
+const BMI_GUIDE_URL = "/bmi-calculator";
 
 // Approximate shape of that trial's curve: share of starting weight lost by each month
 const POINTS = [
@@ -120,7 +124,7 @@ export default function BmiSection() {
             <circle key={p.month} className={i === at ? "on" : undefined} cx={px(p.month)} cy={py(p.share)} r={i === at ? 7 : 4} />
           ))}
         </svg>
-        <div className="bmi-months" role="group" aria-label="Choose a time">
+        <div className="bmi-months" role="group" aria-label="Choose a time" data-interest>
           {POINTS.slice(1).map((p, i) => (
             <button key={p.month} type="button" aria-pressed={at === i + 1} onClick={() => setAt(i + 1)}>
               {p.month} mo
@@ -157,9 +161,16 @@ export default function BmiSection() {
 
         <div className="bmi-grid">
           <div className="bmi-card">
+            <a href={BMI_GUIDE_URL} className="bmi-info" aria-label="How this BMI calculator works">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 11v5M12 8h.01" />
+              </svg>
+              <span>How it&apos;s calculated</span>
+            </a>
             {gauge}
 
-            <label className="bmi-range">
+            <label className="bmi-range" data-interest>
               <span>
                 Height
                 <b>
@@ -168,7 +179,7 @@ export default function BmiSection() {
               </span>
               <input type="range" min={54} max={84} value={height} style={{ "--p": fill(height, 54, 84) } as React.CSSProperties} onChange={(e) => setHeight(+e.target.value)} />
             </label>
-            <label className="bmi-range">
+            <label className="bmi-range" data-interest>
               <span>
                 Weight<b>{weight} lbs</b>
               </span>
@@ -183,7 +194,7 @@ export default function BmiSection() {
 
           <div className="bmi-card bmi-result">
             {estimate}
-            <a href="#plans" className="btn btn-ink">
+            <a href={ONBOARD_URL} className="btn btn-ink">
               Check my eligibility <span aria-hidden="true">→</span>
             </a>
           </div>
@@ -221,7 +232,7 @@ export default function BmiSection() {
           <div className="bmi-pop-col">{estimate}</div>
 
           <div className="bmi-pop-foot">
-            <a href="#plans" className="btn btn-ink" onClick={close}>
+            <a href={ONBOARD_URL} className="btn btn-ink" onClick={close}>
               Check my eligibility <span aria-hidden="true">→</span>
             </a>
             <p>

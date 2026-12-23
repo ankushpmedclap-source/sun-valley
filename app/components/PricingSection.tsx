@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { ONBOARD_URL } from "../lib/onboard";
 
 const MEDICATIONS = [
   {
@@ -214,7 +215,7 @@ export default function PricingSection() {
                 </li>
               </ul>
               <a
-                href="#"
+                href={ONBOARD_URL}
                 className={`btn ${
                   plan.featured ? "btn-orange" : "btn-ink"
                 } pc-cta`}

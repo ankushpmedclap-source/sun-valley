@@ -11,7 +11,7 @@ export default function GoalOptions({
   className: string;
 }) {
   return (
-    <div className={className} role="radiogroup" aria-label="Weight loss goal">
+    <div className={className} role="radiogroup" aria-label="Weight loss goal" data-interest data-goal={value}>
       {GOALS.map((goal) => (
         <button
           key={goal}

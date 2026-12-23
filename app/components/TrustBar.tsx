@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 export interface TrustItem {
@@ -122,21 +125,114 @@ const TRUST_ITEMS: TrustItem[] = [
   },
 ];
 
+const SPEED = 40; // pixels per second
+const COPIES = 3; // repeats of the list, so the loop has no visible end
+
 export default function TrustBar() {
+  const railRef = useRef<HTMLDivElement>(null);
+
+  // Moves on its own, loops in both directions, and can be dragged or swiped
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail) return;
+    const still = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+    const setWidth = () => rail.scrollWidth / COPIES;
+    let pos = setWidth();
+    let last = 0;
+    let frame = 0;
+    let hover = false;
+    let drag: number | null = null;
+    let holdUntil = 0;
+    rail.scrollLeft = pos;
+
+    const tick = (now: number) => {
+      const step = last ? Math.min(now - last, 50) : 0;
+      last = now;
+      const set = setWidth();
+      const held = still || hover || drag !== null || now < holdUntil;
+      // While held, follow the visitor's own scrolling; otherwise advance
+      pos = held ? rail.scrollLeft : pos + (SPEED * step) / 1000;
+      const wrapped = set + (((pos - set) % set) + set) % set;
+      if (!held || Math.abs(wrapped - pos) > 1) {
+        pos = wrapped;
+        rail.scrollLeft = pos;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+
+    const enter = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") hover = true;
+    };
+    const leave = () => {
+      hover = false;
+    };
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      drag = e.clientX;
+      rail.setPointerCapture(e.pointerId);
+      rail.classList.add("dragging");
+    };
+    const move = (e: PointerEvent) => {
+      if (drag === null) return;
+      rail.scrollLeft -= e.clientX - drag;
+      drag = e.clientX;
+    };
+    const up = () => {
+      drag = null;
+      rail.classList.remove("dragging");
+    };
+    // Give a swipe time to glide before moving again
+    const touch = () => {
+      holdUntil = performance.now() + 2000;
+    };
+
+    rail.addEventListener("pointerenter", enter);
+    rail.addEventListener("pointerleave", leave);
+    rail.addEventListener("pointerdown", down);
+    rail.addEventListener("pointermove", move);
+    rail.addEventListener("pointerup", up);
+    rail.addEventListener("pointercancel", up);
+    rail.addEventListener("touchstart", touch, { passive: true });
+    rail.addEventListener("touchmove", touch, { passive: true });
+    rail.addEventListener("touchend", touch);
+    return () => {
+      cancelAnimationFrame(frame);
+      rail.removeEventListener("pointerenter", enter);
+      rail.removeEventListener("pointerleave", leave);
+      rail.removeEventListener("pointerdown", down);
+      rail.removeEventListener("pointermove", move);
+      rail.removeEventListener("pointerup", up);
+      rail.removeEventListener("pointercancel", up);
+      rail.removeEventListener("touchstart", touch);
+      rail.removeEventListener("touchmove", touch);
+      rail.removeEventListener("touchend", touch);
+    };
+  }, []);
+
   return (
     <section className="trust" aria-label="Trust and clinical credentials">
       <div className="wrap">
-        <ul className="trust-row rv">
-          {TRUST_ITEMS.map((item) => (
-            <li key={item.id} className="trust-item">
-              <span className="trust-ico">{item.icon}</span>
-              <span className="trust-txt">
-                <strong>{item.label}</strong>
-                {item.sublabel && <small>{item.sublabel}</small>}
-              </span>
-            </li>
-          ))}
-        </ul>
+        <div className="trust-view rv">
+          <div className="trust-rail" ref={railRef}>
+            {Array.from({ length: COPIES }, (_, copy) => (
+              // Screen readers only hear the first copy
+              <ul key={copy} className="trust-set" aria-hidden={copy > 0}>
+                {TRUST_ITEMS.map((item) => (
+                  <li key={item.id} className="trust-item">
+                    <span className="trust-ico">{item.icon}</span>
+                    <span className="trust-txt">
+                      <strong>{item.label}</strong>
+                      {item.sublabel && <small>{item.sublabel}</small>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+          <span className="trust-fade l" aria-hidden="true" />
+          <span className="trust-fade r" aria-hidden="true" />
+        </div>
       </div>
     </section>
   );

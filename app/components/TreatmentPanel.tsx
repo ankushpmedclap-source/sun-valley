@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import type { CSSProperties } from "react";
+import { ONBOARD_URL } from "../lib/onboard";
 
 const COMING_SOON = [
   { name: "Hair loss", img: "hair-loss.avif" },
@@ -49,10 +50,10 @@ export default function TreatmentPanel() {
             responds.
           </p>
           <div className="panel-ctas rv">
-            <a href="#" className="btn btn-ink">
+            <a href={ONBOARD_URL} className="btn btn-ink">
               Get started <span className="arr">→</span>
             </a>
-            <a href="#" className="btn btn-white">
+            <a href={ONBOARD_URL} className="btn btn-white">
               Is this right for me?
             </a>
           </div>
@@ -127,7 +128,7 @@ export default function TreatmentPanel() {
               <span>Starts low → adjusted monthly</span>
             </div>
             <div className="card-btns">
-              <a href="#" className="btn btn-white">
+              <a href={ONBOARD_URL} className="btn btn-white">
                 Get started
               </a>
               <a href="#" className="btn btn-line">
@@ -176,7 +177,7 @@ export default function TreatmentPanel() {
               <span>Starts low → adjusted monthly</span>
             </div>
             <div className="card-btns">
-              <a href="#" className="btn btn-white">
+              <a href={ONBOARD_URL} className="btn btn-white">
                 Get started
               </a>
               <a href="#" className="btn btn-line">

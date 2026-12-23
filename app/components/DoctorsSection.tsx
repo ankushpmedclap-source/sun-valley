@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import SectionHeading from "./SectionHeading";
+import { ONBOARD_URL } from "../lib/onboard";
 
 const DOCTORS = [
   { name: "David Okonkwo", title: "MD, MBA", specialty: "Adult & Pediatric Neurology", short: "Neurology", years: "15", npi: "1457796062", img: "/images/doc-do.png" },
@@ -71,7 +72,7 @@ export default function DoctorsSection() {
                 </a>
               </div>
             </div>
-            <a href="#plans" className="btn btn-ink dr-cta">
+            <a href={ONBOARD_URL} className="btn btn-ink dr-cta">
               Book my visit <span aria-hidden="true">→</span>
             </a>
           </div>

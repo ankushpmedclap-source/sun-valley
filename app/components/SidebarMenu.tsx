@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import type { CSSProperties, KeyboardEvent, MouseEvent, RefObject } from "react";
+import { ONBOARD_URL } from "../lib/onboard";
 
 const LINKS = [
   { n: "01", label: "How it works", href: "#how" },
@@ -189,7 +190,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
         <div className="sb-bottom">
           <div className="sb-btns">
             <a href="#" className="sb-login" onClick={onClose}>Log in</a>
-            <a href="#plans" className="sb-elig" onClick={onLinkClick}>
+            <a href={ONBOARD_URL} className="sb-elig" onClick={onClose}>
               See if I&apos;m eligible <span aria-hidden="true">→</span>
             </a>
           </div>

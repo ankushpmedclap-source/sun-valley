@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
+import { ONBOARD_URL } from "../lib/onboard";
 
 const BULBS = ["#E23B3B", "#F2C46A", "#C41E3A", "#FFF6EE", "#FF4D4D", "#E8B35A"];
 
@@ -789,7 +790,7 @@ export default function HolidayOfferSection() {
           {!ended && (
             <>
               <p className="xm-fine">Offer ends Dec 25, 2026, 11:59 PM ET.</p>
-              <a href="#" className="xm-cta">
+              <a href={ONBOARD_URL} className="xm-cta">
                 Claim my offer <span className="arr">→</span>
               </a>
             </>

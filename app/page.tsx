@@ -11,6 +11,7 @@ import BmiSection from "./components/BmiSection";
 import FaqSection from "./components/FaqSection";
 import Footer from "./components/Footer";
 import ScrollRevealObserver from "./components/ScrollRevealObserver";
+import OnboardPopup from "./components/OnboardPopup";
 
 export default function Home() {
   return (
@@ -30,6 +31,7 @@ export default function Home() {
         <FaqSection />
       </main>
       <Footer />
+      <OnboardPopup />
     </>
   );
 }
