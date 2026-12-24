@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "title": "Ongo Weight Loss | Tratamiento GLP-1 con supervisión médica",
+    "description": "Clínica en línea para bajar de peso con GLP-1 bajo supervisión médica. Médicos reales, planes de GLP-1 en dosis bajas, ajustados en cada paso, 100% en línea."
+  },
+  "common": {
+    "getStarted": "Comenzar",
+    "logIn": "Ingresar",
+    "homeLabel": "Inicio de Ongo Weight Loss",
+    "close": "Cerrar",
+    "seeIfEligible": "Vea si califica",
+    "fromPerMonth": "Desde {price}/mes · plan de 6 meses",
+    "videoAllStates": "Consultas por video en los 50 estados"
+  },
+  "announce": {
+    "text": "Consultas médicas disponibles en los 50 estados",
+    "call": "Llámenos:",
+    "email": "Escríbanos:"
+  },
+  "nav": {
+    "weightLoss": "Bajar de peso",
+    "about": "Nosotros",
+    "how": "Cómo funciona",
+    "pricing": "Precios",
+    "language": "Idioma"
+  },
+  "goals": {
+    "label": "Meta de pérdida de peso",
+    "options": [
+      "10–20 lbs",
+      "20–50 lbs",
+      "50+ lbs",
+      "No sé"
+    ]
+  },
+  "hero": {
+    "title": "Baje de peso,",
+    "phrases": [
+      "con médicos.",
+      "a su medida.",
+      "sin vueltas.",
+      "a su ritmo."
+    ],
+    "note1": "Médicos reales. Planes de GLP-1 en dosis bajas.",
+    "note2": "Ajustados en cada paso, 100% en línea.",
+    "start1": "Empiece hoy",
+    "start2": "a bajar de peso",
+    "doctors1": "Los médicos",
+    "doctors2": "detrás de su plan",
+    "checkLabel": "Compruebe si califica",
+    "checkStatus": "Evaluación · disponible ahora",
+    "goodFit": "¿Es para mí?",
+    "questions": [
+      "¿Cuál es su peso ideal?",
+      "¿Toma algún medicamento?",
+      "¿Algún problema de salud?",
+      "Listo para su consulta"
+    ],
+    "duration": "5–15 min · 100% en línea",
+    "goalQuestion": "¿Cuánto le gustaría bajar?",
+    "priceFrom": "Desde",
+    "priceUnit": "/mes",
+    "priceTerm": "plan de 6 meses · {total} por adelantado",
+    "checkEligibility": "Ver si califico →"
+  },
+  "trust": {
+    "label": "Confianza y credenciales clínicas",
+    "rating": {
+      "label": "Calificación 4.9/5",
+      "sublabel": "Opiniones verificadas"
+    },
+    "patients": {
+      "label": "Más de 50,000 pacientes",
+      "sublabel": "En los 50 estados"
+    },
+    "doctors": {
+      "label": "Médicos certificados",
+      "sublabel": "100% dirigido por médicos"
+    },
+    "hipaa": {
+      "label": "Cumple con HIPAA",
+      "sublabel": "Atención privada y cifrada"
+    },
+    "pharmacy": {
+      "label": "Farmacia con licencia en EE. UU.",
+      "sublabel": "Preparados magistrales 503A"
+    }
+  },
+  "willpower": {
+    "title": "El problema nunca fue la fuerza de voluntad.",
+    "accent": "Eran sus hormonas.",
+    "sub": "Rompamos el ciclo.",
+    "compare": "Comparar el ciclo",
+    "without": {
+      "tab": "Sin tratamiento",
+      "center": "El ciclo del hambre",
+      "note": "Se repite una y otra vez",
+      "steps": [
+        {
+          "title": "Usted come",
+          "text": "La comida lo llena."
+        },
+        {
+          "title": "Las hormonas calman el hambre",
+          "text": "Su cuerpo avisa que ya fue suficiente."
+        },
+        {
+          "title": "El efecto se pasa",
+          "text": "Esa sensación pronto desaparece."
+        },
+        {
+          "title": "Vuelve un hambre intensa",
+          "text": "Siente mucha hambre y vuelve a comer."
+        }
+      ]
+    },
+    "with": {
+      "tab": "Con GLP-1",
+      "center": "Un ciclo más tranquilo",
+      "note": "El hambre se calma",
+      "steps": [
+        {
+          "title": "Usted come",
+          "text": "Una porción menor puede bastar."
+        },
+        {
+          "title": "La saciedad recibe apoyo",
+          "text": "El GLP-1 actúa como la señal de “basta” del cuerpo."
+        },
+        {
+          "title": "Queda lleno más tiempo",
+          "text": "La comida sale del estómago más despacio."
+        },
+        {
+          "title": "El hambre vuelve suavemente",
+          "text": "Es más fácil esperar la próxima comida."
+        }
+      ]
+    },
+    "repeat": "Y vuelve a empezar",
+    "fine": "Solo ilustrativo. Los resultados varían. Receta solo si califica. Los medicamentos compuestos no están aprobados por la FDA.",
+    "hunger": "Hambre"
+  },
+  "benefits": {
+    "label": "Beneficios",
+    "title": "Más que una receta.",
+    "accent": "Atención que le acompaña.",
+    "previous": "Beneficio anterior",
+    "next": "Beneficio siguiente",
+    "show": "Tarjeta {n} de {count}: {title}",
+    "dialLabel": "Indicador que muestra el hambre más tranquila",
+    "quieter": "Calma",
+    "louder": "Fuerte",
+    "chat": [
+      "¿Cómo fue su primera semana?",
+      "Bien. Un poco de náuseas el segundo día.",
+      "Gracias por avisarnos. Esto puede ayudar."
+    ],
+    "phone": [
+      {
+        "step": "Evaluación",
+        "status": "Lista"
+      },
+      {
+        "step": "Consulta médica",
+        "status": "Entrar"
+      },
+      {
+        "step": "Entrega a casa",
+        "status": "Sigue"
+      }
+    ],
+    "fine": "Solo ilustrativo. Los resultados varían. Receta solo si califica. Se retiene una tarifa de consulta de $49 si se determina que no califica. Los medicamentos compuestos no están aprobados por la FDA.",
+    "cards": {
+      "hunger": {
+        "title": "Menos hambre",
+        "text": "El medicamento GLP-1 puede ayudarle a llenarse antes y seguir satisfecho más tiempo."
+      },
+      "dose": {
+        "title": "Una dosis a su medida",
+        "text": "Empieza con una dosis baja. Su médico la ajusta según responda su cuerpo.",
+        "pill": "Empieza baja",
+        "alt": "Un paciente hablando con una doctora por videollamada"
+      },
+      "checkins": {
+        "title": "Seguimiento semanal",
+        "text": "Su equipo de atención le contacta cada semana, para que sus dudas no esperen."
+      },
+      "insurance": {
+        "title": "Sin seguro médico",
+        "text": "Precios sencillos de pago directo. Ve el costo antes de comprometerse.",
+        "pill": "Desde {price}/mes · {total} por adelantado por 6 meses",
+        "alt": "Una mujer descansando en su sofá con un teléfono y una computadora"
+      },
+      "online": {
+        "title": "100% en línea",
+        "text": "Consulte a un médico desde casa. Si se lo recetan, el medicamento le llega."
+      },
+      "cancel": {
+        "title": "Puede cambiar de idea",
+        "text": "Cancele en cualquier momento antes de su consulta médica y recupere todo su dinero.",
+        "pill": "Reembolso del 100% antes de su consulta",
+        "alt": "Una mujer sonriente con una bebida caliente frente a su computadora"
+      }
+    }
+  },
+  "bmi": {
+    "title": "Descubra lo que es posible",
+    "accent": "para usted.",
+    "how": "Cómo se calcula",
+    "howLabel": "Cómo funciona esta calculadora de IMC",
+    "zones": [
+      {
+        "label": "Bajo peso",
+        "range": "Menos de 18.5"
+      },
+      {
+        "label": "Saludable",
+        "range": "18.5 – 24.9"
+      },
+      {
+        "label": "Sobrepeso",
+        "range": "25 – 29.9"
+      },
+      {
+        "label": "Obesidad",
+        "range": "30 o más"
+      }
+    ],
+    "estimated": "Cambio estimado al mes {month}",
+    "chooseTime": "Elija un plazo",
+    "monthShort": "m",
+    "weight": "Peso",
+    "bmi": "IMC",
+    "none": "El tratamiento con GLP-1 suele indicarse con un IMC de {min} o más. Un médico puede decirle qué le conviene.",
+    "height": "Estatura",
+    "seeResult": "Ver mi resultado",
+    "checkMine": "Ver si califico",
+    "fine": "*Es una ilustración, no una promesa. Se basa en un promedio de cerca del 15% del peso corporal en 68 semanas en un ensayo clínico de semaglutida 2.4 mg aprobada por la FDA, con dieta y ejercicio; los primeros meses son aproximados. Las dosis más bajas pueden dar menos resultado. Los medicamentos compuestos no están aprobados por la FDA y no se estudiaron. El tratamiento suele requerir un IMC de 30 o más, o de 27 o más con una afección relacionada con el peso. Un profesional con licencia decide.",
+    "yourResult": "Su resultado",
+    "popFine": "*Es una ilustración, no una promesa: pérdida promedio de cerca del 15% en un ensayo de 68 semanas de semaglutida 2.4 mg aprobada por la FDA, con dieta y ejercicio; los primeros meses son aproximados.",
+    "popWarning": "Los medicamentos compuestos no están aprobados por la FDA. Los efectos secundarios pueden incluir náuseas y diarrea. El IMC puede ser engañoso en personas musculosas, embarazadas, adultos mayores y algunos grupos étnicos. Solo un profesional con licencia puede decidir si el tratamiento es adecuado para usted."
+  },
+  "how": {
+    "title": "Tres pasos.",
+    "accent": "Cero salas de espera.",
+    "steps": [
+      {
+        "title": "Evaluación en línea",
+        "desc": "Unas preguntas sobre su salud y sus metas. 5–15 min."
+      },
+      {
+        "title": "Consulta médica",
+        "desc": "Por video o teléfono con un médico certificado."
+      },
+      {
+        "title": "Atención continua",
+        "desc": "Envío en 3–5 días. Seguimiento y ajustes de dosis."
+      }
+    ],
+    "alt1": "Paciente revisando su plan de atención en una tableta",
+    "alt2": "Médico revisando un plan de atención con una paciente",
+    "alt3": "Teléfono con seguimiento diario de salud",
+    "online": "100% en línea",
+    "prescribed": "Plan recetado, si califica",
+    "videoPhone": "Video o teléfono",
+    "ships": "Envío en 3–5 días",
+    "doseReviewed": "Dosis revisada",
+    "more": "Cómo funciona"
+  },
+  "plans": {
+    "start": "Empiece",
+    "low": "suave.",
+    "go": "Avance",
+    "steady": "firme.",
+    "sub": "Su médico comienza con una dosis baja y la ajusta según responda su cuerpo.",
+    "isRight": "¿Es para mí?",
+    "railTitle": "Planes GLP‑1 con receta médica",
+    "railSub": "Opciones compuestas, recetadas solo si califica. Pronto habrá más tratamientos.",
+    "previous": "Anterior",
+    "next": "Siguiente",
+    "popular": "Popular",
+    "new": "Nuevo",
+    "seal1": "FARMACIA",
+    "seal2": "503A",
+    "semaSub": "Compuesta · inyección semanal",
+    "tirzSub": "Compuesta · doble GLP-1/GIP",
+    "from": "Desde",
+    "perMonth": "{price}/mes",
+    "term": "plan de 6 meses",
+    "ladder": "Dosis baja → ajuste mensual",
+    "learnMore": "Más información",
+    "comingSoon": "Próximamente",
+    "soon": [
+      "Caída del cabello",
+      "Salud sexual",
+      "Menopausia y hormonas",
+      "Recetas de tiroides",
+      "Alivio de náuseas",
+      "Dolor articular y muscular"
+    ],
+    "foot": "Se requiere receta tras la evaluación de un profesional con licencia; no está garantizada. La semaglutida y la tirzepatida compuestas son preparadas por farmacias 503A con licencia estatal y no están aprobadas por la FDA. Los resultados varían."
+  },
+  "doctors": {
+    "label": "Conozca a su médico",
+    "title": "Conozca a su médico",
+    "accent": "antes de decidir.",
+    "list": [
+      {
+        "specialty": "Neurología de adultos y pediátrica",
+        "short": "Neurología",
+        "plain": "Atención del cerebro y los nervios"
+      },
+      {
+        "specialty": "Medicina de emergencia",
+        "short": "Emergencias",
+        "plain": "Problemas de salud urgentes y comunes, incluido el peso"
+      },
+      {
+        "specialty": "Medicina familiar",
+        "short": "Medicina familiar",
+        "plain": "Salud diaria para adultos y familias"
+      },
+      {
+        "specialty": "Medicina general y telesalud",
+        "short": "Medicina general",
+        "plain": "Atención médica general"
+      },
+      {
+        "specialty": "Anestesiología, control de peso y salud metabólica",
+        "short": "Anestesiología",
+        "plain": "Anestesia, control de peso y metabolismo"
+      }
+    ],
+    "canSee": "¿Puede atenderle Dr. {name}?",
+    "chooseState": "Elija su estado",
+    "yes": "Dr. {name} tiene licencia registrada en {state}.",
+    "otherDoctors": "Dr. {name} no registra {state}. Estos médicos sí:",
+    "noneListed": "Ninguno de estos cinco médicos registra {state}. Llámenos para saber quién puede atenderle:",
+    "experience": "Más de {years} años de experiencia",
+    "verify": "Verificar a este médico",
+    "call": "o llame al {phone}",
+    "npiLabel": "NPI {npi} en el registro NPPES (se abre en una pestaña nueva)",
+    "book": "Reservar mi consulta",
+    "portrait": "Retrato de Dr. {name}",
+    "previous": "Médico anterior",
+    "next": "Médico siguiente",
+    "choose": "Elija un médico"
+  },
+  "reviews": {
+    "title": "Pacientes reales.",
+    "accent": "Historias reales.",
+    "sample": "Ejemplo, reemplazar antes del lanzamiento",
+    "headline": "Título del paciente",
+    "quote": "“Pegue aquí una opinión real y verificada de un paciente, en sus propias palabras.”",
+    "name": "Nombre del paciente",
+    "verified": "Paciente verificado de Ongo · Ciudad, Estado",
+    "before": "Antes",
+    "after": "Después",
+    "addBefore": "Añadir foto de antes",
+    "choose": "Elija una opinión",
+    "dot": "Opinión {n}",
+    "note": "Los resultados individuales varían. Las opiniones mostradas serán de pacientes reales de Ongo; se informará cualquier opinión remunerada."
+  },
+  "faq": {
+    "title": "Preguntas,",
+    "accent": "respondidas con honestidad.",
+    "items": [
+      {
+        "q": "¿Cómo funciona Ongo?",
+        "a": "Complete una breve evaluación en línea, hable con un médico con licencia por video o teléfono y, si califica, su medicamento se envía a su puerta. Su equipo de atención le da seguimiento."
+      },
+      {
+        "q": "¿Califico para el tratamiento con GLP-1?",
+        "a": "Un profesional con licencia decide cada caso después de revisar su historial de salud. La receta nunca está garantizada."
+      },
+      {
+        "q": "¿Necesito seguro médico?",
+        "a": "No. Ongo es de pago directo y verá los costos antes de comprometerse."
+      },
+      {
+        "q": "¿La semaglutida y la tirzepatida compuestas están aprobadas por la FDA?",
+        "a": "No. Las preparan farmacias 503A con licencia estatal, no están aprobadas por la FDA y pueden diferir de los productos aprobados."
+      },
+      {
+        "q": "¿Necesito análisis de laboratorio?",
+        "a": "Su profesional puede pedirle análisis recientes. Le indicaremos exactamente qué se necesita."
+      },
+      {
+        "q": "¿Cómo se envía mi medicamento?",
+        "a": "Desde una farmacia con licencia en EE. UU., en un empaque discreto que cuida la temperatura, con rastreo. La mayoría de los pedidos llega en las 72 horas posteriores al envío."
+      }
+    ],
+    "seeAll": "Ver todas las preguntas →",
+    "photoLabel": "Una mujer disfrutando de un día activo y saludable"
+  },
+  "footer": {
+    "about": "Ongo Weight Loss, LLC conecta a pacientes que califican con médicos y farmacias con licencia en EE. UU. para bajar de peso con GLP-1 bajo receta.",
+    "forYou": "Para usted",
+    "how": "Cómo funciona",
+    "eligible": "¿Califico?",
+    "doctors": "Nuestros médicos",
+    "pricing": "Precios",
+    "locations": "Ubicaciones",
+    "blog": "Blog",
+    "company": "Empresa",
+    "aboutOngo": "Sobre Ongo",
+    "editorialTeam": "Equipo editorial",
+    "editorialPolicy": "Política editorial",
+    "quality": "Calidad y seguridad",
+    "contact": "Contáctenos",
+    "legalHeading": "Legal",
+    "terms": "Términos de uso",
+    "privacy": "Política de privacidad",
+    "refund": "Reembolsos y cancelación",
+    "consent": "Consentimiento de telesalud",
+    "legit": "Certificado por LegitScript · Verificar",
+    "legal": "Los tratamientos con receta están disponibles solo tras la evaluación de un profesional de la salud con licencia y no están garantizados. La semaglutida y la tirzepatida compuestas son preparadas por farmacias 503A con licencia estatal, no están aprobadas por la FDA y pueden diferir de los productos aprobados. No usar si tiene antecedentes personales o familiares de carcinoma medular de tiroides o MEN 2. Los servicios solo están disponibles donde el profesional tratante tiene licencia. Los resultados individuales varían. No es para emergencias; llame al 911."
+  },
+  "popup": {
+    "licensedDoctors": "Médicos con licencia",
+    "plansFrom": "Planes desde {price}/mes · plan de 6 meses",
+    "title": "Su nuevo comienzo",
+    "accent": "está a pocos minutos.",
+    "yourGoal": "Su meta:",
+    "lose": "bajar {goal}",
+    "goalNote": "Un médico le ayudará a planificarlo.",
+    "startHere": "Empiece aquí",
+    "startAssessment": "Iniciar mi evaluación",
+    "fine": "Receta solo tras la evaluación de un profesional con licencia. Los medicamentos compuestos no están aprobados por la FDA.",
+    "offer": "$40 de descuento en su primer pedido",
+    "offerCode": "con el código",
+    "offerEnds": "Termina el 25 de diciembre."
+  },
+  "sidebar": {
+    "label": "Menú del sitio",
+    "closeMenu": "Cerrar menú",
+    "links": [
+      "Cómo funciona",
+      "Medicamentos",
+      "Nuestros médicos",
+      "Historias de pacientes",
+      "Preguntas frecuentes"
+    ],
+    "talk": "Hable con un médico con licencia",
+    "fine": "Receta solo tras la evaluación de un profesional con licencia. Los medicamentos compuestos no están aprobados por la FDA."
+  },
+  "blog": {
+    "title": "Primero infórmese.",
+    "accent": "Empiece cuando esté listo.",
+    "all": "Ver todos los artículos",
+    "startHere": "Empiece aquí",
+    "by": "Por {name}",
+    "cards": {
+      "glp1": {
+        "topic": "GLP-1",
+        "alt": "Viales de semaglutida y tirzepatida compuestas junto a una jeringa"
+      },
+      "semaglutide": {
+        "topic": "Semaglutida",
+        "alt": "Un vial de semaglutida compuesta"
+      },
+      "safety": {
+        "topic": "Seguridad",
+        "alt": "Una persona embarazada sosteniendo su vientre, con el texto en inglés No GLP-1 During Pregnancy"
+      },
+      "tirzepatide": {
+        "topic": "Tirzepatida",
+        "alt": "Una persona revisando un vial de tirzepatida compuesta"
+      }
+    }
+  },
+  "cta": {
+    "label": "Conozca a los médicos detrás de Ongo",
+    "title": "Su siguiente paso",
+    "accent": "puede ser pequeño.",
+    "text": "Responda unas preguntas en línea. Un médico con licencia decide si el tratamiento es adecuado para usted.",
+    "alt": "Cinco médicos de Ongo con batas blancas y uniformes verde oscuro"
+  }
+}

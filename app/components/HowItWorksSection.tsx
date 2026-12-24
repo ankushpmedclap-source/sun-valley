@@ -1,28 +1,13 @@
 "use client";
 
+import { useDict } from "./DictProvider";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
 import { ONBOARD_URL } from "../lib/onboard";
 
-export const STEPS = [
-  {
-    num: "1",
-    title: "Online assessment",
-    desc: "A few questions about your health and goals. 5–15 min.",
-  },
-  {
-    num: "2",
-    title: "Doctor visit",
-    desc: "Video or phone with a board-certified physician.",
-  },
-  {
-    num: "3",
-    title: "Ongoing care",
-    desc: "Ships in 3–5 days. Check-ins and dose adjustments as you go.",
-  },
-];
-
 export default function HowItWorksSection() {
+  const t = useDict();
+  const count = t.how.steps.length;
   const [active, setActive] = useState(0);
   const [animCycle, setAnimCycle] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -35,11 +20,11 @@ export default function HowItWorksSection() {
     const rm = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
     if (!rm && seenRef.current) {
       timerRef.current = setInterval(() => {
-        setActive((prev) => (prev + 1) % STEPS.length);
+        setActive((prev) => (prev + 1) % count);
         setAnimCycle((c) => c + 1);
       }, 4500);
     }
-  }, []);
+  }, [count]);
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -86,21 +71,21 @@ export default function HowItWorksSection() {
       <div className="wrap">
         <div className="hx-grid">
           <div className="hx-left">
-            <SectionHeading align="left" title="Three steps." accent="Zero waiting rooms." />
+            <SectionHeading align="left" title={t.how.title} accent={t.how.accent} />
             <ol
               className="hx-steps"
               id="hxSteps"
               onMouseEnter={handleMouseEnter}
               onMouseLeave={handleMouseLeave}
             >
-              {STEPS.map((step, idx) => (
+              {t.how.steps.map((step, idx) => (
                 <li
-                  key={step.num}
+                  key={idx}
                   className={`hx-step${active === idx ? " on" : ""}`}
                   data-i={idx}
                 >
                   <button type="button" onClick={() => handleSelect(idx)}>
-                    <b>{step.num}</b>
+                    <b>{idx + 1}</b>
                     <span>
                       <strong>{step.title}</strong>
                       <small>{step.desc}</small>
@@ -112,9 +97,15 @@ export default function HowItWorksSection() {
                 </li>
               ))}
             </ol>
-            <a href={ONBOARD_URL} className="btn btn-ink hx-cta rv">
-              See if I&apos;m eligible <span className="arr">→</span>
-            </a>
+            <div className="hx-cta rv">
+              <a href={ONBOARD_URL} className="btn btn-ink">
+                {t.common.seeIfEligible} <span aria-hidden="true">→</span>
+              </a>
+              {/* the full page lives on the main site, outside this homepage */}
+              <a href="/how-it-works/" className="btn btn-outline">
+                {t.how.more} <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
 
           <div
@@ -130,30 +121,30 @@ export default function HowItWorksSection() {
               <img
                 className="hx-photo"
                 src="/images/hiw-1.jpg"
-                alt="Patient reviewing her care dashboard on a tablet"
+                alt={t.how.alt1}
               />
               <span className="hx-tag t1">⏱ 5–15 min</span>
-              <span className="hx-tag t2">✓ 100% online</span>
+              <span className="hx-tag t2">✓ {t.how.online}</span>
             </div>
             <div className={`hx-scene${active === 1 ? " on" : ""}`} data-i="1">
               <img
                 className="hx-photo"
                 src="/images/hiw-2.jpg"
-                alt="Doctor reviewing a care plan with a patient"
+                alt={t.how.alt2}
               />
               <div className="rx hx-rx">
-                <b>✓</b>Plan prescribed, if eligible
+                <b>✓</b>{t.how.prescribed}
               </div>
-              <span className="hx-tag t1">Video or phone</span>
+              <span className="hx-tag t1">{t.how.videoPhone}</span>
             </div>
             <div className={`hx-scene${active === 2 ? " on" : ""}`} data-i="2">
               <img
                 className="hx-photo"
                 src="/images/hiw-3.jpg"
-                alt="Phone showing daily health tracking"
+                alt={t.how.alt3}
               />
-              <span className="hx-tag t1">📦 Ships in 3–5 days</span>
-              <span className="hx-tag t2">Dose reviewed ✓</span>
+              <span className="hx-tag t1">📦 {t.how.ships}</span>
+              <span className="hx-tag t2">{t.how.doseReviewed} ✓</span>
             </div>
           </div>
         </div>

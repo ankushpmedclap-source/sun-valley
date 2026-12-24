@@ -1,20 +1,22 @@
 "use client";
 
+import { useDict, fill } from "./DictProvider";
 import { useCallback, useEffect, useRef } from "react";
 import type { CSSProperties, KeyboardEvent, MouseEvent, RefObject } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
+import { PRICES } from "../lib/pricing";
 
 const LINKS = [
-  { n: "01", label: "How it works", href: "#how" },
-  { n: "02", label: "Medications", href: "#plans" },
-  { n: "03", label: "Our doctors", href: "#doctors" },
-  { n: "04", label: "Patient stories", href: "#stories" },
-  { n: "05", label: "FAQ", href: "#faq" },
+  { n: "01", href: "#how" },
+  { n: "02", href: "#plans" },
+  { n: "03", href: "#doctors" },
+  { n: "04", href: "#stories" },
+  { n: "05", href: "#faq" },
 ];
 
 const MEDS = [
-  { name: "Semaglutide", img: "/images/vial-semaglutide.png" },
-  { name: "Tirzepatide", img: "/images/vial-tirzepatide.png" },
+  { name: "Semaglutide" as const, img: "/images/vial-semaglutide.png" },
+  { name: "Tirzepatide" as const, img: "/images/vial-tirzepatide.png" },
 ];
 
 const AVATARS = ["/images/doc-do.png", "/images/doc-zk.png", "/images/doc-gp.png"];
@@ -30,6 +32,7 @@ interface Props {
 }
 
 export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props) {
+  const t = useDict();
   const drawerRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(false);
@@ -121,13 +124,13 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
         className={`sb${open ? " open" : ""}`}
         role="dialog"
         aria-modal="true"
-        aria-label="Site menu"
+        aria-label={t.sidebar.label}
         aria-hidden={!open}
         inert={!open}
         onKeyDown={onKeyDown}
       >
         <div className="sb-head">
-          <a href="#" className="sb-logo" aria-label="Ongo Weight Loss home" onClick={onClose}>
+          <a href="#" className="sb-logo" aria-label={t.common.homeLabel} onClick={onClose}>
             <img src="/images/ongo-main-logo.svg" alt="Ongo Weight Loss" width={96} height={55} />
           </a>
           <button
@@ -135,7 +138,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
             className="sb-close"
             ref={closeRef}
             onClick={onClose}
-            aria-label="Close menu"
+            aria-label={t.sidebar.closeMenu}
           >
             <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M2 2l10 10M12 2L2 12" stroke="#141414" strokeWidth="1.8" strokeLinecap="round" />
@@ -148,7 +151,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
             <li key={l.href} className="sb-item" style={{ "--i": i } as CSSProperties}>
               <a href={l.href} onClick={onLinkClick}>
                 <span className="sb-n">{l.n}</span>
-                <span className="sb-label">{l.label}</span>
+                <span className="sb-label">{t.sidebar.links[i]}</span>
                 <span className="sb-arr" aria-hidden="true">
                   <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                     <path d="M3.5 10.5l7-7M4.5 3.5h6v6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
@@ -165,7 +168,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
               <img src={m.img} alt="" />
               <span>
                 <b>{m.name}</b>
-                <small>From $179/mo</small>
+                <small>{fill(t.common.fromPerMonth, { price: `$${PRICES[m.name][6]}` })}</small>
               </span>
             </a>
           ))}
@@ -178,10 +181,10 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
             ))}
           </span>
           <span className="sb-doc-t">
-            <b>Talk to a licensed doctor</b>
+            <b>{t.sidebar.talk}</b>
             <small>
               <i aria-hidden="true" />
-              Video visits in all 50 states
+              {t.common.videoAllStates}
             </small>
           </span>
           <span className="sb-go" aria-hidden="true">→</span>
@@ -189,9 +192,9 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
 
         <div className="sb-bottom">
           <div className="sb-btns">
-            <a href="#" className="sb-login" onClick={onClose}>Log in</a>
+            <a href="#" className="sb-login" onClick={onClose}>{t.common.logIn}</a>
             <a href={ONBOARD_URL} className="sb-elig" onClick={onClose}>
-              See if I&apos;m eligible <span aria-hidden="true">→</span>
+              {t.common.seeIfEligible} <span aria-hidden="true">→</span>
             </a>
           </div>
           <p className="sb-contact">
@@ -200,8 +203,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
             <a href="mailto:info@ongoweightloss.com">info@ongoweightloss.com</a>
           </p>
           <p className="sb-fine">
-            Prescription only after a licensed provider&apos;s evaluation.
-            Compounded medications are not FDA-approved.
+            {t.sidebar.fine}
           </p>
         </div>
       </div>

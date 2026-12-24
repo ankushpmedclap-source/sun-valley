@@ -1,0 +1,480 @@
+{
+  "meta": {
+    "title": "Ongo Weight Loss | Doctor-Supervised GLP-1 Care",
+    "description": "Online, doctor-supervised GLP-1 weight-loss clinic. Real physicians, low-dose GLP-1 plans, adjusted every step, 100% online."
+  },
+  "common": {
+    "getStarted": "Get started",
+    "logIn": "Log in",
+    "homeLabel": "Ongo Weight Loss home",
+    "close": "Close",
+    "seeIfEligible": "See if I’m eligible",
+    "fromPerMonth": "From {price}/mo · 6-month plan",
+    "videoAllStates": "Video visits in all 50 states"
+  },
+  "announce": {
+    "text": "Doctor visits now available in all 50 states",
+    "call": "Call us at:",
+    "email": "Email us at:"
+  },
+  "nav": {
+    "weightLoss": "Weight loss",
+    "about": "About",
+    "how": "How it works",
+    "pricing": "Pricing",
+    "language": "Language"
+  },
+  "goals": {
+    "label": "Weight loss goal",
+    "options": [
+      "10–20 lbs",
+      "20–50 lbs",
+      "50+ lbs",
+      "Not sure"
+    ]
+  },
+  "hero": {
+    "title": "Weight loss,",
+    "phrases": [
+      "doctor-led.",
+      "personalized.",
+      "made simple.",
+      "on your terms."
+    ],
+    "note1": "Real physicians. Low-dose GLP-1 plans.",
+    "note2": "Adjusted every step, 100% online.",
+    "start1": "Start your",
+    "start2": "weight loss today",
+    "doctors1": "The doctors",
+    "doctors2": "behind your plan",
+    "checkLabel": "Check if you're eligible",
+    "checkStatus": "Eligibility check · open now",
+    "goodFit": "Am I a good fit?",
+    "questions": [
+      "What's your goal weight?",
+      "Any current medications?",
+      "Health conditions to note?",
+      "Ready for your doctor visit"
+    ],
+    "duration": "5–15 min · 100% online",
+    "goalQuestion": "How much would you like to lose?",
+    "priceFrom": "Starts from",
+    "priceUnit": "/month",
+    "priceTerm": "6-month plan · {total} upfront",
+    "checkEligibility": "Check eligibility →"
+  },
+  "trust": {
+    "label": "Trust and clinical credentials",
+    "rating": {
+      "label": "4.9/5 Rating",
+      "sublabel": "Verified patient reviews"
+    },
+    "patients": {
+      "label": "50,000+ Patients Served",
+      "sublabel": "Across all 50 states"
+    },
+    "doctors": {
+      "label": "Board-Certified Doctors",
+      "sublabel": "100% physician-led"
+    },
+    "hipaa": {
+      "label": "HIPAA Compliant",
+      "sublabel": "Private & encrypted care"
+    },
+    "pharmacy": {
+      "label": "Licensed U.S. Pharmacy",
+      "sublabel": "503A compounded fulfillment"
+    }
+  },
+  "willpower": {
+    "title": "Willpower was never the problem.",
+    "accent": "Your hormones were.",
+    "sub": "Let’s break the cycle.",
+    "compare": "Compare the cycle",
+    "without": {
+      "tab": "Without care",
+      "center": "The hunger cycle",
+      "note": "It repeats, again and again",
+      "steps": [
+        {
+          "title": "You eat food",
+          "text": "A meal fills you up."
+        },
+        {
+          "title": "Hormones satisfy hunger",
+          "text": "Your body signals that you have had enough."
+        },
+        {
+          "title": "The effect wears off",
+          "text": "That full feeling soon fades."
+        },
+        {
+          "title": "Intense hunger starts",
+          "text": "You feel very hungry and reach for food again."
+        }
+      ]
+    },
+    "with": {
+      "tab": "With GLP-1 care",
+      "center": "A calmer cycle",
+      "note": "Hunger stays quieter",
+      "steps": [
+        {
+          "title": "You eat food",
+          "text": "A smaller meal can feel like enough."
+        },
+        {
+          "title": "Fullness gets support",
+          "text": "GLP-1 care works like your body’s “enough” signal."
+        },
+        {
+          "title": "You stay full longer",
+          "text": "Food leaves your stomach more slowly."
+        },
+        {
+          "title": "Hunger returns gently",
+          "text": "It is easier to wait for your next meal."
+        }
+      ]
+    },
+    "repeat": "Then it starts again",
+    "fine": "Illustration only. Results vary. Prescription only if eligible. Compounded medications are not FDA-approved.",
+    "hunger": "Hunger"
+  },
+  "benefits": {
+    "label": "Benefits",
+    "title": "More than a prescription.",
+    "accent": "Care that keeps up.",
+    "previous": "Previous benefit",
+    "next": "Next benefit",
+    "show": "Card {n} of {count}: {title}",
+    "dialLabel": "Dial showing hunger turned towards quieter",
+    "quieter": "Quieter",
+    "louder": "Louder",
+    "chat": [
+      "How was your first week?",
+      "Good. A little nausea on day two.",
+      "Thanks for telling us. Here's what can help."
+    ],
+    "phone": [
+      {
+        "step": "Assessment",
+        "status": "Done"
+      },
+      {
+        "step": "Doctor visit",
+        "status": "Join"
+      },
+      {
+        "step": "Home delivery",
+        "status": "Next"
+      }
+    ],
+    "fine": "Illustrations only. Results vary. Prescription only if eligible. A $49 consultation fee is kept if you're found ineligible. Compounded medications are not FDA-approved.",
+    "cards": {
+      "hunger": {
+        "title": "Quieter hunger",
+        "text": "GLP-1 medicine can help you feel full sooner and stay full longer."
+      },
+      "dose": {
+        "title": "A dose that fits you",
+        "text": "You start on a low dose. Your doctor adjusts it as your body responds.",
+        "pill": "Starts low",
+        "alt": "A patient talking with a doctor on a video call"
+      },
+      "checkins": {
+        "title": "Weekly check-ins",
+        "text": "Your care team follows up every week, so questions don't wait."
+      },
+      "insurance": {
+        "title": "No insurance needed",
+        "text": "Simple self-pay pricing. You see the cost before you commit.",
+        "pill": "From {price}/month · {total} upfront for 6 months",
+        "alt": "A woman relaxing on her sofa with a phone and laptop"
+      },
+      "online": {
+        "title": "100% online",
+        "text": "See a doctor from home. If prescribed, your medicine ships to you."
+      },
+      "cancel": {
+        "title": "Change your mind",
+        "text": "Cancel any time before your doctor visit and get all your money back.",
+        "pill": "100% refund before your visit",
+        "alt": "A smiling woman enjoying a warm drink at her laptop"
+      }
+    }
+  },
+  "bmi": {
+    "title": "See what’s possible",
+    "accent": "for you.",
+    "how": "How it's calculated",
+    "howLabel": "How this BMI calculator works",
+    "zones": [
+      {
+        "label": "Underweight",
+        "range": "Under 18.5"
+      },
+      {
+        "label": "Healthy",
+        "range": "18.5 – 24.9"
+      },
+      {
+        "label": "Overweight",
+        "range": "25 – 29.9"
+      },
+      {
+        "label": "Obesity",
+        "range": "30 and above"
+      }
+    ],
+    "estimated": "Estimated change by month {month}",
+    "chooseTime": "Choose a time",
+    "monthShort": "mo",
+    "weight": "Weight",
+    "bmi": "BMI",
+    "none": "GLP-1 treatment is usually for a BMI of {min} or higher. A doctor can tell you what suits you.",
+    "height": "Height",
+    "seeResult": "See my result",
+    "checkMine": "Check my eligibility",
+    "fine": "*Illustration, not a promise. Based on an average of about 15% of body weight over 68 weeks in a clinical trial of FDA-approved semaglutide 2.4 mg with diet and exercise; earlier months are approximate. Lower doses may give less. Compounded medications are not FDA-approved and were not studied. Treatment usually needs a BMI of 30+, or 27+ with a weight-related condition. A licensed provider decides.",
+    "yourResult": "Your result",
+    "popFine": "*Illustration, not a promise: about 15% average loss in a 68-week trial of FDA-approved semaglutide 2.4 mg with diet and exercise; earlier months are approximate.",
+    "popWarning": "Compounded medications are not FDA-approved. Side effects may include nausea and diarrhea. BMI can mislead for muscular people, pregnant people, older adults and some ethnic groups. Only a licensed provider can decide if treatment is right for you."
+  },
+  "how": {
+    "title": "Three steps.",
+    "accent": "Zero waiting rooms.",
+    "steps": [
+      {
+        "title": "Online assessment",
+        "desc": "A few questions about your health and goals. 5–15 min."
+      },
+      {
+        "title": "Doctor visit",
+        "desc": "Video or phone with a board-certified physician."
+      },
+      {
+        "title": "Ongoing care",
+        "desc": "Ships in 3–5 days. Check-ins and dose adjustments as you go."
+      }
+    ],
+    "alt1": "Patient reviewing her care dashboard on a tablet",
+    "alt2": "Doctor reviewing a care plan with a patient",
+    "alt3": "Phone showing daily health tracking",
+    "online": "100% online",
+    "prescribed": "Plan prescribed, if eligible",
+    "videoPhone": "Video or phone",
+    "ships": "Ships in 3–5 days",
+    "doseReviewed": "Dose reviewed",
+    "more": "How it works"
+  },
+  "plans": {
+    "start": "Start",
+    "low": "low.",
+    "go": "Go",
+    "steady": "steady.",
+    "sub": "Your doctor starts you on a low dose and adjusts it as your body responds.",
+    "isRight": "Is this right for me?",
+    "railTitle": "Doctor-prescribed GLP‑1 plans",
+    "railSub": "Compounded options, prescribed only if you're eligible. More treatments are coming soon.",
+    "previous": "Previous",
+    "next": "Next",
+    "popular": "Popular",
+    "new": "New",
+    "seal1": "503A",
+    "seal2": "PHARMACY",
+    "semaSub": "Compounded · weekly injection",
+    "tirzSub": "Compounded · dual GLP-1/GIP",
+    "from": "From",
+    "perMonth": "{price}/mo",
+    "term": "6-month plan",
+    "ladder": "Starts low → adjusted monthly",
+    "learnMore": "Learn more",
+    "comingSoon": "Coming soon",
+    "soon": [
+      "Hair loss",
+      "Sexual health",
+      "Menopause and hormones",
+      "Thyroid refills",
+      "Nausea relief",
+      "Joint and muscle pain"
+    ],
+    "foot": "Prescription required after evaluation by a licensed provider; not guaranteed. Compounded semaglutide and tirzepatide are prepared by state-licensed 503A pharmacies and are not FDA-approved. Results vary."
+  },
+  "doctors": {
+    "label": "Meet your doctor",
+    "title": "Meet your doctor",
+    "accent": "before you commit.",
+    "list": [
+      {
+        "specialty": "Adult & Pediatric Neurology",
+        "short": "Neurology",
+        "plain": "Care for the brain and nerves"
+      },
+      {
+        "specialty": "Emergency Medicine",
+        "short": "Emergency Medicine",
+        "plain": "Urgent and everyday health problems, including weight"
+      },
+      {
+        "specialty": "Family Medicine",
+        "short": "Family Medicine",
+        "plain": "Everyday health care for adults and families"
+      },
+      {
+        "specialty": "General Practice & Telehealth",
+        "short": "General Practice",
+        "plain": "General health care"
+      },
+      {
+        "specialty": "Anesthesiology, Weight Management & Metabolic Health",
+        "short": "Anesthesiology",
+        "plain": "Anesthesia, weight management and metabolism"
+      }
+    ],
+    "canSee": "Can Dr. {name} see you?",
+    "chooseState": "Choose your state",
+    "yes": "Dr. {name} lists a license in {state}.",
+    "otherDoctors": "Dr. {name} does not list {state}. These doctors do:",
+    "noneListed": "None of these five doctors lists {state}. Call us to ask who can see you:",
+    "experience": "{years}+ years experience",
+    "verify": "Verify this doctor",
+    "call": "or call {phone}",
+    "npiLabel": "NPI {npi} on the NPPES registry (opens in a new tab)",
+    "book": "Book my visit",
+    "portrait": "Portrait of Dr. {name}",
+    "previous": "Previous doctor",
+    "next": "Next doctor",
+    "choose": "Choose a doctor"
+  },
+  "reviews": {
+    "title": "Real patients.",
+    "accent": "Real stories.",
+    "sample": "Sample, replace before launch",
+    "headline": "Patient's headline",
+    "quote": "“Paste a real, verified patient review here, in their own words.”",
+    "name": "Patient name",
+    "verified": "Verified Ongo patient · City, State",
+    "before": "Before",
+    "after": "After",
+    "addBefore": "Add before photo",
+    "choose": "Choose a review",
+    "dot": "Review {n}",
+    "note": "Individual results vary. Reviews shown will be from real Ongo patients; any compensated reviews will be disclosed."
+  },
+  "faq": {
+    "title": "Questions,",
+    "accent": "answered honestly.",
+    "items": [
+      {
+        "q": "How does Ongo work?",
+        "a": "Complete a short online assessment, talk to a licensed doctor by video or phone, and if eligible, your medication ships to your door. Your care team checks in as you go."
+      },
+      {
+        "q": "Am I eligible for GLP-1 treatment?",
+        "a": "Eligibility is decided individually by a licensed provider after reviewing your health history. A prescription is never guaranteed."
+      },
+      {
+        "q": "Do I need insurance?",
+        "a": "No. Ongo is self-pay, and you'll see your costs before you commit."
+      },
+      {
+        "q": "Are compounded semaglutide and tirzepatide FDA-approved?",
+        "a": "No. They're prepared by state-licensed 503A pharmacies, are not FDA-approved, and may differ from approved products."
+      },
+      {
+        "q": "Do I need lab work?",
+        "a": "Your provider may ask for recent labs. We'll guide you on exactly what's needed."
+      },
+      {
+        "q": "How is my medication shipped?",
+        "a": "From a licensed U.S. pharmacy in discreet, temperature-conscious packaging, with tracking. Most orders arrive within 72 hours of shipment."
+      }
+    ],
+    "seeAll": "See all FAQs →",
+    "photoLabel": "A woman enjoying an active, healthy day"
+  },
+  "footer": {
+    "about": "Ongo Weight Loss, LLC connects eligible patients with U.S.-licensed doctors and pharmacies for prescription-based GLP-1 weight loss.",
+    "forYou": "For you",
+    "how": "How it works",
+    "eligible": "Am I eligible?",
+    "doctors": "Our doctors",
+    "pricing": "Pricing",
+    "locations": "Locations",
+    "blog": "Blog",
+    "company": "Company",
+    "aboutOngo": "About Ongo",
+    "editorialTeam": "Editorial team",
+    "editorialPolicy": "Editorial policy",
+    "quality": "Quality & safety",
+    "contact": "Contact us",
+    "legalHeading": "Legal",
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "refund": "Refund & cancellation",
+    "consent": "Telehealth consent",
+    "legit": "LegitScript certified · Verify",
+    "legal": "Prescription treatments are available only after evaluation by a licensed healthcare provider and are not guaranteed. Compounded semaglutide and tirzepatide are prepared by state-licensed 503A pharmacies, are not FDA-approved, and may differ from approved products. Do not use with a personal or family history of medullary thyroid carcinoma or MEN 2. Services are available only where the treating provider is licensed. Individual results vary. Not for emergencies, call 911."
+  },
+  "popup": {
+    "licensedDoctors": "Licensed doctors",
+    "plansFrom": "Plans from {price}/mo · 6-month plan",
+    "title": "Your fresh start",
+    "accent": "is a few minutes away.",
+    "yourGoal": "Your goal:",
+    "lose": "lose {goal}",
+    "goalNote": "A doctor will help you plan for it.",
+    "startHere": "You start here",
+    "startAssessment": "Start my assessment",
+    "fine": "Prescription only after a licensed provider's evaluation. Compounded medications are not FDA-approved.",
+    "offer": "$40 off your first order",
+    "offerCode": "with code",
+    "offerEnds": "Ends Dec 25."
+  },
+  "sidebar": {
+    "label": "Site menu",
+    "closeMenu": "Close menu",
+    "links": [
+      "How it works",
+      "Medications",
+      "Our doctors",
+      "Patient stories",
+      "FAQ"
+    ],
+    "talk": "Talk to a licensed doctor",
+    "fine": "Prescription only after a licensed provider's evaluation. Compounded medications are not FDA-approved."
+  },
+  "blog": {
+    "title": "Learn first.",
+    "accent": "Start when you’re ready.",
+    "all": "See all articles",
+    "startHere": "Start here",
+    "by": "By {name}",
+    "cards": {
+      "glp1": {
+        "topic": "GLP-1",
+        "alt": "Vials of compounded semaglutide and tirzepatide beside a syringe"
+      },
+      "semaglutide": {
+        "topic": "Semaglutide",
+        "alt": "A vial of compounded semaglutide"
+      },
+      "safety": {
+        "topic": "Safety",
+        "alt": "A pregnant person holding their belly, with the words No GLP-1 During Pregnancy"
+      },
+      "tirzepatide": {
+        "topic": "Tirzepatide",
+        "alt": "A person checking a vial of compounded tirzepatide"
+      }
+    }
+  },
+  "cta": {
+    "label": "Meet the doctors behind Ongo",
+    "title": "Your next step",
+    "accent": "can be a small one.",
+    "text": "Answer a few questions online. A licensed doctor decides if treatment is right for you.",
+    "alt": "Five Ongo doctors in white coats and dark green tops"
+  }
+}

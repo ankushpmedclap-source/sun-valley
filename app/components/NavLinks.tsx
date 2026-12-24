@@ -1,20 +1,23 @@
 "use client";
 
+import { useDict, fill } from "./DictProvider";
+import { PRICES } from "../lib/pricing";
 import { useEffect, useRef, useState } from "react";
 
 // Swap these hrefs for real routes once the pages exist.
 const MEDICATIONS = [
-  { name: "Semaglutide", img: "/images/vial-semaglutide.png", href: "#plans" },
-  { name: "Tirzepatide", img: "/images/vial-tirzepatide.png", href: "#plans" },
+  { name: "Semaglutide" as const, img: "/images/vial-semaglutide.png", href: "#plans" },
+  { name: "Tirzepatide" as const, img: "/images/vial-tirzepatide.png", href: "#plans" },
 ];
 
 const LINKS = [
-  { label: "About", href: "#doctors" },
-  { label: "How it works", href: "#how" },
-  { label: "Pricing", href: "#plans" },
-];
+  { key: "about", href: "#doctors" },
+  { key: "how", href: "#how" },
+  { key: "pricing", href: "#plans" },
+] as const;
 
 export default function NavLinks() {
+  const t = useDict();
   const [open, setOpen] = useState(false);
   const itemRef = useRef<HTMLLIElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -62,7 +65,7 @@ export default function NavLinks() {
           // A mouse has already opened it on hover, so its click must not close it
           onClick={(e) => setOpen((o) => (e.detail > 0 && pointer.current === "mouse" ? true : !o))}
         >
-          Weight loss
+          {t.nav.weightLoss}
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
             <path d="M2 3.5l3 3 3-3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
@@ -75,7 +78,7 @@ export default function NavLinks() {
                   <img src={m.img} alt="" />
                   <span>
                     <b>{m.name}</b>
-                    <small>From $179/mo</small>
+                    <small>{fill(t.common.fromPerMonth, { price: `$${PRICES[m.name][6]}` })}</small>
                   </span>
                 </a>
               </li>
@@ -84,9 +87,9 @@ export default function NavLinks() {
         </div>
       </li>
       {LINKS.map((l) => (
-        <li key={l.label}>
+        <li key={l.key}>
           <a href={l.href} className="nav-link">
-            {l.label}
+            {t.nav[l.key]}
           </a>
         </li>
       ))}

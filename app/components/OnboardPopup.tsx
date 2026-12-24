@@ -1,8 +1,10 @@
 "use client";
 
+import { useDict, fill } from "./DictProvider";
 import { useEffect, useRef, useState } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
-import { STEPS } from "./HowItWorksSection";
+import { FROM_PRICE } from "../lib/pricing";
+import { GOALS } from "./GoalOptions";
 
 const AVATARS = ["/images/doc-do.png", "/images/doc-zk.png", "/images/doc-gp.png"];
 
@@ -14,6 +16,7 @@ const PAUSE_MS = 1200;
 
 // Opens once per visit, after someone uses a field marked data-interest. CTAs go straight to the portal.
 export default function OnboardPopup() {
+  const t = useDict();
   const ref = useRef<HTMLDialogElement>(null);
   const [info, setInfo] = useState<{ goal?: string; offer?: boolean }>({});
   const close = () => ref.current?.close();
@@ -33,12 +36,15 @@ export default function OnboardPopup() {
 
     // Each new use restarts the wait, so nobody is interrupted while still adjusting
     const onUse = (e: Event) => {
-      clearTimeout(timer);
       const used = (e.target as Element).closest<HTMLElement>("[data-interest]");
+      // A dropdown counts once a value is picked, so the popup never closes its open list
+      if (used?.tagName === "SELECT" && e.type !== "input") return;
+      clearTimeout(timer);
       // Clicking anything else (a CTA, a menu) cancels a pending popup
       if (!used || shown) return;
       field = used;
-      timer = setTimeout(open, PAUSE_MS);
+      // data-delay gives the visitor longer to read what the field just showed
+      timer = setTimeout(open, Number(used.dataset.delay) || PAUSE_MS);
     };
     // Hold the popup back while a slider is being dragged
     const onDown = () => clearTimeout(timer);
@@ -67,7 +73,7 @@ export default function OnboardPopup() {
       onClick={(e) => e.target === e.currentTarget && close()}
     >
       <div className="ob-in">
-        <button type="button" className="bmi-x" aria-label="Close" onClick={close}>
+        <button type="button" className="bmi-x" aria-label={t.common.close} onClick={close}>
           ✕
         </button>
 
@@ -80,34 +86,34 @@ export default function OnboardPopup() {
               ))}
             </span>
             <span className="sb-doc-t">
-              <b>Licensed doctors</b>
+              <b>{t.popup.licensedDoctors}</b>
               <small>
                 <i aria-hidden="true" />
-                Video visits in all 50 states
+                {t.common.videoAllStates}
               </small>
             </span>
           </div>
         </div>
 
         <div className="ob-body">
-          <span className="hx-pill">Plans from $179/mo</span>
+          <span className="hx-pill">{fill(t.popup.plansFrom, { price: FROM_PRICE })}</span>
           <h2 className="sec-title" id="ob-title">
-            Your fresh start <span>is a few minutes away.</span>
+            {t.popup.title} <span>{t.popup.accent}</span>
           </h2>
           {info.goal && info.goal !== "Not sure" && (
             <p className="ob-goal">
-              Your goal: <b>lose {info.goal}</b>. A doctor will help you plan for it.
+              {t.popup.yourGoal} <b>{fill(t.popup.lose, { goal: t.goals.options[GOALS.indexOf(info.goal)] })}</b>. {t.popup.goalNote}
             </p>
           )}
 
           <ol className="ob-steps">
-            {STEPS.map((s, i) => (
-              <li key={s.num} className={i === 0 ? "on" : undefined}>
-                <b>{s.num}</b>
+            {t.how.steps.map((s, i) => (
+              <li key={i} className={i === 0 ? "on" : undefined}>
+                <b>{i + 1}</b>
                 <span>
                   <strong>
                     {s.title}
-                    {i === 0 && <em>You start here</em>}
+                    {i === 0 && <em>{t.popup.startHere}</em>}
                   </strong>
                   <small>{s.desc}</small>
                 </span>
@@ -119,17 +125,16 @@ export default function OnboardPopup() {
             <p className="ob-offer">
               <span aria-hidden="true">🎁</span>
               <span>
-                <b>$40 off your first order</b> with code <code>GLP40</code>. Ends Dec 25.
+                <b>{t.popup.offer}</b> {t.popup.offerCode} <code>GLP40</code>. {t.popup.offerEnds}
               </span>
             </p>
           )}
 
           <a href={ONBOARD_URL} className="btn btn-ink ob-go">
-            Start my assessment <span aria-hidden="true">→</span>
+            {t.popup.startAssessment} <span aria-hidden="true">→</span>
           </a>
           <p className="ob-fine">
-            Prescription only after a licensed provider&apos;s evaluation. Compounded medications are not
-            FDA-approved.
+            {t.popup.fine}
           </p>
         </div>
       </div>

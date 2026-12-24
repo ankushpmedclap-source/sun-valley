@@ -1,19 +1,23 @@
 "use client";
 
+import { useDict, fill } from "./DictProvider";
 import { useRef } from "react";
 import type { CSSProperties } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
+import { PRICES } from "../lib/pricing";
 
+// Names are in plans.soon, in the same order
 const COMING_SOON = [
-  { name: "Hair loss", img: "hair-loss.avif" },
-  { name: "Sexual health", img: "Sexual health.avif" },
-  { name: "Menopause and hormones", img: "Menopause and hormones.avif" },
-  { name: "Thyroid refills", img: "Thyroid refills.avif" },
-  { name: "Nausea relief", img: "Nausea relief.avif" },
-  { name: "Joint and muscle pain", img: "Joint and muscle pain.avif" },
+  "hair-loss.avif",
+  "Sexual health.avif",
+  "Menopause and hormones.avif",
+  "Thyroid refills.avif",
+  "Nausea relief.avif",
+  "Joint and muscle pain.avif",
 ];
 
 export default function TreatmentPanel() {
+  const t = useDict();
   const railRef = useRef<HTMLDivElement>(null);
 
   const scrollRail = (dir: number) => {
@@ -32,10 +36,10 @@ export default function TreatmentPanel() {
       <div className="panel-head">
         <h2 className="cover rv">
           <span>
-            Start <br />low.
+            {t.plans.start} <br />{t.plans.low}
           </span>{" "}
           <span>
-            Go <br />steady.
+            {t.plans.go} <br />{t.plans.steady}
           </span>
         </h2>
         <img
@@ -46,15 +50,14 @@ export default function TreatmentPanel() {
         />
         <div className="ptext">
           <p className="panel-sub rv">
-            Your doctor starts you on a low dose and adjusts it as your body
-            responds.
+            {t.plans.sub}
           </p>
           <div className="panel-ctas rv">
             <a href={ONBOARD_URL} className="btn btn-ink">
-              Get started <span className="arr">→</span>
+              {t.common.getStarted} <span className="arr">→</span>
             </a>
             <a href={ONBOARD_URL} className="btn btn-white">
-              Is this right for me?
+              {t.plans.isRight}
             </a>
           </div>
         </div>
@@ -63,23 +66,22 @@ export default function TreatmentPanel() {
       <div className="rail-wrap">
         <div className="rail-head">
           <p>
-            Doctor-prescribed GLP‑1 plans <span className="cnt">2</span>
+            {t.plans.railTitle} <span className="cnt">2</span>
           </p>
           <span className="rh-sub">
-            Compounded options, prescribed only if you&apos;re eligible. More
-            treatments are coming soon.
+            {t.plans.railSub}
           </span>
           <div className="arrows">
             <button
               type="button"
-              aria-label="Previous"
+              aria-label={t.plans.previous}
               onClick={() => scrollRail(-1)}
             >
               ←
             </button>
             <button
               type="button"
-              aria-label="Next"
+              aria-label={t.plans.next}
               onClick={() => scrollRail(1)}
             >
               →
@@ -91,7 +93,7 @@ export default function TreatmentPanel() {
           <article className="card">
             <div className="card-tags">
               <span className="tag">Rx</span>
-              <span className="tag o">Popular</span>
+              <span className="tag o">{t.plans.popular}</span>
             </div>
             <div
               className="ph fill"
@@ -103,9 +105,9 @@ export default function TreatmentPanel() {
               }
             >
               <span className="seal">
-                503A
+                {t.plans.seal1}
                 <br />
-                PHARMACY
+                {t.plans.seal2}
               </span>
             </div>
             <div className="card-row">
@@ -113,10 +115,11 @@ export default function TreatmentPanel() {
                 <h3>
                   <em>01</em>Semaglutide
                 </h3>
-                <div className="sub">Compounded · weekly injection</div>
+                <div className="sub">{t.plans.semaSub}</div>
               </div>
               <div className="price">
-                From<b>$179/mo</b>
+                {t.plans.from}<b>{fill(t.plans.perMonth, { price: `$${PRICES.Semaglutide[6]}` })}</b>
+                <small>{t.plans.term}</small>
               </div>
             </div>
             <div className="ladder">
@@ -125,14 +128,14 @@ export default function TreatmentPanel() {
               <i />
               <i />
               <i />
-              <span>Starts low → adjusted monthly</span>
+              <span>{t.plans.ladder}</span>
             </div>
             <div className="card-btns">
               <a href={ONBOARD_URL} className="btn btn-white">
-                Get started
+                {t.common.getStarted}
               </a>
               <a href="#" className="btn btn-line">
-                Learn more
+                {t.plans.learnMore}
               </a>
             </div>
           </article>
@@ -140,7 +143,7 @@ export default function TreatmentPanel() {
           <article className="card">
             <div className="card-tags">
               <span className="tag">Rx</span>
-              <span className="tag o">New</span>
+              <span className="tag o">{t.plans.new}</span>
             </div>
             <div
               className="ph fill"
@@ -152,9 +155,9 @@ export default function TreatmentPanel() {
               }
             >
               <span className="seal">
-                503A
+                {t.plans.seal1}
                 <br />
-                PHARMACY
+                {t.plans.seal2}
               </span>
             </div>
             <div className="card-row">
@@ -162,10 +165,11 @@ export default function TreatmentPanel() {
                 <h3>
                   <em>02</em>Tirzepatide
                 </h3>
-                <div className="sub">Compounded · dual GLP-1/GIP</div>
+                <div className="sub">{t.plans.tirzSub}</div>
               </div>
               <div className="price">
-                From<b>$179/mo</b>
+                {t.plans.from}<b>{fill(t.plans.perMonth, { price: `$${PRICES.Tirzepatide[6]}` })}</b>
+                <small>{t.plans.term}</small>
               </div>
             </div>
             <div className="ladder">
@@ -174,34 +178,32 @@ export default function TreatmentPanel() {
               <i />
               <i />
               <i />
-              <span>Starts low → adjusted monthly</span>
+              <span>{t.plans.ladder}</span>
             </div>
             <div className="card-btns">
               <a href={ONBOARD_URL} className="btn btn-white">
-                Get started
+                {t.common.getStarted}
               </a>
               <a href="#" className="btn btn-line">
-                Learn more
+                {t.plans.learnMore}
               </a>
             </div>
           </article>
 
-          {COMING_SOON.map((item) => (
-            <article className="card soon" key={item.name}>
+          {COMING_SOON.map((img, i) => (
+            <article className="card soon" key={img}>
               <div className="ph soon-art">
-                <img src={`/images/coming soon/${item.img}`} alt="" loading="lazy" />
-                <span className="soon-label">Coming soon</span>
+                <img src={`/images/coming soon/${img}`} alt="" loading="lazy" />
+                <span className="soon-label">{t.plans.comingSoon}</span>
               </div>
-              <h3>{item.name}</h3>
+              <h3>{t.plans.soon[i]}</h3>
             </article>
           ))}
         </div>
       </div>
 
       <p className="panel-foot">
-        Prescription required after evaluation by a licensed provider; not
-        guaranteed. Compounded semaglutide and tirzepatide are prepared by
-        state-licensed 503A pharmacies and are not FDA-approved. Results vary.
+        {t.plans.foot}
       </p>
     </section>
   );

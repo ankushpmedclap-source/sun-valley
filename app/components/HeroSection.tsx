@@ -1,30 +1,19 @@
 "use client";
 
+import { useDict, fill } from "./DictProvider";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import GoalOptions from "./GoalOptions";
 import { ONBOARD_URL } from "../lib/onboard";
-
-const ROTATING_PHRASES = [
-  "doctor-led.",
-  "personalized.",
-  "made simple.",
-  "on your terms.",
-];
-
-const ELIGIBILITY_QUESTIONS = [
-  "What's your goal weight?",
-  "Any current medications?",
-  "Health conditions to note?",
-  "Ready for your doctor visit",
-];
-
+import { FROM_PRICE, FROM_PRICE_TOTAL } from "../lib/pricing";
 
 export default function HeroSection() {
+  const t = useDict();
+  const { title, phrases, questions } = t.hero;
   const rotRef = useRef<HTMLSpanElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
   const [selectedGoal, setSelectedGoal] = useState("20–50 lbs");
-  const [typedQuestion, setTypedQuestion] = useState(ELIGIBILITY_QUESTIONS[0]);
+  const [typedQuestion, setTypedQuestion] = useState(questions[0]);
   const [progressPct, setProgressPct] = useState(25);
 
   // Hero headline rotator
@@ -49,7 +38,7 @@ export default function HeroSection() {
       a.classList.remove("on");
       a.classList.add("out");
       b.classList.add("on");
-      h.setAttribute("aria-label", `Weight loss, ${b.textContent}`);
+      h.setAttribute("aria-label", `${title} ${b.textContent}`);
     };
 
     const run = () => {
@@ -72,7 +61,7 @@ export default function HeroSection() {
       if (timer) clearInterval(timer);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [title]);
 
   // Eligibility typing preview
   useEffect(() => {
@@ -83,10 +72,10 @@ export default function HeroSection() {
 
     const typeQuestion = () => {
       if (cancelled) return;
-      const text = ELIGIBILITY_QUESTIONS[qi];
+      const text = questions[qi];
       let i = 0;
       setTypedQuestion("");
-      setProgressPct(((qi + 1) / ELIGIBILITY_QUESTIONS.length) * 100);
+      setProgressPct(((qi + 1) / questions.length) * 100);
 
       iv = setInterval(() => {
         i += 1;
@@ -94,7 +83,7 @@ export default function HeroSection() {
         if (i >= text.length) {
           if (iv) clearInterval(iv);
           nextTimeout = setTimeout(() => {
-            qi = (qi + 1) % ELIGIBILITY_QUESTIONS.length;
+            qi = (qi + 1) % questions.length;
             typeQuestion();
           }, 1600);
         }
@@ -108,16 +97,16 @@ export default function HeroSection() {
       if (iv) clearInterval(iv);
       if (nextTimeout) clearTimeout(nextTimeout);
     };
-  }, []);
+  }, [questions]);
 
   return (
     <section className="intro">
       <div className="wrap">
         <div className="intro-top rv">
-          <h1 ref={h1Ref} aria-label="Weight loss, doctor-led.">
-            Weight loss,{" "}
+          <h1 ref={h1Ref} aria-label={`${title} ${phrases[0]}`}>
+            {title}{" "}
             <span className="rot" id="rot" ref={rotRef} aria-hidden="true">
-              {ROTATING_PHRASES.map((phrase, idx) => (
+              {phrases.map((phrase, idx) => (
                 <i key={phrase} className={idx === 0 ? "on" : undefined}>
                   {phrase}
                 </i>
@@ -125,9 +114,9 @@ export default function HeroSection() {
             </span>
           </h1>
           <p className="intro-note">
-            Real physicians. Low-dose GLP-1 plans.
+            {t.hero.note1}
             <br />
-            Adjusted every step, 100% online.
+            {t.hero.note2}
           </p>
         </div>
 
@@ -142,11 +131,19 @@ export default function HeroSection() {
               }
             />
             <h2>
-              Start your
+              {t.hero.start1}
               <br />
-              weight loss today
+              {t.hero.start2}
             </h2>
-            <span className="btn btn-white">See if I&apos;m eligible →</span>
+            <p className="hero-price">
+              <span>{t.hero.priceFrom}</span>
+              <strong>
+                {FROM_PRICE}
+                <em>{t.hero.priceUnit}</em>
+              </strong>
+              <small>{fill(t.hero.priceTerm, { total: FROM_PRICE_TOTAL })}</small>
+            </p>
+            <span className="btn btn-white">{t.common.seeIfEligible} →</span>
           </a>
 
           <a href="#doctors" className="tile t-doc">
@@ -159,23 +156,23 @@ export default function HeroSection() {
               }
             />
             <h2>
-              The doctors
+              {t.hero.doctors1}
               <br />
-              behind your plan
+              {t.hero.doctors2}
             </h2>
           </a>
 
           <a
             href={ONBOARD_URL}
             className="t-stat t-check"
-            aria-label="Check if you're eligible"
+            aria-label={t.hero.checkLabel}
           >
             <span className="chk-img" />
             <div className="stat-top">
               <span className="pulse" />
-              <span>Eligibility check · open now</span>
+              <span>{t.hero.checkStatus}</span>
             </div>
-            <h3 className="chk-h">Am I a good fit?</h3>
+            <h3 className="chk-h">{t.hero.goodFit}</h3>
             <div className="qprev">
               <span className="qtxt" id="qtxt">
                 {typedQuestion}
@@ -186,7 +183,7 @@ export default function HeroSection() {
               <i style={{ width: `${progressPct}%` }} />
             </div>
             <div className="chk-foot">
-              <span>5–15 min · 100% online</span>
+              <span>{t.hero.duration}</span>
             </div>
           </a>
         </div>
@@ -197,10 +194,10 @@ export default function HeroSection() {
             e.preventDefault();
           }}
         >
-          <span className="goal-q">How much would you like to lose?</span>
+          <span className="goal-q">{t.hero.goalQuestion}</span>
           <GoalOptions className="goal-opts" value={selectedGoal} onChange={setSelectedGoal} />
           <a href={ONBOARD_URL} className="btn btn-ink goal-go">
-            Check eligibility →
+            {t.hero.checkEligibility}
           </a>
         </form>
       </div>

@@ -1,7 +1,9 @@
 "use client";
 
+import { useDict } from "./DictProvider";
 import { useCallback, useRef, useState } from "react";
 import NavLinks from "./NavLinks";
+import LangToggle from "./LangToggle";
 import SidebarMenu from "./SidebarMenu";
 import { ONBOARD_URL } from "../lib/onboard";
 
@@ -10,6 +12,7 @@ const MENU_ID = "site-menu";
 const SHOW_MENU = false;
 
 export default function Navbar() {
+  const t = useDict();
   const [open, setOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => setOpen(false), []);
@@ -18,7 +21,7 @@ export default function Navbar() {
     <>
       <div className="announce">
         <div className="wrap">
-          <p>Doctor visits now available in all 50 states</p>
+          <p>{t.announce.text}</p>
           <ul className="announce-contact">
             <li>
               <a href="tel:+18886555267">
@@ -28,7 +31,7 @@ export default function Navbar() {
                   </svg>
                 </span>
                 <span className="ac-text">
-                  <span className="ac-label">Call us at:</span> <b>+1 (888) 655-5267</b>
+                  <span className="ac-label">{t.announce.call}</span> <b>+1 (888) 655-5267</b>
                 </span>
               </a>
             </li>
@@ -41,7 +44,7 @@ export default function Navbar() {
                   </svg>
                 </span>
                 <span className="ac-text">
-                  <span className="ac-label">Email us at:</span> <b>info@ongoweightloss.com</b>
+                  <span className="ac-label">{t.announce.email}</span> <b>info@ongoweightloss.com</b>
                 </span>
               </a>
             </li>
@@ -51,7 +54,7 @@ export default function Navbar() {
 
       <nav>
         <div className="wrap">
-          <a href="#" className="logo" aria-label="Ongo Weight Loss home">
+          <a href="#" className="logo" aria-label={t.common.homeLabel}>
             <img
               src="/images/ongo-main-logo.svg"
               alt="Ongo Weight Loss"
@@ -61,12 +64,13 @@ export default function Navbar() {
           </a>
           <NavLinks />
           <div className="nav-r">
+            <LangToggle />
             {/* Swap these hrefs for the real login and signup routes once they exist */}
             <a href="#" className="btn btn-outline">
-              Log in
+              {t.common.logIn}
             </a>
             <a href={ONBOARD_URL} className="btn btn-ink">
-              Get started <span aria-hidden="true">→</span>
+              {t.common.getStarted} <span aria-hidden="true">→</span>
             </a>
             {SHOW_MENU && (
               <button

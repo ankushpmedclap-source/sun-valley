@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
+import { PRICES } from "../lib/pricing";
 
 const MEDICATIONS = [
   {
@@ -22,8 +23,7 @@ const PLANS = [
   {
     name: "Kickstart",
     len: "1 month",
-    price: "249",
-    total: "$249 total",
+    months: 1 as const,
     badgeText: "Billed monthly",
     badgeMuted: true,
     bars: 1,
@@ -33,9 +33,8 @@ const PLANS = [
   {
     name: "Momentum",
     len: "3 months",
-    price: "199",
-    total: "$597 total",
-    badgeText: "Save $150",
+    months: 3 as const,
+    badgeText: "Save $30",
     badgeMuted: false,
     bars: 3,
     consultations: "3 virtual doctor consultations",
@@ -44,9 +43,8 @@ const PLANS = [
   {
     name: "Transform",
     len: "6 months",
-    price: "179",
-    total: "$1,074 total",
-    badgeText: "Save $420",
+    months: 6 as const,
+    badgeText: "Save $120",
     badgeMuted: false,
     bars: 6,
     consultations: "6 virtual doctor consultations",
@@ -150,7 +148,9 @@ export default function PricingSection() {
         </div>
 
         <div className="pr-grid rv">
-          {PLANS.map((plan) => (
+          {PLANS.map((plan) => {
+            const price = PRICES[activeMed.label][plan.months];
+            return (
             <article
               key={plan.name}
               className={`pc${plan.featured ? " pc-feat" : ""}`}
@@ -171,14 +171,14 @@ export default function PricingSection() {
               </div>
               <div className="pc-price">
                 <span className="cur">$</span>
-                <span className="amt">{plan.price}</span>
+                <span className="amt">{price}</span>
                 <span className="per">/mo</span>
               </div>
               <p className={`pc-med${swapping ? " swap" : ""}`}>
                 {activeMed.med}
               </p>
               <p className="pc-tot">
-                {plan.total}{" "}
+                ${(price * plan.months).toLocaleString("en-US")} total{" "}
                 <b className={plan.badgeMuted ? "none" : undefined}>
                   {plan.badgeText}
                 </b>
@@ -223,7 +223,8 @@ export default function PricingSection() {
                 Get started <span className="arr">→</span>
               </a>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         <div className="pr-foot rv">

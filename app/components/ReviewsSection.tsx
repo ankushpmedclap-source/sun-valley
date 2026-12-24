@@ -1,9 +1,12 @@
 "use client";
 
+import { useDict, fill } from "./DictProvider";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
 
-const REVIEWS = [
+// `bg` is the "after" photo. Set `before` to the same patient's earlier photo,
+// e.g. "url('/images/stories/name-before.jpg') center/cover no-repeat".
+const REVIEWS: { bg: string; before?: string }[] = [
   {
     bg: "url('/images/hero-check.jpg') 60% 40%/cover no-repeat,linear-gradient(150deg,#F8E6D8,#E9C3A6)",
   },
@@ -25,6 +28,7 @@ const REVIEWS = [
 ];
 
 export default function ReviewsSection() {
+  const t = useDict();
   const secRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [cur, setCur] = useState(0);
@@ -160,7 +164,7 @@ export default function ReviewsSection() {
       id="stories"
       ref={secRef}
     >
-      <SectionHeading title="Real patients." accent="Real stories." />
+      <SectionHeading title={t.reviews.title} accent={t.reviews.accent} />
       <div
         className="rvw-stage rv"
         id="rvw"
@@ -193,18 +197,26 @@ export default function ReviewsSection() {
             }}
           >
             <div className="rc-txt">
-              <span className="rc-sample">Sample, replace before launch</span>
-              <h3>Patient&apos;s headline</h3>
-              <blockquote>
-                “Paste a real, verified patient review here, in their own
-                words.”
-              </blockquote>
+              <span className="rc-sample">{t.reviews.sample}</span>
+              <h3>{t.reviews.headline}</h3>
+              <blockquote>{t.reviews.quote}</blockquote>
               <div className="rc-who">
-                <span>Patient name</span>
-                <span>Verified Ongo patient · City, State</span>
+                <span>{t.reviews.name}</span>
+                <span>{t.reviews.verified}</span>
               </div>
             </div>
-            <div className="rc-img" style={{ background: r.bg }} />
+            <div className="rc-img">
+              <div
+                className="rc-shot rc-before"
+                style={r.before ? { background: r.before } : undefined}
+              >
+                <span className="rc-tag">{t.reviews.before}</span>
+                {!r.before && <span className="rc-empty">{t.reviews.addBefore}</span>}
+              </div>
+              <div className="rc-shot" style={{ background: r.bg }}>
+                <span className="rc-tag">{t.reviews.after}</span>
+              </div>
+            </div>
           </article>
         ))}
       </div>
@@ -212,13 +224,13 @@ export default function ReviewsSection() {
         className="rvw-dots"
         id="rvwDots"
         role="tablist"
-        aria-label="Choose a review"
+        aria-label={t.reviews.choose}
       >
         {REVIEWS.map((_, k) => (
           <button
             key={k === cur ? `dot-${k}-${dotKey}` : k}
             type="button"
-            aria-label={`Review ${k + 1}`}
+            aria-label={fill(t.reviews.dot, { n: k + 1 })}
             aria-selected={k === cur}
             className={k === cur ? "on" : undefined}
             onClick={() => go(k)}
@@ -226,8 +238,7 @@ export default function ReviewsSection() {
         ))}
       </div>
       <p className="rvw-note">
-        Individual results vary. Reviews shown will be from real Ongo patients;
-        any compensated reviews will be disclosed.
+        {t.reviews.note}
       </p>
     </section>
   );

@@ -1,7 +1,9 @@
 "use client";
 
+import { useDict, fill } from "./DictProvider";
 import { useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
+import Gauge from "./Gauge";
 import { ONBOARD_URL } from "../lib/onboard";
 
 // Transparent cut-out images for the middle card. Add or swap file paths here.
@@ -34,21 +36,13 @@ const LINE = POINTS.slice(1).reduce((d, p, i) => {
 }, `M${px(0)} ${py(0)}`);
 
 const ZONES = [
-  { from: 15, to: 18.5, color: "#9CC3D5", label: "Underweight", range: "Under 18.5" },
-  { from: 18.5, to: 25, color: "#6FB58F", label: "Healthy", range: "18.5 – 24.9" },
-  { from: 25, to: 30, color: "#F4C16A", label: "Overweight", range: "25 – 29.9" },
-  { from: 30, to: 45, color: "#E8783C", label: "Obesity", range: "30 and above" },
+  { from: 15, to: 18.5, color: "#9CC3D5" },
+  { from: 18.5, to: 25, color: "#6FB58F" },
+  { from: 25, to: 30, color: "#F4C16A" },
+  { from: 30, to: 45, color: "#E8783C" },
 ];
 
 const angle = (bmi: number) => ((Math.min(45, Math.max(15, bmi)) - 15) / 30) * 180;
-
-function arc(from: number, to: number) {
-  const at = (bmi: number) => {
-    const a = Math.PI - (angle(bmi) * Math.PI) / 180;
-    return `${(110 + 90 * Math.cos(a)).toFixed(2)} ${(110 - 90 * Math.sin(a)).toFixed(2)}`;
-  };
-  return `M ${at(from)} A 90 90 0 0 1 ${at(to)}`;
-}
 
 // Each image slides in from the right and leaves to the left
 function SlidingPhotos() {
@@ -70,31 +64,28 @@ function SlidingPhotos() {
 }
 
 export default function BmiSection() {
+  const t = useDict();
   const [height, setHeight] = useState(66);
   const [weight, setWeight] = useState(200);
   const [at, setAt] = useState(POINTS.length - 1);
 
   const bmi = (703 * weight) / (height * height);
-  const zone = ZONES.find((z) => bmi < z.to) ?? ZONES[ZONES.length - 1];
+  const zones = ZONES.map((z, i) => ({ ...z, ...t.bmi.zones[i] }));
+  const zone = zones.find((z) => bmi < z.to) ?? zones[zones.length - 1];
   const eligible = bmi >= MIN_BMI;
   const point = POINTS[at];
   const loss = Math.round(weight * point.share);
   const bmiThen = (703 * (weight - loss)) / (height * height);
-  const fill = (v: number, min: number, max: number) => `${((v - min) / (max - min)) * 100}%`;
+  const percent = (v: number, min: number, max: number) => `${((v - min) / (max - min)) * 100}%`;
   const popup = useRef<HTMLDialogElement>(null);
   const close = () => popup.current?.close();
 
   const gauge = (
     <div className="bmi-gauge">
-      <svg viewBox="0 0 220 125" fill="none" aria-hidden="true">
-        {ZONES.map((z) => (
-          <path key={z.label} d={arc(z.from + 0.3, z.to - 0.3)} stroke={z.color} strokeWidth="16" />
-        ))}
-        <g className="bmi-needle" style={{ transform: `rotate(${angle(bmi)}deg)` }}>
-          <path d="M110 106 L40 110 L110 114 Z" fill="#141414" />
-        </g>
-        <circle cx="110" cy="110" r="8" fill="#141414" />
-      </svg>
+      <Gauge
+        segments={ZONES.map((z) => ({ from: angle(z.from + 0.3), to: angle(z.to - 0.3), color: z.color }))}
+        needle={angle(bmi)}
+      />
       <output aria-live="polite">
         <b>{bmi.toFixed(1)}</b>
         <span style={{ background: zone.color }}>{zone.label}</span>
@@ -105,7 +96,7 @@ export default function BmiSection() {
   const estimate = eligible ? (
     <>
       <div className="bmi-head" aria-live="polite">
-        <small>Estimated change by month {point.month}</small>
+        <small>{fill(t.bmi.estimated, { month: point.month })}</small>
         <p className="bmi-num">
           −{loss}
           <span>lbs*</span>
@@ -124,10 +115,10 @@ export default function BmiSection() {
             <circle key={p.month} className={i === at ? "on" : undefined} cx={px(p.month)} cy={py(p.share)} r={i === at ? 7 : 4} />
           ))}
         </svg>
-        <div className="bmi-months" role="group" aria-label="Choose a time" data-interest>
+        <div className="bmi-months" role="group" aria-label={t.bmi.chooseTime} data-interest>
           {POINTS.slice(1).map((p, i) => (
             <button key={p.month} type="button" aria-pressed={at === i + 1} onClick={() => setAt(i + 1)}>
-              {p.month} mo
+              {p.month} {t.bmi.monthShort}
             </button>
           ))}
         </div>
@@ -135,13 +126,13 @@ export default function BmiSection() {
   
       <dl className="bmi-compare">
         <div>
-          <dt>Weight</dt>
+          <dt>{t.bmi.weight}</dt>
           <dd>
             <s>{weight}</s> → <b>{weight - loss} lbs</b>
           </dd>
         </div>
         <div>
-          <dt>BMI</dt>
+          <dt>{t.bmi.bmi}</dt>
           <dd>
             <s>{bmi.toFixed(1)}</s> → <b>{bmiThen.toFixed(1)}</b>
           </dd>
@@ -150,43 +141,45 @@ export default function BmiSection() {
     </>
   ) : (
     <p className="bmi-none">
-      GLP-1 treatment is usually for a BMI of {MIN_BMI} or higher. A doctor can tell you what suits you.
+      {fill(t.bmi.none, { min: MIN_BMI })}
     </p>
   );
 
   return (
     <section className="bmi" id="bmi">
       <div className="wrap">
-        <SectionHeading title="See what’s possible" accent="for you." />
+        <SectionHeading title={t.bmi.title} accent={t.bmi.accent} />
 
         <div className="bmi-grid">
           <div className="bmi-card">
-            <a href={BMI_GUIDE_URL} className="bmi-info" aria-label="How this BMI calculator works">
+            {/* The guide page does not exist yet; app/[lang] makes the linter think it does */}
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+            <a href={BMI_GUIDE_URL} className="bmi-info" aria-label={t.bmi.howLabel}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
                 <path d="M12 11v5M12 8h.01" />
               </svg>
-              <span>How it&apos;s calculated</span>
+              <span>{t.bmi.how}</span>
             </a>
             {gauge}
 
             <label className="bmi-range" data-interest>
               <span>
-                Height
+                {t.bmi.height}
                 <b>
                   {Math.floor(height / 12)}′ {height % 12}″
                 </b>
               </span>
-              <input type="range" min={54} max={84} value={height} style={{ "--p": fill(height, 54, 84) } as React.CSSProperties} onChange={(e) => setHeight(+e.target.value)} />
+              <input type="range" min={54} max={84} value={height} style={{ "--p": percent(height, 54, 84) } as React.CSSProperties} onChange={(e) => setHeight(+e.target.value)} />
             </label>
             <label className="bmi-range" data-interest>
               <span>
-                Weight<b>{weight} lbs</b>
+                {t.bmi.weight}<b>{weight} lbs</b>
               </span>
-              <input type="range" min={100} max={400} value={weight} style={{ "--p": fill(weight, 100, 400) } as React.CSSProperties} onChange={(e) => setWeight(+e.target.value)} />
+              <input type="range" min={100} max={400} value={weight} style={{ "--p": percent(weight, 100, 400) } as React.CSSProperties} onChange={(e) => setWeight(+e.target.value)} />
             </label>
             <button type="button" className="btn btn-outline bmi-see" onClick={() => popup.current?.showModal()}>
-              See my result
+              {t.bmi.seeResult}
             </button>
           </div>
 
@@ -195,32 +188,28 @@ export default function BmiSection() {
           <div className="bmi-card bmi-result">
             {estimate}
             <a href={ONBOARD_URL} className="btn btn-ink">
-              Check my eligibility <span aria-hidden="true">→</span>
+              {t.bmi.checkMine} <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
         <p className="bmi-fine">
-          *Illustration, not a promise. Based on an average of about 15% of body weight over 68 weeks in a
-          clinical trial of FDA-approved semaglutide 2.4 mg with diet and exercise; earlier months are
-          approximate. Lower doses may give
-          less. Compounded medications are not FDA-approved and were not studied. Treatment usually needs a
-          BMI of 30+, or 27+ with a weight-related condition. A licensed provider decides.
+          {t.bmi.fine}
         </p>
       </div>
 
-      <dialog ref={popup} className="bmi-pop" aria-label="Your result" onClick={(e) => e.target === e.currentTarget && close()}>
+      <dialog ref={popup} className="bmi-pop" aria-label={t.bmi.yourResult} onClick={(e) => e.target === e.currentTarget && close()}>
         <div className="bmi-pop-in">
-          <button type="button" className="bmi-x" aria-label="Close" onClick={close}>
+          <button type="button" className="bmi-x" aria-label={t.common.close} onClick={close}>
             ✕
           </button>
 
           <div className="bmi-pop-col">
-            <h3>Your result</h3>
+            <h3>{t.bmi.yourResult}</h3>
             {gauge}
             <ul className="bmi-zones">
-              {ZONES.map((z) => (
-                <li key={z.label} className={z === zone ? "on" : undefined}>
+              {zones.map((z) => (
+                <li key={z.from} className={z.from === zone.from ? "on" : undefined}>
                   <i style={{ background: z.color }} />
                   {z.label}
                   <span>{z.range}</span>
@@ -233,13 +222,11 @@ export default function BmiSection() {
 
           <div className="bmi-pop-foot">
             <a href={ONBOARD_URL} className="btn btn-ink" onClick={close}>
-              Check my eligibility <span aria-hidden="true">→</span>
+              {t.bmi.checkMine} <span aria-hidden="true">→</span>
             </a>
             <p>
-              {eligible && "*Illustration, not a promise: about 15% average loss in a 68-week trial of FDA-approved semaglutide 2.4 mg with diet and exercise; earlier months are approximate. "}
-              Compounded medications are not FDA-approved. Side effects may include nausea and
-              diarrhea. BMI can mislead for muscular people, pregnant people, older adults and some
-              ethnic groups. Only a licensed provider can decide if treatment is right for you.
+              {eligible && `${t.bmi.popFine} `}
+              {t.bmi.popWarning}
             </p>
           </div>
         </div>

@@ -1,39 +1,52 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import { Outfit } from "next/font/google";
+import "../globals.css";
+import { notFound } from "next/navigation";
+import DictProvider from "../components/DictProvider";
+import { getDictionary, hasLocale, LOCALES } from "../dictionaries";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const outfit = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-jakarta",
+  variable: "--font-outfit",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["500"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+export function generateStaticParams() {
+  return LOCALES.map((lang) => ({ lang }));
+}
 
-export const metadata: Metadata = {
-  title: "Ongo Weight Loss | Doctor-Supervised GLP-1 Care",
-  description:
-    "Online, doctor-supervised GLP-1 weight-loss clinic. Real physicians, low-dose GLP-1 plans, adjusted every step, 100% online.",
-};
+export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const { meta } = await getDictionary(lang);
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+  return {
+    metadataBase: new URL("https://ongoweightloss.com"),
+    title: meta.title,
+    description: meta.description,
+    alternates: {
+      canonical: lang === "en" ? "/" : `/${lang}`,
+      languages: { en: "/", es: "/es" },
+    },
+  };
+}
+
+export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
+  const { lang } = await params;
+  if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
+
   return (
     <html
-      lang="en"
-      className={`${plusJakarta.variable} ${jetbrainsMono.variable}`}
+      lang={lang}
+      className={outfit.variable}
       suppressHydrationWarning
     >
-      <body suppressHydrationWarning>{children}</body>
+      <body suppressHydrationWarning>
+        <DictProvider lang={lang} dict={dict}>
+          {children}
+        </DictProvider>
+      </body>
     </html>
   );
 }

@@ -1,20 +1,17 @@
 "use client";
 
+import { useDict } from "./DictProvider";
 import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 
 export interface TrustItem {
-  id: string;
-  label: string;
-  sublabel?: string;
+  id: "rating" | "patients" | "doctors" | "hipaa" | "pharmacy";
   icon: ReactNode;
 }
 
 const TRUST_ITEMS: TrustItem[] = [
   {
     id: "rating",
-    label: "4.9/5 Rating",
-    sublabel: "Verified patient reviews",
     icon: (
       <svg
         width="18"
@@ -33,8 +30,6 @@ const TRUST_ITEMS: TrustItem[] = [
   },
   {
     id: "patients",
-    label: "50,000+ Patients Served",
-    sublabel: "Across all 50 states",
     icon: (
       <svg
         width="18"
@@ -56,8 +51,6 @@ const TRUST_ITEMS: TrustItem[] = [
   },
   {
     id: "doctors",
-    label: "Board-Certified Doctors",
-    sublabel: "100% physician-led",
     icon: (
       <svg
         width="18"
@@ -78,8 +71,6 @@ const TRUST_ITEMS: TrustItem[] = [
   },
   {
     id: "hipaa",
-    label: "HIPAA Compliant",
-    sublabel: "Private & encrypted care",
     icon: (
       <svg
         width="18"
@@ -99,8 +90,6 @@ const TRUST_ITEMS: TrustItem[] = [
   },
   {
     id: "pharmacy",
-    label: "Licensed U.S. Pharmacy",
-    sublabel: "503A compounded fulfillment",
     icon: (
       <svg
         width="18"
@@ -129,6 +118,7 @@ const SPEED = 40; // pixels per second
 const COPIES = 3; // repeats of the list, so the loop has no visible end
 
 export default function TrustBar() {
+  const t = useDict();
   const railRef = useRef<HTMLDivElement>(null);
 
   // Moves on its own, loops in both directions, and can be dragged or swiped
@@ -211,7 +201,7 @@ export default function TrustBar() {
   }, []);
 
   return (
-    <section className="trust" aria-label="Trust and clinical credentials">
+    <section className="trust" aria-label={t.trust.label}>
       <div className="wrap">
         <div className="trust-view rv">
           <div className="trust-rail" ref={railRef}>
@@ -222,8 +212,8 @@ export default function TrustBar() {
                   <li key={item.id} className="trust-item">
                     <span className="trust-ico">{item.icon}</span>
                     <span className="trust-txt">
-                      <strong>{item.label}</strong>
-                      {item.sublabel && <small>{item.sublabel}</small>}
+                      <strong>{t.trust[item.id].label}</strong>
+                      <small>{t.trust[item.id].sublabel}</small>
                     </span>
                   </li>
                 ))}

@@ -1,10 +1,45 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import type { CSSProperties } from "react";
+import { useDict } from "./DictProvider";
+import LangToggle from "./LangToggle";
 import { ONBOARD_URL } from "../lib/onboard";
+// The big name is drawn letter by letter, so each one can drop in on its own
+const NAME = [..."Ongo"];
+
 export default function Footer() {
+  const t = useDict();
+  const markRef = useRef<HTMLDivElement>(null);
+
+  // The letters drop in once. They are visible without JavaScript; this only hides them
+  // while the name is still below the screen.
+  useEffect(() => {
+    const mark = markRef.current;
+    if (!mark || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    if (mark.getBoundingClientRect().top < window.innerHeight) return;
+    mark.classList.add("wait");
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        mark.classList.remove("wait");
+        observer.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(mark);
+    return () => {
+      observer.disconnect();
+      mark.classList.remove("wait");
+    };
+  }, []);
+
   return (
-    <footer>
-      <div className="f-top">
-        <div className="f-brand">
-          <a href="#" className="logo" aria-label="Ongo Weight Loss home">
+    <footer className="ft">
+      <div className="wrap">
+      <div className="ft-top">
+        <div className="ft-brand">
+          <a href="#" className="logo" aria-label={t.common.homeLabel}>
             <img
               src="/images/ongo-main-logo.svg"
               alt="Ongo Weight Loss"
@@ -13,10 +48,9 @@ export default function Footer() {
             />
           </a>
           <p>
-            Ongo Weight Loss, LLC connects eligible patients with U.S.-licensed
-            doctors and pharmacies for prescription-based GLP-1 weight loss.
+            {t.footer.about}
           </p>
-          <div className="f-contact">
+          <div className="ft-contact">
             <a href="mailto:info@ongoweightloss.com">info@ongoweightloss.com</a>
             <a href="tel:+18886555267">+1 (888) 655-5267</a>
             <span>8 The Green, Ste A, Dover, DE 19901</span>
@@ -67,56 +101,66 @@ export default function Footer() {
             </a>
           </div>
         </div>
-        <div className="f-col">
-          <h4>For you</h4>
-          <a href="#how">How it works</a>
-          <a href={ONBOARD_URL}>Am I eligible?</a>
-          <a href="#doctors">Our doctors</a>
-          <a href="#plans">Pricing</a>
-          <a href="#">Locations</a>
-          <a href="#">Blog</a>
+        <div className="ft-col">
+          <h3>{t.footer.forYou}</h3>
+          <a href="#how">{t.footer.how}</a>
+          <a href={ONBOARD_URL}>{t.footer.eligible}</a>
+          <a href="#doctors">{t.footer.doctors}</a>
+          <a href="#plans">{t.footer.pricing}</a>
+          <a href="#">{t.footer.locations}</a>
+          <a href="#">{t.footer.blog}</a>
         </div>
-        <div className="f-col">
-          <h4>Company</h4>
-          <a href="#">About Ongo</a>
-          <a href="#">Editorial team</a>
-          <a href="#">Editorial policy</a>
-          <a href="#">Quality &amp; safety</a>
-          <a href="#">Contact us</a>
+        <div className="ft-col">
+          <h3>{t.footer.company}</h3>
+          <a href="#">{t.footer.aboutOngo}</a>
+          <a href="#">{t.footer.editorialTeam}</a>
+          <a href="#">{t.footer.editorialPolicy}</a>
+          <a href="#">{t.footer.quality}</a>
+          <a href="#">{t.footer.contact}</a>
         </div>
-        <div className="f-col">
-          <h4>Legal</h4>
-          <a href="#">Terms of use</a>
-          <a href="#">Privacy policy</a>
-          <a href="#">Refund &amp; cancellation</a>
-          <a href="#">Telehealth consent</a>
+        <div className="ft-col">
+          <h3>{t.footer.legalHeading}</h3>
+          <a href="#">{t.footer.terms}</a>
+          <a href="#">{t.footer.privacy}</a>
+          <a href="#">{t.footer.refund}</a>
+          <a href="#">{t.footer.consent}</a>
         </div>
       </div>
-      <div className="f-band">
-        <div className="f-tag">
-          Start low. <span>Go steady.</span>
-        </div>
+      <div className="ft-row">
+        <span>© 2026 Ongo Weight Loss, LLC</span>
         <a
           className="legit"
           href="https://www.legitscript.com/websites/?checker_keywords=https%3A%2F%2Fongoweightloss.com%2F"
           target="_blank"
           rel="noopener"
         >
-          <i>✓</i>LegitScript certified · Verify
+          <i>✓</i>{t.footer.legit}
         </a>
+        <LangToggle />
       </div>
-      <div className="f-legal">
-        <p>
-          Prescription treatments are available only after evaluation by a
-          licensed healthcare provider and are not guaranteed. Compounded
-          semaglutide and tirzepatide are prepared by state-licensed 503A
-          pharmacies, are not FDA-approved, and may differ from approved
-          products. Do not use with a personal or family history of medullary
-          thyroid carcinoma or MEN 2. Services are available only where the
-          treating provider is licensed. Individual results vary. Not for
-          emergencies, call 911.
-        </p>
-        <span>© 2026 Ongo Weight Loss, LLC</span>
+      <p className="ft-legal">{t.footer.legal}</p>
+      </div>
+      <div className="ft-mark" ref={markRef} aria-hidden="true">
+        <svg viewBox="0 0 1000 400" focusable="false">
+          {NAME.map((letter, at) => (
+            /* the same full word every time, with one letter showing, so the spacing never shifts */
+            <text
+              className="ft-letter"
+              style={{ "--i": at } as CSSProperties}
+              key={letter + at}
+              x="0"
+              y="305"
+              textLength="990"
+              lengthAdjust="spacingAndGlyphs"
+            >
+              {NAME.map((char, i) => (
+                <tspan key={i} visibility={i === at ? "visible" : "hidden"}>
+                  {char}
+                </tspan>
+              ))}
+            </text>
+          ))}
+        </svg>
       </div>
     </footer>
   );
