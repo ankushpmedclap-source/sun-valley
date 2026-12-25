@@ -90,56 +90,25 @@
     "title": "El problema nunca fue la fuerza de voluntad.",
     "accent": "Eran sus hormonas.",
     "sub": "Rompamos el ciclo.",
-    "compare": "Comparar el ciclo",
-    "without": {
-      "tab": "Sin tratamiento",
-      "center": "El ciclo del hambre",
-      "note": "Se repite una y otra vez",
-      "steps": [
-        {
-          "title": "Usted come",
-          "text": "La comida lo llena."
-        },
-        {
-          "title": "Las hormonas calman el hambre",
-          "text": "Su cuerpo avisa que ya fue suficiente."
-        },
-        {
-          "title": "El efecto se pasa",
-          "text": "Esa sensación pronto desaparece."
-        },
-        {
-          "title": "Vuelve un hambre intensa",
-          "text": "Siente mucha hambre y vuelve a comer."
-        }
-      ]
-    },
-    "with": {
-      "tab": "Con GLP-1",
-      "center": "Un ciclo más tranquilo",
-      "note": "El hambre se calma",
-      "steps": [
-        {
-          "title": "Usted come",
-          "text": "Una porción menor puede bastar."
-        },
-        {
-          "title": "La saciedad recibe apoyo",
-          "text": "El GLP-1 actúa como la señal de “basta” del cuerpo."
-        },
-        {
-          "title": "Queda lleno más tiempo",
-          "text": "La comida sale del estómago más despacio."
-        },
-        {
-          "title": "El hambre vuelve suavemente",
-          "text": "Es más fácil esperar la próxima comida."
-        }
-      ]
-    },
-    "repeat": "Y vuelve a empezar",
+    "switch": "Con atención GLP-1",
+    "on": "El GLP-1 es la hormona que le avisa que ya está satisfecho. El tratamiento puede ayudar a que ese mensaje dure más.",
+    "off": "Por sí solo, el GLP-1 natural desaparece pronto después de comer. Por eso el hambre puede volver antes.",
+    "label": "Atención guiada con GLP-1",
+    "message1": "Un hambre más tranquila.",
+    "message2": "Una vida más sana.",
+    "hungry": "Tengo hambre",
+    "full": "Ya me llené",
+    "hungerSignal": "Señal de hambre",
+    "fullSignal": "Señal de saciedad",
+    "quiet": "Suave",
+    "loud": "Fuerte",
+    "strong": "Clara",
+    "faint": "Débil",
+    "altHero": "Una mujer relajada y feliz con luz natural",
+    "altHungry": "Una comida fresca y nutritiva",
+    "altFull": "Un plato terminado en una mesa tranquila",
     "fine": "Solo ilustrativo. Los resultados varían. Receta solo si califica. Los medicamentos compuestos no están aprobados por la FDA.",
-    "hunger": "Hambre"
+    "without": "Sin atención"
   },
   "benefits": {
     "label": "Beneficios",

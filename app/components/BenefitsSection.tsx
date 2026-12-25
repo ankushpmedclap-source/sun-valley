@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { useDict, fill } from "./DictProvider";
 import SectionHeading from "./SectionHeading";
+import { useCarouselPeek } from "./useCarouselPeek";
 import Gauge from "./Gauge";
 import { ONBOARD_URL } from "../lib/onboard";
 import { FROM_PRICE, FROM_PRICE_TOTAL } from "../lib/pricing";
@@ -153,6 +154,7 @@ export default function BenefitsSection() {
   const viewRef = useRef<HTMLDivElement>(null);
   const dragged = useRef(false);
   const [drag, setDrag] = useState(0);
+  useCarouselPeek(viewRef);
 
   const go = (i: number) => setActive(((i % COUNT) + COUNT) % COUNT);
 

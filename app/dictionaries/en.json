@@ -90,56 +90,25 @@
     "title": "Willpower was never the problem.",
     "accent": "Your hormones were.",
     "sub": "Let’s break the cycle.",
-    "compare": "Compare the cycle",
-    "without": {
-      "tab": "Without care",
-      "center": "The hunger cycle",
-      "note": "It repeats, again and again",
-      "steps": [
-        {
-          "title": "You eat food",
-          "text": "A meal fills you up."
-        },
-        {
-          "title": "Hormones satisfy hunger",
-          "text": "Your body signals that you have had enough."
-        },
-        {
-          "title": "The effect wears off",
-          "text": "That full feeling soon fades."
-        },
-        {
-          "title": "Intense hunger starts",
-          "text": "You feel very hungry and reach for food again."
-        }
-      ]
-    },
-    "with": {
-      "tab": "With GLP-1 care",
-      "center": "A calmer cycle",
-      "note": "Hunger stays quieter",
-      "steps": [
-        {
-          "title": "You eat food",
-          "text": "A smaller meal can feel like enough."
-        },
-        {
-          "title": "Fullness gets support",
-          "text": "GLP-1 care works like your body’s “enough” signal."
-        },
-        {
-          "title": "You stay full longer",
-          "text": "Food leaves your stomach more slowly."
-        },
-        {
-          "title": "Hunger returns gently",
-          "text": "It is easier to wait for your next meal."
-        }
-      ]
-    },
-    "repeat": "Then it starts again",
+    "switch": "With GLP-1 care",
+    "on": "GLP-1 is the hormone that tells you you’re full. Treatment can help that message last longer.",
+    "off": "On its own, natural GLP-1 fades quickly after a meal. So hunger can come back sooner.",
+    "label": "GLP-1 guided care",
+    "message1": "A quieter hunger.",
+    "message2": "A healthier you.",
+    "hungry": "I’m hungry",
+    "full": "I’m full",
+    "hungerSignal": "Hunger signal",
+    "fullSignal": "Fullness signal",
+    "quiet": "Quiet",
+    "loud": "Loud",
+    "strong": "Strong",
+    "faint": "Faint",
+    "altHero": "A relaxed, happy woman in natural light",
+    "altHungry": "A fresh, nutritious meal",
+    "altFull": "A finished meal on a calm table",
     "fine": "Illustration only. Results vary. Prescription only if eligible. Compounded medications are not FDA-approved.",
-    "hunger": "Hunger"
+    "without": "Without care"
   },
   "benefits": {
     "label": "Benefits",

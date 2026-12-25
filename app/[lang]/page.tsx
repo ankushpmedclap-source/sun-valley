@@ -24,8 +24,8 @@ export default function Home() {
       <main>
         <HeroSection />
         <TrustBar />
-        <WillpowerSection />
         <HowItWorksSection />
+        <WillpowerSection />
         <TreatmentPanel />
         <BmiSection />
         <DoctorsSection />

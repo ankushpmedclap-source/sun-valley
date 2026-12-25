@@ -1,95 +1,138 @@
 "use client";
 
 import { useDict } from "./DictProvider";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import SectionHeading from "./SectionHeading";
+import PhotoSlot from "./PhotoSlot";
 import { ONBOARD_URL } from "../lib/onboard";
 
-// Both cycles are shown together, so they can be compared step by step
-const MODES = ["without", "with"] as const;
-
-// How hunger rises and falls: sharp peaks without care, gentle waves with it.
-// A drawing to compare the two, not patient data.
-const WAVES = {
-  without: "M0 78C18 78 28 12 52 12S84 80 108 80S136 12 160 12S192 80 216 80S244 12 268 12S302 70 320 76",
-  with: "M0 68C24 68 34 48 58 48S92 68 116 68S146 48 170 48S204 68 228 68S258 48 282 48S308 60 320 62",
+// Photo paths; a slot without one shows its name and size
+const PHOTOS: { hero?: string; hungry?: string; full?: string } = {
+  hero: "/images/hormon-section/hf-hero.webp",
+  hungry: "/images/hormon-section/hf-hungry.webp",
+  full: "/images/hormon-section/hf-full.webp",
 };
-
-const icon = (path: ReactNode) => (
-  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    {path}
-  </svg>
-);
-
-const ICONS = [
-  icon(<path d="M7 2v20M4 2v6a3 3 0 0 0 6 0V2M18 22V2c-2.500 1.500-3.500 4.500-3.500 8v4H18" />),
-  icon(<path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0zM8 14s1.500 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />),
-  icon(<path d="M6 2h12M6 22h12M7 2v4l5 6 5-6V2M7 22v-4l5-6 5 6v4" />),
-  icon(<path d="M12 22c4 0 7-2.700 7-6.500 0-3-2-5.500-3.500-7-.300 2-1.500 3-2.500 3 .500-4-1.500-7.500-4-9.500.300 4-4 6.500-4 12C5 19.300 8 22 12 22z" />),
-];
 
 export default function WillpowerSection() {
   const t = useDict();
+  const w = t.willpower;
+  // The server sends the toggle-on state, so it is what shows without JavaScript
+  const [on, setOn] = useState(true);
+  const [armed, setArmed] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const signalsRef = useRef<HTMLDivElement>(null);
+  const cancelDemo = useRef<() => void>(undefined);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const signals = signalsRef.current;
+    if (!section || !signals || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let timer: number | undefined;
+    // The first time the signal cards are seen: off, then on once
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        // hide cards for the scroll reveal only while the section is still below the screen
+        if (section.getBoundingClientRect().top > window.innerHeight) setArmed(true);
+        setOn(false);
+        if (!entry.isIntersecting) return;
+        io.disconnect();
+        timer = window.setTimeout(() => setOn(true), 1300);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(signals);
+    cancelDemo.current = () => {
+      io.disconnect();
+      window.clearTimeout(timer);
+    };
+    return () => cancelDemo.current?.();
+  }, []);
+
+  // level is where the dot sits, from the first word (0) to the second (100)
+  const cards = [
+    { key: "hungry", title: w.hungry, label: w.hungerSignal, level: on ? 18 : 90, ends: [w.quiet, w.loud], status: on ? w.quiet : w.loud, photo: PHOTOS.hungry, alt: w.altHungry },
+    { key: "full", title: w.full, label: w.fullSignal, level: on ? 90 : 18, ends: [w.faint, w.strong], status: on ? w.strong : w.faint, photo: PHOTOS.full, alt: w.altFull },
+  ];
 
   return (
-    <section className="hm" id="willpower">
+    <section className={`hl${armed ? " armed" : ""}`} id="willpower" ref={sectionRef}>
       <div className="wrap">
-        <SectionHeading title={t.willpower.title} accent={t.willpower.accent} sub={t.willpower.sub} />
-
-        <div className="hm-grid rv">
-          {MODES.map((mode) => {
-            const cycle = t.willpower[mode];
-            return (
-              <article className={`hm-card ${mode}`} key={mode}>
-                <header>
-                  <h3>{cycle.tab}</h3>
-                  <p>{cycle.center}</p>
-                </header>
-
-                <figure className="hm-chart">
-                  <figcaption>
-                    <span>{t.willpower.hunger}</span>
-                    <b>{cycle.note}</b>
-                  </figcaption>
-                  <svg viewBox="0 0 320 96" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id={`hm-fill-${mode}`} x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0" stopColor="currentColor" stopOpacity=".32" />
-                        <stop offset="1" stopColor="currentColor" stopOpacity="0" />
-                      </linearGradient>
-                    </defs>
-                    <path className="hm-area" d={`${WAVES[mode]}V96H0Z`} fill={`url(#hm-fill-${mode})`} />
-                    <path className="hm-line" d={WAVES[mode]} vectorEffect="non-scaling-stroke" />
-                  </svg>
-                </figure>
-
-                <ol>
-                  {cycle.steps.map((s, i) => (
-                    <li key={s.title}>
-                      <span className="hm-ico">{ICONS[i]}</span>
-                      <div>
-                        <strong>
-                          {i + 1}. {s.title}
-                        </strong>
-                        <p>{s.text}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-                <p className="hm-repeat">
-                  <span aria-hidden="true">↻</span> {t.willpower.repeat}
-                </p>
-              </article>
-            );
-          })}
-          <span className="hm-arrow" aria-hidden="true">→</span>
+        <div className="hl-head">
+          <SectionHeading align="left" title={w.title} accent={w.accent} />
+          <p className="hl-sub rv">{w.sub}</p>
         </div>
 
-        <div className="hm-foot">
-          <a href={ONBOARD_URL} className="btn btn-white">
+        <div className="hl-grid">
+          <div className="hl-cell hl-a-hero rv">
+            <article className="hl-card hl-hero">
+              <PhotoSlot name="hf-hero" size="1800 x 1400" src={PHOTOS.hero} alt={w.altHero} sizes="(max-width: 640px) 100vw, (max-width: 1100px) 100vw, 800px" />
+              <div className="hl-hero-text">
+                <span>{w.label}</span>
+                <h3>
+                  {w.message1}
+                  <br />
+                  {w.message2}
+                </h3>
+              </div>
+            </article>
+          </div>
+
+          <div className="hl-cell hl-a-care rv">
+            <article className="hl-card hl-care">
+              <div className="medseg" role="group" aria-label={w.switch}>
+                <span className="pill" aria-hidden="true" />
+                {[false, true].map((care) => (
+                  <button
+                    type="button"
+                    key={String(care)}
+                    className={on === care ? "on" : undefined}
+                    aria-pressed={on === care}
+                    onClick={() => {
+                      cancelDemo.current?.();
+                      setOn(care);
+                    }}
+                  >
+                    {care ? w.switch : w.without}
+                  </button>
+                ))}
+              </div>
+              {/* both texts share one space, so the card keeps the longer one's height */}
+              <div className="hl-explain" aria-live="polite">
+                <p className={on ? "show" : undefined}>{w.on}</p>
+                <p className={on ? undefined : "show"}>{w.off}</p>
+              </div>
+            </article>
+          </div>
+
+          {cards.map((card, n) => (
+            <div className={`hl-cell hl-a-${card.key} rv`} key={card.key} ref={n === 0 ? signalsRef : undefined}>
+              <article className={`hl-card hl-signal ${card.key}`}>
+                <PhotoSlot name={`hf-${card.key}`} size="900 x 1000" src={card.photo} alt={card.alt} sizes="(max-width: 1100px) 50vw, 260px" />
+                <span className="hl-chip">{card.label}</span>
+                <div className="hl-body">
+                  <h3>{card.title}</h3>
+                  <b aria-live="polite">{card.status}</b>
+                  <div className="hl-meter" aria-hidden="true" style={{ "--level": `${card.level}%` } as CSSProperties}>
+                    <i />
+                  </div>
+                  <p className="hl-ends" aria-hidden="true">
+                    <span>{card.ends[0]}</span>
+                    <span>{card.ends[1]}</span>
+                  </p>
+                </div>
+              </article>
+            </div>
+          ))}
+
+        </div>
+
+        <div className="hl-foot rv">
+          <a href={ONBOARD_URL} className="btn btn-ink">
             {t.common.seeIfEligible} <span aria-hidden="true">→</span>
           </a>
-          <p className="hm-fine">{t.willpower.fine}</p>
+          <p className="hl-fine">{w.fine}</p>
         </div>
       </div>
     </section>
