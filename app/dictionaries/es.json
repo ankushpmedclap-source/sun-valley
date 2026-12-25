@@ -65,13 +65,13 @@
   },
   "trust": {
     "label": "Confianza y credenciales clínicas",
-    "rating": {
-      "label": "Calificación 4.9/5",
-      "sublabel": "Opiniones verificadas"
+    "online": {
+      "label": "100% en línea",
+      "sublabel": "Sin salas de espera"
     },
-    "patients": {
-      "label": "Más de 50,000 pacientes",
-      "sublabel": "En los 50 estados"
+    "states": {
+      "label": "Los 50 estados",
+      "sublabel": "Consultas médicas disponibles"
     },
     "doctors": {
       "label": "Médicos certificados",
@@ -400,7 +400,9 @@
     "fine": "Receta solo tras la evaluación de un profesional con licencia. Los medicamentos compuestos no están aprobados por la FDA.",
     "offer": "$40 de descuento en su primer pedido",
     "offerCode": "con el código",
-    "offerEnds": "Termina el 25 de diciembre."
+    "offerEnds": "Termina el {date}.",
+    "offerMonth": "long",
+    "offerLocale": "es-US"
   },
   "sidebar": {
     "label": "Menú del sitio",

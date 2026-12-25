@@ -1,7 +1,7 @@
 "use client";
 
 import { useDict, fill } from "./DictProvider";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import type { KeyboardEvent } from "react";
 import SectionHeading from "./SectionHeading";
 import { ONBOARD_URL } from "../lib/onboard";
@@ -127,6 +127,16 @@ export default function DoctorsSection() {
   const stateName = STATES.find(([code]) => code === state)?.[1] ?? "";
   const matches = DOCTORS.map((d, i) => ({ ...d, i })).filter((d) => d.states.includes(state));
   const seesState = doc.states.includes(state);
+
+  // on narrow screens, keep the chosen doctor in view inside the strip
+  useEffect(() => {
+    const tab = tabRefs.current[active];
+    const strip = tab?.parentElement;
+    if (!tab || !strip) return;
+    const t = tab.getBoundingClientRect();
+    const s = strip.getBoundingClientRect();
+    strip.scrollBy({ left: t.left + t.width / 2 - s.left - s.width / 2, behavior: "smooth" });
+  }, [active]);
 
   const go = (dir: number) => setActive((i) => (i + dir + COUNT) % COUNT);
 

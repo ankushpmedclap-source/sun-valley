@@ -3,13 +3,11 @@
 import { useDict, fill } from "./DictProvider";
 import { useEffect, useRef, useState } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
+import { OFFER_END_MS, offerDate } from "../lib/offer";
 import { FROM_PRICE } from "../lib/pricing";
 import { GOALS } from "./GoalOptions";
 
 const AVATARS = ["/images/doc-do.png", "/images/doc-zk.png", "/images/doc-gp.png"];
-
-// Same end date as the holiday offer section
-const OFFER_END = new Date("2026-12-26T04:59:00Z").getTime();
 
 // How long the visitor must pause after using a field before the popup opens
 const PAUSE_MS = 1200;
@@ -30,7 +28,7 @@ export default function OnboardPopup() {
       // Never stack on top of another popup, such as the BMI result
       if (document.querySelector("dialog[open]")) return;
       shown = true;
-      setInfo({ goal: field?.dataset.goal, offer: Date.now() < OFFER_END });
+      setInfo({ goal: field?.dataset.goal, offer: Date.now() < OFFER_END_MS });
       ref.current?.showModal();
     };
 
@@ -125,7 +123,7 @@ export default function OnboardPopup() {
             <p className="ob-offer">
               <span aria-hidden="true">🎁</span>
               <span>
-                <b>{t.popup.offer}</b> {t.popup.offerCode} <code>GLP40</code>. {t.popup.offerEnds}
+                <b>{t.popup.offer}</b> {t.popup.offerCode} <code>GLP40</code>. {fill(t.popup.offerEnds, { date: offerDate({ month: t.popup.offerMonth as "short" | "long", day: "numeric" }, t.popup.offerLocale) })}
               </span>
             </p>
           )}

@@ -65,13 +65,13 @@
   },
   "trust": {
     "label": "Trust and clinical credentials",
-    "rating": {
-      "label": "4.9/5 Rating",
-      "sublabel": "Verified patient reviews"
+    "online": {
+      "label": "100% Online",
+      "sublabel": "No waiting rooms"
     },
-    "patients": {
-      "label": "50,000+ Patients Served",
-      "sublabel": "Across all 50 states"
+    "states": {
+      "label": "All 50 States",
+      "sublabel": "Doctor visits available"
     },
     "doctors": {
       "label": "Board-Certified Doctors",
@@ -400,7 +400,9 @@
     "fine": "Prescription only after a licensed provider's evaluation. Compounded medications are not FDA-approved.",
     "offer": "$40 off your first order",
     "offerCode": "with code",
-    "offerEnds": "Ends Dec 25."
+    "offerEnds": "Ends {date}.",
+    "offerMonth": "short",
+    "offerLocale": "en-US"
   },
   "sidebar": {
     "label": "Site menu",
