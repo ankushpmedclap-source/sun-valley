@@ -333,7 +333,7 @@
       }
     ],
     "canSee": "¿Puede atenderle Dr. {name}?",
-    "chooseState": "Elija su estado",
+    "chooseState": "Busque su estado",
     "yes": "Dr. {name} tiene licencia registrada en {state}.",
     "otherDoctors": "Dr. {name} no registra {state}. Estos médicos sí:",
     "noneListed": "Ninguno de estos cinco médicos registra {state}. Llámenos para saber quién puede atenderle:",
@@ -345,7 +345,8 @@
     "portrait": "Retrato de Dr. {name}",
     "previous": "Médico anterior",
     "next": "Médico siguiente",
-    "choose": "Elija un médico"
+    "choose": "Elija un médico",
+    "noState": "No se encontró ese estado"
   },
   "reviews": {
     "title": "Pacientes reales.",
@@ -471,10 +472,9 @@
     }
   },
   "cta": {
-    "label": "Conozca a los médicos detrás de Ongo",
+    "label": "Cuando usted esté listo",
     "title": "Su siguiente paso",
     "accent": "puede ser pequeño.",
-    "text": "Responda unas preguntas en línea. Un médico con licencia decide si el tratamiento es adecuado para usted.",
-    "alt": "Cinco médicos de Ongo con batas blancas y uniformes verde oscuro"
+    "text": "Responda unas preguntas en línea. Un médico con licencia decide si el tratamiento es adecuado para usted."
   }
 }

@@ -126,7 +126,7 @@ export default function HeroSection() {
               className="ph"
               style={
                 {
-                  "--img": "url('/images/hero/fitness.webp')",
+                  "--img": "url('/images/hero/park-lunge.webp')",
                 } as CSSProperties
               }
             />
@@ -151,7 +151,7 @@ export default function HeroSection() {
               className="ph hd"
               style={
                 {
-                  "--img": "url('/images/hero/telehealth.webp')",
+                  "--img": "url('/images/hero/telehealth-home.webp')",
                 } as CSSProperties
               }
             />

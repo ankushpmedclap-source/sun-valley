@@ -6,14 +6,14 @@ import type { KeyboardEvent } from "react";
 import SectionHeading from "./SectionHeading";
 import { ONBOARD_URL } from "../lib/onboard";
 
-// city, states and npiSince are from the public NPI registry (checked Dec 2026). The registry is
-// self-reported, so confirm licences with each state board before relying on it.
+// city (where the doctor is based) and states (where licensed) are copied from each doctor's page at
+// ongoweightloss.com/medical-team/ (checked 24 Dec 2026). Keep them in step with that site.
 const DOCTORS = [
-  { name: "David Okonkwo", title: "MD, MBA", years: "15", npi: "1457796062", img: "/images/doc-do.png", npiSince: "2013", city: "Bellevue, WA", states: ["WA", "WI"] },
-  { name: "Zachary B. Kramer", title: "MD", years: "15", npi: "1891015152", img: "/images/doc-zk.png", npiSince: "2010", city: "Brockton, MA", states: ["MA"] },
-  { name: "Gaurav K. Patel", title: "MD", years: "7", npi: "1023571379", img: "/images/doc-gp.png", npiSince: "2019", city: "Rawlins, WY", states: ["AZ", "LA", "MN", "MO", "WA", "WI", "WY"] },
-  { name: "Johnathan Chance Miller", title: "MD", years: "8", npi: "1235623372", img: "/images/doc-jm.png", npiSince: "2018", city: "Saint Louis, MO", states: ["MO"] },
-  { name: "Benjamin H. Krasne", title: "MD", years: "10", npi: "1306189832", img: "/images/doc-bk.png", npiSince: "2013", city: "Miami, FL", states: ["FL"] },
+  { name: "David Okonkwo", title: "MD, MBA", years: "15", npi: "1457796062", img: "/images/doc-do.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(",") },
+  { name: "Zachary B. Kramer", title: "MD", years: "15", npi: "1891015152", img: "/images/doc-zk.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(",") },
+  { name: "Gaurav K. Patel", title: "MD", years: "7", npi: "1023571379", img: "/images/doc-gp.png", city: "New York", states: "AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WV,WI,WY".split(",") },
+  { name: "Johnathan Chance Miller", title: "MD", years: "8", npi: "1235623372", img: "/images/doc-jm.png", city: "Missouri", states: "AL,AZ,AR,CA,CO,CT,DC,FL,GA,IL,IN,IA,KY,LA,MD,MA,MI,MN,MS,MO,MT,NJ,NM,NY,NC,OH,OK,PA,TN,TX,UT,VA,WA,WV,WI".split(",") },
+  { name: "Benjamin H. Krasne", title: "MD", years: "10", npi: "1306189832", img: "/images/doc-bk.png", city: "Florida", states: "CO,FL,GA,IL,LA,MO,NY,NC,OH,OK,PA,VA".split(",") },
 ];
 
 const COUNT = DOCTORS.length;
@@ -32,6 +32,88 @@ function Arrow({ back }: { back?: boolean }) {
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={back ? "M20 12H4M10 6l-6 6 6 6" : "M4 12h16M14 6l6 6-6 6"} />
     </svg>
+  );
+}
+
+// A state box that can be typed in. Arrow keys move through the list and Enter picks.
+function StatePicker({ value, onPick }: { value: string; onPick: (code: string) => void }) {
+  const t = useDict();
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [at, setAt] = useState(0);
+  const listRef = useRef<HTMLUListElement>(null);
+  const chosen = STATES.find(([code]) => code === value)?.[1] ?? "";
+
+  // names that start with what was typed come first; a two-letter code works too
+  const q = query.trim().toLowerCase();
+  const found = STATES.filter(([code, name]) => !q || name.toLowerCase().includes(q) || code.toLowerCase() === q).sort(
+    (a, b) => Number(!a[1].toLowerCase().startsWith(q)) - Number(!b[1].toLowerCase().startsWith(q)),
+  );
+
+  const show = () => {
+    if (open) return;
+    setQuery("");
+    setAt(0);
+    setOpen(true);
+  };
+  const pick = (code: string) => {
+    onPick(code);
+    setOpen(false);
+  };
+  const move = (to: number) => {
+    setAt(to);
+    listRef.current?.children[to]?.scrollIntoView({ block: "nearest" });
+  };
+  const onKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!open) return show();
+      if (found.length) move((at + (e.key === "ArrowDown" ? 1 : found.length - 1)) % found.length);
+    } else if (e.key === "Enter" && open) {
+      e.preventDefault();
+      // a real click, so the rest of the page hears that a state was picked
+      (listRef.current?.children[at] as HTMLElement | undefined)?.click();
+    } else if (e.key === "Escape") setOpen(false);
+  };
+
+  return (
+    <div className="dr-pick">
+      <input
+        id="dr-state"
+        role="combobox"
+        aria-expanded={open}
+        aria-controls="dr-states"
+        aria-autocomplete="list"
+        aria-activedescendant={open && found[at] ? `dr-st-${found[at][0]}` : undefined}
+        autoComplete="off"
+        placeholder={t.doctors.chooseState}
+        value={open ? query : chosen}
+        onFocus={show}
+        onClick={show}
+        onBlur={() => setOpen(false)}
+        onKeyDown={onKey}
+        onChange={(e) => {
+          setQuery(e.target.value);
+          setAt(0);
+          setOpen(true);
+        }}
+      />
+      {open && (
+        // data-interest: picking a state is what invites the visitor to start
+        <ul id="dr-states" role="listbox" ref={listRef} data-interest data-delay="3000" onMouseDown={(e) => e.preventDefault()}>
+          {found.map(([code, name], i) => (
+            <li key={code} id={`dr-st-${code}`} role="option" aria-selected={i === at} onMouseEnter={() => setAt(i)} onClick={() => pick(code)}>
+              {name} <span>{code}</span>
+            </li>
+          ))}
+          {!found.length && (
+            <li className="none" role="presentation">
+              {t.doctors.noState}
+            </li>
+          )}
+        </ul>
+      )}
+    </div>
   );
 }
 
@@ -113,14 +195,7 @@ export default function DoctorsSection() {
           <div className="dr-book">
             <div className="dr-find">
               <label htmlFor="dr-state">{fill(t.doctors.canSee, { name: lastName(doc.name) })}</label>
-              <select id="dr-state" data-interest data-delay="3000" value={state} onChange={(e) => setState(e.target.value)}>
-                <option value="">{t.doctors.chooseState}</option>
-                {STATES.map(([code, name]) => (
-                  <option key={code} value={code}>
-                    {name}
-                  </option>
-                ))}
-              </select>
+              <StatePicker value={state} onPick={setState} />
               <div role="status">
                 {state && seesState && (
                   <p className="dr-answer yes">

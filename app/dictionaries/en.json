@@ -333,7 +333,7 @@
       }
     ],
     "canSee": "Can Dr. {name} see you?",
-    "chooseState": "Choose your state",
+    "chooseState": "Search your state",
     "yes": "Dr. {name} lists a license in {state}.",
     "otherDoctors": "Dr. {name} does not list {state}. These doctors do:",
     "noneListed": "None of these five doctors lists {state}. Call us to ask who can see you:",
@@ -345,7 +345,8 @@
     "portrait": "Portrait of Dr. {name}",
     "previous": "Previous doctor",
     "next": "Next doctor",
-    "choose": "Choose a doctor"
+    "choose": "Choose a doctor",
+    "noState": "No state found"
   },
   "reviews": {
     "title": "Real patients.",
@@ -471,10 +472,9 @@
     }
   },
   "cta": {
-    "label": "Meet the doctors behind Ongo",
+    "label": "Ready when you are",
     "title": "Your next step",
     "accent": "can be a small one.",
-    "text": "Answer a few questions online. A licensed doctor decides if treatment is right for you.",
-    "alt": "Five Ongo doctors in white coats and dark green tops"
+    "text": "Answer a few questions online. A licensed doctor decides if treatment is right for you."
   }
 }
