@@ -21,7 +21,6 @@ export default function NavLinks() {
   const [open, setOpen] = useState(false);
   const itemRef = useRef<HTMLLIElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const pointer = useRef("");
 
   // Close on Esc or a click/tap outside the dropdown
   useEffect(() => {
@@ -47,8 +46,6 @@ export default function NavLinks() {
       <li
         ref={itemRef}
         className={`nav-dd${open ? " open" : ""}`}
-        onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)}
-        onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)}
         onBlur={(e) => {
           if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) setOpen(false);
         }}
@@ -59,11 +56,7 @@ export default function NavLinks() {
           className="nav-link"
           aria-expanded={open}
           aria-controls="nav-weight-loss"
-          onPointerDown={(e) => {
-            pointer.current = e.pointerType;
-          }}
-          // A mouse has already opened it on hover, so its click must not close it
-          onClick={(e) => setOpen((o) => (e.detail > 0 && pointer.current === "mouse" ? true : !o))}
+          onClick={() => setOpen((o) => !o)}
         >
           {t.nav.weightLoss}
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">

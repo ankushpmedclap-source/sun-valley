@@ -70,7 +70,7 @@ export default function Navbar() {
               {t.common.logIn}
             </a>
             <a href={ONBOARD_URL} className="btn btn-ink">
-              {t.common.getStarted} <span aria-hidden="true">→</span>
+              {t.common.getStarted}
             </a>
             {SHOW_MENU && (
               <button

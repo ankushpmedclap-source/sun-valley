@@ -71,8 +71,6 @@ function CheckIcon() {
 
 export default function PricingSection() {
   const [selectedIdx, setSelectedIdx] = useState(0);
-  const [displayIdx, setDisplayIdx] = useState(0);
-  const [swapping, setSwapping] = useState(false);
   const segRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLSpanElement>(null);
   const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -97,19 +95,14 @@ export default function PricingSection() {
     if (idx === selectedIdx) return;
     setSelectedIdx(idx);
     movePill(idx);
-    setSwapping(true);
-    setTimeout(() => {
-      setDisplayIdx(idx);
-      setSwapping(false);
-    }, 250);
   };
 
-  const activeMed = MEDICATIONS[displayIdx];
+  const activeMed = MEDICATIONS[selectedIdx];
 
   return (
     <section className="pr" id="pricing">
       <div className="wrap">
-        <div className="pr-head rv">
+        <div className="pr-head">
           <h2>
             Self-pay plans.
             <br />
@@ -147,7 +140,7 @@ export default function PricingSection() {
           </div>
         </div>
 
-        <div className="pr-grid rv">
+        <div className="pr-grid">
           {PLANS.map((plan) => {
             const price = PRICES[activeMed.label][plan.months];
             return (
@@ -159,7 +152,7 @@ export default function PricingSection() {
                 <>
                   <span className="pc-badge">Most popular</span>
                   <img
-                    className={`pc-vial${swapping ? " swap" : ""}`}
+                    className="pc-vial"
                     src={activeMed.vial}
                     alt=""
                   />
@@ -174,7 +167,7 @@ export default function PricingSection() {
                 <span className="amt">{price}</span>
                 <span className="per">/mo</span>
               </div>
-              <p className={`pc-med${swapping ? " swap" : ""}`}>
+              <p className="pc-med">
                 {activeMed.med}
               </p>
               <p className="pc-tot">
@@ -216,18 +209,16 @@ export default function PricingSection() {
               </ul>
               <a
                 href={ONBOARD_URL}
-                className={`btn ${
-                  plan.featured ? "btn-orange" : "btn-ink"
-                } pc-cta`}
+                className="btn btn-ink pc-cta"
               >
-                Get started <span className="arr">→</span>
+                Get started
               </a>
             </article>
             );
           })}
         </div>
 
-        <div className="pr-foot rv">
+        <div className="pr-foot">
           <span className="pr-pay">
             Pay with <b>Visa</b>
             <b>Mastercard</b>

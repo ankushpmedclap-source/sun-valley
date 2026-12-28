@@ -5,8 +5,8 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { useDict, fill } from "./DictProvider";
 import SectionHeading from "./SectionHeading";
-import { useCarouselPeek } from "./useCarouselPeek";
 import Gauge from "./Gauge";
+import { useCarouselPeek } from "./useCarouselPeek";
 import { ONBOARD_URL } from "../lib/onboard";
 import { FROM_PRICE, FROM_PRICE_TOTAL } from "../lib/pricing";
 
@@ -28,12 +28,14 @@ const COUNT = CARDS.length;
 const ACTIVE = 616;
 const IDLE = 296;
 const GAP = 16;
+// How long each card stays before the row moves on by itself
+const AUTO_MS = 3500;
 
 // Quieter to louder, in the site's own colours
 const DIAL = [
-  { from: 1, to: 59, color: "var(--green-500)" },
-  { from: 61, to: 119, color: "var(--orange-300)" },
-  { from: 121, to: 179, color: "var(--orange-500)" },
+  { from: 1, to: 59, color: "var(--color-primary-mid)" },
+  { from: 61, to: 119, color: "var(--color-warm-soft)" },
+  { from: 121, to: 179, color: "var(--color-accent)" },
 ];
 
 function Visual({ kind }: { kind: "dial" | "chat" | "phone" }) {
@@ -156,6 +158,26 @@ export default function BenefitsSection() {
   const [drag, setDrag] = useState(0);
   useCarouselPeek(viewRef);
 
+  // the row moves on by itself while it is on screen, and waits while someone is using it
+  const [visible, setVisible] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const playing = visible && !hovered && !focused && !drag;
+
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view) return;
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.5 });
+    io.observe(view);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!playing || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const timer = window.setTimeout(() => setActive((i) => (i + 1) % COUNT), AUTO_MS);
+    return () => window.clearTimeout(timer);
+  }, [playing, active]);
+
   const go = (i: number) => setActive(((i % COUNT) + COUNT) % COUNT);
 
   // Slide to the active card, but never past the point where the last card meets the right edge
@@ -252,10 +274,24 @@ export default function BenefitsSection() {
 
   return (
     <section className="bnf" id="benefits" aria-label={b.label}>
-      <div className="wrap" onKeyDown={onKeyDown}>
+      <div
+        className={playing ? "wrap" : "wrap held"}
+        onKeyDown={onKeyDown}
+        // keyboard users are not moved along while they are on a control
+        onFocus={(e) => e.target.matches(":focus-visible") && setFocused(true)}
+        onBlur={() => setFocused(false)}
+      >
         <div className="bnf-head">
           <SectionHeading align="left" title={b.title} accent={b.accent} />
-          <div className="arrows">
+        </div>
+
+        {/* one arrow on each side of the cards */}
+        <div
+          className="bnf-stage"
+          onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+        >
+          <div className="arrows" data-reveal>
             <button type="button" aria-label={b.previous} onClick={() => go(active - 1)}>
               <span aria-hidden="true">←</span>
             </button>
@@ -263,36 +299,35 @@ export default function BenefitsSection() {
               <span aria-hidden="true">→</span>
             </button>
           </div>
-        </div>
-
-        <div
-          className={drag ? "bnf-view dragging" : "bnf-view"}
-          ref={viewRef}
-          onPointerDown={onPointerDown}
-          onPointerMove={onPointerMove}
-          onPointerUp={onPointerUp}
-          onPointerCancel={onPointerCancel}
-          // A drag that ends on a card must not also count as a click on it
-          onClickCapture={(e) => dragged.current && e.detail > 0 && e.stopPropagation()}
-          onDragStart={(e) => e.preventDefault()}
-        >
-          <div className="bnf-track" ref={trackRef} style={{ "--x": `${drag - offset}px` } as CSSProperties}>
-            {CARDS.map((card, i) => (
-              <BenefitCard
-                key={card.id}
-                card={card}
-                index={i}
-                active={i === active}
-                onSelect={() => go(i)}
-                buttonRef={(el) => {
-                  buttons.current[i] = el;
-                }}
-              />
-            ))}
+          <div
+            className={drag ? "bnf-view dragging" : "bnf-view"}
+            ref={viewRef}
+            onPointerDown={onPointerDown}
+            onPointerMove={onPointerMove}
+            onPointerUp={onPointerUp}
+            onPointerCancel={onPointerCancel}
+            // A drag that ends on a card must not also count as a click on it
+            onClickCapture={(e) => dragged.current && e.detail > 0 && e.stopPropagation()}
+            onDragStart={(e) => e.preventDefault()}
+          >
+            <div className="bnf-track" data-reveal="group" ref={trackRef} style={{ "--x": `${drag - offset}px` } as CSSProperties}>
+              {CARDS.map((card, i) => (
+                <BenefitCard
+                  key={card.id}
+                  card={card}
+                  index={i}
+                  active={i === active}
+                  onSelect={() => go(i)}
+                  buttonRef={(el) => {
+                    buttons.current[i] = el;
+                  }}
+                />
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="bnf-foot">
+        <div className="bnf-foot" data-reveal>
           <div className="rvw-dots">
             {CARDS.map((card, i) => (
               <button
@@ -306,7 +341,7 @@ export default function BenefitsSection() {
             ))}
           </div>
           <a href={ONBOARD_URL} className="btn btn-ink">
-            {t.common.seeIfEligible} <span aria-hidden="true">→</span>
+            {t.common.seeIfEligible}
           </a>
         </div>
         <p className="bmi-fine">{b.fine}</p>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useDict } from "./DictProvider";
+import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
 import { ONBOARD_URL } from "../lib/onboard";
@@ -81,9 +82,10 @@ export default function HowItWorksSection() {
               {t.how.steps.map((step, idx) => (
                 <li
                   key={idx}
-                  className={`hx-step${active === idx ? " on" : ""}`}
-                  data-i={idx}
+                  data-reveal
+                  style={{ "--reveal-delay": `${250 + idx * 140}ms` } as CSSProperties}
                 >
+                  <div className={`hx-step${active === idx ? " on" : ""}`}>
                   <button type="button" onClick={() => handleSelect(idx)}>
                     <b>{idx + 1}</b>
                     <span>
@@ -94,29 +96,29 @@ export default function HowItWorksSection() {
                   <i className="hx-bar">
                     <i key={active === idx ? `bar-${idx}-${animCycle}` : idx} />
                   </i>
+                  </div>
                 </li>
               ))}
             </ol>
-            <div className="hx-cta rv">
+            <div className="hx-cta" data-reveal style={{ "--reveal-delay": "650ms" } as CSSProperties}>
               <a href={ONBOARD_URL} className="btn btn-ink">
-                {t.common.seeIfEligible} <span aria-hidden="true">→</span>
+                {t.common.seeIfEligible}
               </a>
               {/* the full page lives on the main site, outside this homepage */}
               <a href="/how-it-works/" className="btn btn-outline">
-                {t.how.more} <span aria-hidden="true">→</span>
+                {t.how.more}
               </a>
             </div>
           </div>
 
           <div
-            className="hx-stage rv"
+            className="hx-stage"
+            data-reveal="group"
             id="hxStage"
             ref={stageRef}
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
           >
-            <span className="hx-blob b1" />
-            <span className="hx-blob b2" />
             <div className={`hx-scene${active === 0 ? " on" : ""}`} data-i="0">
               <img
                 className="hx-photo"

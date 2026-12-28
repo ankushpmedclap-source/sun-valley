@@ -176,11 +176,11 @@ export default function HolidayOfferSection() {
         </div>
         {ended ? (
           <button type="button" className="btn btn-ink ny-cta" disabled>
-            Claim my offer →
+            Claim my offer
           </button>
         ) : (
           <a className="btn btn-ink ny-cta" href={ONBOARD_URL}>
-            Claim my offer →
+            Claim my offer
           </a>
         )}
       </div>

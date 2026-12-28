@@ -70,6 +70,8 @@ export default function HeroSection() {
     let nextTimeout: ReturnType<typeof setTimeout> | null = null;
     let cancelled = false;
 
+    if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+
     const typeQuestion = () => {
       if (cancelled) return;
       const text = questions[qi];
@@ -102,15 +104,21 @@ export default function HeroSection() {
   return (
     <section className="intro">
       <div className="wrap">
-        <div className="intro-top rv">
+        <div className="intro-top">
           <h1 ref={h1Ref} aria-label={`${title} ${phrases[0]}`}>
-            {title}{" "}
-            <span className="rot" id="rot" ref={rotRef} aria-hidden="true">
-              {phrases.map((phrase, idx) => (
-                <i key={phrase} className={idx === 0 ? "on" : undefined}>
-                  {phrase}
-                </i>
-              ))}
+            <span className="line">
+              <span>{title}</span>
+            </span>{" "}
+            <span className="line">
+              <span>
+                <span className="rot" ref={rotRef} aria-hidden="true">
+                  {phrases.map((phrase, idx) => (
+                    <i key={phrase} className={idx === 0 ? "on" : undefined}>
+                      {phrase}
+                    </i>
+                  ))}
+                </span>
+              </span>
             </span>
           </h1>
           <p className="intro-note">
@@ -120,7 +128,7 @@ export default function HeroSection() {
           </p>
         </div>
 
-        <div className="bento rv">
+        <div className="bento">
           <a href={ONBOARD_URL} className="tile t-main">
             <div
               className="ph"
@@ -143,7 +151,6 @@ export default function HeroSection() {
               </strong>
               <small>{fill(t.hero.priceTerm, { total: FROM_PRICE_TOTAL })}</small>
             </p>
-            <span className="btn btn-white">{t.common.seeIfEligible} →</span>
           </a>
 
           <a href="#doctors" className="tile t-doc">
@@ -189,7 +196,7 @@ export default function HeroSection() {
         </div>
 
         <form
-          className="goal rv"
+          className="goal"
           onSubmit={(e) => {
             e.preventDefault();
           }}

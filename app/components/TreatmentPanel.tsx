@@ -16,6 +16,9 @@ const COMING_SOON = [
   "Joint and muscle pain.avif",
 ];
 
+// cards arrive one after another; those further along the row arrive as you reach them
+const after = (i: number) => ({ "--reveal-delay": `${Math.min(i, 3) * 140}ms` }) as CSSProperties;
+
 export default function TreatmentPanel() {
   const t = useDict();
   const railRef = useRef<HTMLDivElement>(null);
@@ -26,15 +29,10 @@ export default function TreatmentPanel() {
 
   return (
     <section className="panel" id="plans">
-      <div className="panel-photo">
-        <div
-          className="ph"
-          style={{ "--img": "url('/images/panel-bg.jpg')" } as CSSProperties}
-        />
-      </div>
+      <div className="panel-photo" />
 
       <div className="panel-head">
-        <h2 className="cover rv">
+        <h2 className="cover" data-reveal="group">
           <span>
             {t.plans.start} <br />{t.plans.low}
           </span>{" "}
@@ -44,17 +42,18 @@ export default function TreatmentPanel() {
         </h2>
         <img
           className="pgirl"
+          data-reveal="group"
           src="/images/panel-girl.png"
           alt=""
           aria-hidden="true"
         />
         <div className="ptext">
-          <p className="panel-sub rv">
+          <p className="panel-sub" data-reveal>
             {t.plans.sub}
           </p>
-          <div className="panel-ctas rv">
+          <div className="panel-ctas" data-reveal style={{ "--reveal-delay": "150ms" } as CSSProperties}>
             <a href={ONBOARD_URL} className="btn btn-ink">
-              {t.common.getStarted} <span className="arr">→</span>
+              {t.common.getStarted}
             </a>
             <a href={ONBOARD_URL} className="btn btn-white">
               {t.plans.isRight}
@@ -64,7 +63,7 @@ export default function TreatmentPanel() {
       </div>
 
       <div className="rail-wrap">
-        <div className="rail-head">
+        <div className="rail-head" data-reveal>
           <p>
             {t.plans.railTitle} <span className="cnt">2</span>
           </p>
@@ -90,7 +89,7 @@ export default function TreatmentPanel() {
         </div>
 
         <div className="rail" id="rail" ref={railRef}>
-          <article className="card">
+          <article className="card" data-reveal style={after(0)}>
             <div className="card-tags">
               <span className="tag">Rx</span>
               <span className="tag o">{t.plans.popular}</span>
@@ -140,7 +139,7 @@ export default function TreatmentPanel() {
             </div>
           </article>
 
-          <article className="card">
+          <article className="card" data-reveal style={after(1)}>
             <div className="card-tags">
               <span className="tag">Rx</span>
               <span className="tag o">{t.plans.new}</span>
@@ -191,7 +190,7 @@ export default function TreatmentPanel() {
           </article>
 
           {COMING_SOON.map((img, i) => (
-            <article className="card soon" key={img}>
+            <article className="card soon" key={img} data-reveal style={after(i + 2)}>
               <div className="ph soon-art">
                 <img src={`/images/coming soon/${img}`} alt="" loading="lazy" />
                 <span className="soon-label">{t.plans.comingSoon}</span>
@@ -202,7 +201,7 @@ export default function TreatmentPanel() {
         </div>
       </div>
 
-      <p className="panel-foot">
+      <p className="panel-foot" data-reveal>
         {t.plans.foot}
       </p>
     </section>

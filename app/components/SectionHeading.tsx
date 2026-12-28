@@ -11,7 +11,7 @@ export default function SectionHeading({
   align?: "center" | "left";
 }) {
   return (
-    <header className={`sh rv${align === "center" ? " center" : ""}`}>
+    <header data-reveal="group" className={`sh${align === "center" ? " center" : ""}`}>
       <h2 className="sec-title">
         {title} <span>{accent}</span>
       </h2>

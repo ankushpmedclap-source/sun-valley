@@ -13,13 +13,12 @@ import FaqSection from "../components/FaqSection";
 import BlogSection from "../components/BlogSection";
 import ClosingCta from "../components/ClosingCta";
 import Footer from "../components/Footer";
-import ScrollRevealObserver from "../components/ScrollRevealObserver";
 import OnboardPopup from "../components/OnboardPopup";
+import SmoothMotion from "../components/SmoothMotion";
 
 export default function Home() {
   return (
     <>
-      <ScrollRevealObserver />
       <Navbar />
       <main>
         <HeroSection />
@@ -38,6 +37,7 @@ export default function Home() {
       </main>
       <Footer />
       <OnboardPopup />
+      <SmoothMotion />
     </>
   );
 }

@@ -61,7 +61,7 @@
     "priceFrom": "Desde",
     "priceUnit": "/mes",
     "priceTerm": "plan de 6 meses · {total} por adelantado",
-    "checkEligibility": "Ver si califico →"
+    "checkEligibility": "Ver si califico"
   },
   "trust": {
     "label": "Confianza y credenciales clínicas",
@@ -84,6 +84,20 @@
     "pharmacy": {
       "label": "Farmacia con licencia en EE. UU.",
       "sublabel": "Preparados magistrales 503A"
+    },
+    "legit": {
+      "label": "Certificado por LegitScript",
+      "sublabel": "Verificado de forma independiente"
+    },
+    "hint": "Toque cualquier punto para saber más",
+    "verify": "Ver nuestro certificado",
+    "seeDoctors": "Ver nuestros médicos",
+    "more": {
+      "online": "Responde una breve evaluación, ve a un médico por video o teléfono y hace el seguimiento desde casa.",
+      "states": "Las consultas por video están disponibles en los 50 estados. El médico que puede atenderle depende de dónde vive.",
+      "legit": "LegitScript es una empresa independiente que revisa que los negocios de salud en línea cumplan las leyes y normas. Puede consultar nuestro certificado.",
+      "pharmacy": "Su medicamento lo prepara una farmacia 503A con licencia en EE. UU., que surte recetas para cada paciente. Los medicamentos compuestos no están aprobados por la FDA.",
+      "hipaa": "HIPAA es la ley de EE. UU. que protege la información de salud. Sus datos se mantienen privados y cifrados."
     }
   },
   "willpower": {
@@ -104,11 +118,16 @@
     "loud": "Fuerte",
     "strong": "Clara",
     "faint": "Débil",
-    "altHero": "Una mujer relajada y feliz con luz natural",
+    "altHero": "Una mesa con comida saludable compartida",
     "altHungry": "Una comida fresca y nutritiva",
     "altFull": "Un plato terminado en una mesa tranquila",
     "fine": "Solo ilustrativo. Los resultados varían. Receta solo si califica. Los medicamentos compuestos no están aprobados por la FDA.",
-    "without": "Sin atención"
+    "without": "Sin atención",
+    "withUs": "Estamos con usted en cada paso.",
+    "hungerLoud": "Puede volver a sentir hambre poco después de comer.",
+    "hungerQuiet": "El hambre puede mantenerse más calmada entre comidas.",
+    "fullFaint": "Puede costar más notar que ya comió suficiente.",
+    "fullStrong": "Puede sentirse satisfecho antes y por más tiempo."
   },
   "benefits": {
     "label": "Beneficios",
@@ -307,15 +326,16 @@
     "otherDoctors": "Dr. {name} no registra {state}. Estos médicos sí:",
     "noneListed": "Ninguno de estos cinco médicos registra {state}. Llámenos para saber quién puede atenderle:",
     "experience": "Más de {years} años de experiencia",
-    "verify": "Verificar a este médico",
+    "education": "Formación",
+    "statStates": "estados con licencia",
     "call": "o llame al {phone}",
-    "npiLabel": "NPI {npi} en el registro NPPES (se abre en una pestaña nueva)",
     "book": "Reservar mi consulta",
     "portrait": "Retrato de Dr. {name}",
     "previous": "Médico anterior",
     "next": "Médico siguiente",
     "choose": "Elija un médico",
-    "noState": "No se encontró ese estado"
+    "noState": "No se encontró ese estado",
+    "meetTeam": "Conozca a nuestros médicos"
   },
   "reviews": {
     "title": "Pacientes reales.",
@@ -361,7 +381,7 @@
         "a": "Desde una farmacia con licencia en EE. UU., en un empaque discreto que cuida la temperatura, con rastreo. La mayoría de los pedidos llega en las 72 horas posteriores al envío."
       }
     ],
-    "seeAll": "Ver todas las preguntas →",
+    "seeAll": "Ver todas las preguntas",
     "photoLabel": "Una mujer disfrutando de un día activo y saludable"
   },
   "footer": {

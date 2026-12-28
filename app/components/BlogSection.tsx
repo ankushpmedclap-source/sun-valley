@@ -58,7 +58,7 @@ function ArticleCard({
   const featured = variant === "featured";
 
   return (
-    <a href={article.href} className={`post post-${variant} rv`}>
+    <a href={article.href} className={`post post-${variant}`}>
       <span className="post-photo">
         <Image
           src={article.cover}
@@ -90,11 +90,11 @@ export default function BlogSection() {
           <SectionHeading align="left" title={t.title} accent={t.accent} />
           {/* The blog is served outside this app, so this is a full page load */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-          <a href={BLOG_URL} className="btn btn-outline">
-            {t.all} <span aria-hidden="true">→</span>
+          <a href={BLOG_URL} className="btn btn-outline" data-reveal>
+            {t.all}
           </a>
         </div>
-        <div className="blog-grid">
+        <div className="blog-grid" data-reveal="group">
           <ArticleCard article={featured} variant="featured" />
           <div className="blog-list">
             {rest.map((article) => (

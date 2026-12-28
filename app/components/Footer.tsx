@@ -37,7 +37,7 @@ export default function Footer() {
   return (
     <footer className="ft">
       <div className="wrap">
-      <div className="ft-top">
+      <div className="ft-top" data-reveal="group">
         <div className="ft-brand">
           <a href="#" className="logo" aria-label={t.common.homeLabel}>
             <img

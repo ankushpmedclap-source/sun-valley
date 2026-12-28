@@ -98,10 +98,10 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          const rm = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
+          e.stopPropagation(); // this handler does the scrolling, not Lenis
           requestAnimationFrame(() =>
             requestAnimationFrame(() => {
-              target.scrollIntoView({ behavior: rm ? "auto" : "smooth", block: "start" });
+              target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });
               history.replaceState(null, "", href);
             })
           );
@@ -194,7 +194,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
           <div className="sb-btns">
             <a href="#" className="sb-login" onClick={onClose}>{t.common.logIn}</a>
             <a href={ONBOARD_URL} className="sb-elig" onClick={onClose}>
-              {t.common.seeIfEligible} <span aria-hidden="true">→</span>
+              {t.common.seeIfEligible}
             </a>
           </div>
           <p className="sb-contact">

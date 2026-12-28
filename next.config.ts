@@ -6,7 +6,7 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   // Lets other devices on the local network load the dev server
-  allowedDevOrigins: ["192.168.1.13"],
+  allowedDevOrigins: ["192.168.1.13", "192.168.1.56"],
   cacheComponents: true,
   partialPrefetching: true,
   // English lives at "/", Spanish at "/es"; both are served by app/[lang]

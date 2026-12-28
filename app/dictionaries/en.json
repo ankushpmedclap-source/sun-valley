@@ -61,7 +61,7 @@
     "priceFrom": "Starts from",
     "priceUnit": "/month",
     "priceTerm": "6-month plan · {total} upfront",
-    "checkEligibility": "Check eligibility →"
+    "checkEligibility": "Check eligibility"
   },
   "trust": {
     "label": "Trust and clinical credentials",
@@ -84,6 +84,20 @@
     "pharmacy": {
       "label": "Licensed U.S. Pharmacy",
       "sublabel": "503A compounded fulfillment"
+    },
+    "legit": {
+      "label": "LegitScript certified",
+      "sublabel": "Independently checked"
+    },
+    "hint": "Tap any item to learn more",
+    "verify": "Check our certificate",
+    "seeDoctors": "See our doctors",
+    "more": {
+      "online": "You answer a short assessment, see a doctor by video or phone, and follow up from home.",
+      "states": "Video visits are available in all 50 states. Which doctor can see you depends on where you live.",
+      "legit": "LegitScript is an independent company that checks online health businesses against laws and standards. You can check our certificate yourself.",
+      "pharmacy": "Your medication is prepared by a licensed U.S. 503A pharmacy, which fills prescriptions for individual patients. Compounded medications are not FDA-approved.",
+      "hipaa": "HIPAA is the U.S. law that protects health information. Your details are kept private and encrypted."
     }
   },
   "willpower": {
@@ -104,11 +118,16 @@
     "loud": "Loud",
     "strong": "Strong",
     "faint": "Faint",
-    "altHero": "A relaxed, happy woman in natural light",
+    "altHero": "A table with healthy food being shared",
     "altHungry": "A fresh, nutritious meal",
     "altFull": "A finished meal on a calm table",
     "fine": "Illustration only. Results vary. Prescription only if eligible. Compounded medications are not FDA-approved.",
-    "without": "Without care"
+    "without": "Without care",
+    "withUs": "We’re with you, every step of the way.",
+    "hungerLoud": "You may feel hungry again soon after eating.",
+    "hungerQuiet": "Hunger can stay calmer between meals.",
+    "fullFaint": "It can be harder to notice you’ve had enough.",
+    "fullStrong": "You may feel satisfied sooner, and for longer."
   },
   "benefits": {
     "label": "Benefits",
@@ -307,15 +326,16 @@
     "otherDoctors": "Dr. {name} does not list {state}. These doctors do:",
     "noneListed": "None of these five doctors lists {state}. Call us to ask who can see you:",
     "experience": "{years}+ years experience",
-    "verify": "Verify this doctor",
+    "education": "Education",
+    "statStates": "states licensed",
     "call": "or call {phone}",
-    "npiLabel": "NPI {npi} on the NPPES registry (opens in a new tab)",
     "book": "Book my visit",
     "portrait": "Portrait of Dr. {name}",
     "previous": "Previous doctor",
     "next": "Next doctor",
     "choose": "Choose a doctor",
-    "noState": "No state found"
+    "noState": "No state found",
+    "meetTeam": "Meet our doctors"
   },
   "reviews": {
     "title": "Real patients.",
@@ -361,7 +381,7 @@
         "a": "From a licensed U.S. pharmacy in discreet, temperature-conscious packaging, with tracking. Most orders arrive within 72 hours of shipment."
       }
     ],
-    "seeAll": "See all FAQs →",
+    "seeAll": "See all FAQs",
     "photoLabel": "A woman enjoying an active, healthy day"
   },
   "footer": {

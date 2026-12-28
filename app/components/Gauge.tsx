@@ -16,7 +16,7 @@ export default function Gauge({
   return (
     <svg viewBox="0 0 220 125" fill="none" aria-hidden="true">
       {segments.map((s) => (
-        <path key={s.from} d={`M ${point(s.from)} A 90 90 0 0 1 ${point(s.to)}`} stroke={s.color} strokeWidth="16" />
+        <path key={s.from} d={`M ${point(s.from)} A 90 90 0 0 1 ${point(s.to)}`} stroke={s.color} strokeWidth="16" pathLength={1} />
       ))}
       <g className="bmi-needle" style={{ transform: `rotate(${needle}deg)` }}>
         <path d="M110 106 L40 110 L110 114 Z" fill="#141414" />

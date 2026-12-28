@@ -2,18 +2,21 @@
 
 import { useDict, fill } from "./DictProvider";
 import { useRef, useState, useEffect } from "react";
-import type { KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import SectionHeading from "./SectionHeading";
 import { ONBOARD_URL } from "../lib/onboard";
 
 // city (where the doctor is based) and states (where licensed) are copied from each doctor's page at
-// ongoweightloss.com/medical-team/ (checked 24 Dec 2026). Keep them in step with that site.
+// Page with all the doctors
+const TEAM_URL = "https://ongoweightloss.com/medical-team/";
+
+// ongoweightloss.com/medical-team/ (checked 24 Dec 2026; schools checked 28 Dec 2026). Keep them in step with that site.
 const DOCTORS = [
-  { name: "David Okonkwo", title: "MD, MBA", years: "15", npi: "1457796062", img: "/images/doc-do.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(",") },
-  { name: "Zachary B. Kramer", title: "MD", years: "15", npi: "1891015152", img: "/images/doc-zk.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(",") },
-  { name: "Gaurav K. Patel", title: "MD", years: "7", npi: "1023571379", img: "/images/doc-gp.png", city: "New York", states: "AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WV,WI,WY".split(",") },
-  { name: "Johnathan Chance Miller", title: "MD", years: "8", npi: "1235623372", img: "/images/doc-jm.png", city: "Missouri", states: "AL,AZ,AR,CA,CO,CT,DC,FL,GA,IL,IN,IA,KY,LA,MD,MA,MI,MN,MS,MO,MT,NJ,NM,NY,NC,OH,OK,PA,TN,TX,UT,VA,WA,WV,WI".split(",") },
-  { name: "Benjamin H. Krasne", title: "MD", years: "10", npi: "1306189832", img: "/images/doc-bk.png", city: "Florida", states: "CO,FL,GA,IL,LA,MO,NY,NC,OH,OK,PA,VA".split(",") },
+  { name: "David Okonkwo", title: "MD, MBA", years: "15", img: "/images/doc-do.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(","), schools: ["American University of Antigua College of Medicine", "University at Buffalo"] },
+  { name: "Zachary B. Kramer", title: "MD", years: "15", img: "/images/doc-zk.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(","), schools: ["Medical College of Georgia", "University of Florida College of Medicine"] },
+  { name: "Gaurav K. Patel", title: "MD", years: "7", img: "/images/doc-gp.png", city: "New York", states: "AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WV,WI,WY".split(","), schools: ["Windsor University School of Medicine", "Illinois Institute of Technology"] },
+  { name: "Johnathan Chance Miller", title: "MD", years: "8", img: "/images/doc-jm.png", city: "Missouri", states: "AL,AZ,AR,CA,CO,CT,DC,FL,GA,IL,IN,IA,KY,LA,MD,MA,MI,MN,MS,MO,MT,NJ,NM,NY,NC,OH,OK,PA,TN,TX,UT,VA,WA,WV,WI".split(","), schools: ["Columbia University Vagelos College of Physicians and Surgeons", "Washington University in St. Louis"] },
+  { name: "Benjamin H. Krasne", title: "MD", years: "10", img: "/images/doc-bk.png", city: "Florida", states: "CO,FL,GA,IL,LA,MO,NY,NC,OH,OK,PA,VA".split(","), schools: ["University of Miami Miller School of Medicine", "University of Florida"] },
 ];
 
 const COUNT = DOCTORS.length;
@@ -135,7 +138,7 @@ export default function DoctorsSection() {
     if (!tab || !strip) return;
     const t = tab.getBoundingClientRect();
     const s = strip.getBoundingClientRect();
-    strip.scrollBy({ left: t.left + t.width / 2 - s.left - s.width / 2, behavior: "smooth" });
+    strip.scrollBy({ left: t.left + t.width / 2 - s.left - s.width / 2, behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
   }, [active]);
 
   const go = (dir: number) => setActive((i) => (i + dir + COUNT) % COUNT);
@@ -160,8 +163,8 @@ export default function DoctorsSection() {
 
       <div className="dr-stage">
         <div className="wrap dr-grid">
-          <div className="dr-info" id="dr-panel" role="tabpanel" aria-live="polite">
-            <div className="dr-in" key={doc.npi}>
+          <div className="dr-info" data-reveal="group" id="dr-panel" role="tabpanel" aria-live="polite">
+            <div className="dr-in" key={doc.name}>
               <h3>Dr. {doc.name}</h3>
               <p className="dr-role">
                 {doc.title} · {list[active].specialty}
@@ -171,22 +174,36 @@ export default function DoctorsSection() {
                 <li>{fill(t.doctors.experience, { years: doc.years })}</li>
                 <li>{doc.city}</li>
               </ul>
-              <a
-                className="dr-verify"
-                href={`https://npiregistry.cms.hhs.gov/provider-view/${doc.npi}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={fill(t.doctors.npiLabel, { npi: doc.npi })}
-              >
-                {t.doctors.verify} ↗
+              <div className="dr-edu">
+                <h4>{t.doctors.education}</h4>
+                <ul>
+                  {doc.schools.map((school) => (
+                    <li key={school}>
+                      <span aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M2 9l10-5 10 5-10 5z" />
+                          <path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6" />
+                        </svg>
+                      </span>
+                      {school}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <a className="btn btn-outline dr-team" href={TEAM_URL}>
+                {t.doctors.meetTeam}
               </a>
             </div>
           </div>
 
-          <div className="dr-photo">
+          <div className="dr-photo" data-reveal="group">
+            {/* DC is in the lists but is not a state */}
+            <p className="dr-tag" key={doc.name}>
+              <b>{doc.states.filter((code) => code !== "DC").length}</b> {t.doctors.statStates}
+            </p>
             {DOCTORS.map((d, i) => (
               <img
-                key={d.npi}
+                key={d.name}
                 src={d.img}
                 alt={i === active ? fill(t.doctors.portrait, { name: d.name }) : ""}
                 className={i === active ? "on" : undefined}
@@ -203,7 +220,11 @@ export default function DoctorsSection() {
           </div>
 
           <div className="dr-book">
-            <div className="dr-find">
+            <div className="dr-find" data-reveal="group">
+              <p className="dr-live">
+                <i aria-hidden="true" />
+                {t.common.videoAllStates}
+              </p>
               <label htmlFor="dr-state">{fill(t.doctors.canSee, { name: lastName(doc.name) })}</label>
               <StatePicker value={state} onPick={setState} />
               <div role="status">
@@ -217,8 +238,8 @@ export default function DoctorsSection() {
                   <div className="dr-answer other">
                     <p>{fill(t.doctors.otherDoctors, { name: lastName(doc.name), state: stateName })}</p>
                     {matches.map((d) => (
-                      <button key={d.npi} type="button" onClick={() => setActive(d.i)}>
-                        Dr. {lastName(d.name)} →
+                      <button key={d.name} type="button" onClick={() => setActive(d.i)}>
+                        Dr. {lastName(d.name)}
                       </button>
                     ))}
                   </div>
@@ -231,7 +252,7 @@ export default function DoctorsSection() {
               </div>
 
               <a href={ONBOARD_URL} className="btn btn-ink dr-go">
-                {t.doctors.book} <span aria-hidden="true">→</span>
+                {t.doctors.book}
               </a>
               <a href={PHONE.href} className="dr-call">
                 {fill(t.doctors.call, { phone: PHONE.text })}
@@ -240,11 +261,12 @@ export default function DoctorsSection() {
           </div>
         </div>
 
-        <div className="dr-strip">
+        <div className="dr-strip" data-reveal="group">
           <div className="dr-tabs" role="tablist" aria-label={t.doctors.choose}>
             {DOCTORS.map((d, i) => (
               <button
-                key={d.npi}
+                key={d.name}
+                style={{ "--i": i } as CSSProperties}
                 ref={(el) => {
                   tabRefs.current[i] = el;
                 }}

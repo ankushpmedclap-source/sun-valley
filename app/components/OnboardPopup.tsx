@@ -129,7 +129,7 @@ export default function OnboardPopup() {
           )}
 
           <a href={ONBOARD_URL} className="btn btn-ink ob-go">
-            {t.popup.startAssessment} <span aria-hidden="true">→</span>
+            {t.popup.startAssessment}
           </a>
           <p className="ob-fine">
             {t.popup.fine}

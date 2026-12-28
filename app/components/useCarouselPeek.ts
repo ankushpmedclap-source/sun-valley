@@ -85,9 +85,9 @@ export function useCarouselPeek(viewRef: RefObject<HTMLDivElement | null>) {
         if (entry.intersectionRatio < 0.6 || running.length) return;
         // next frame, so any scroll reveal in this section has started
         requestAnimationFrame(async () => {
-          const reveals = [...section.querySelectorAll(".rv")].flatMap((el) => el.getAnimations());
+          const reveals = [...section.querySelectorAll("[data-reveal]")].flatMap((el) => el.getAnimations());
           await Promise.allSettled(reveals.map((animation) => animation.finished));
-          if (current === visit && !done) timer = window.setTimeout(play, 400);
+          if (current === visit && !done) timer = window.setTimeout(play, 1800);
         });
       },
       { threshold: [0, 0.6] },

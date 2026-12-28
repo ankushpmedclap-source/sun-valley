@@ -8,19 +8,19 @@ import SectionHeading from "./SectionHeading";
 // e.g. "url('/images/stories/name-before.jpg') center/cover no-repeat".
 const REVIEWS: { bg: string; before?: string }[] = [
   {
-    bg: "url('/images/hero-check.jpg') 60% 40%/cover no-repeat,linear-gradient(150deg,#F8E6D8,#E9C3A6)",
+    bg: "url('/images/hero-check.jpg') 60% 40%/cover no-repeat,linear-gradient(150deg,var(--color-accent-soft),#E9C3A6)",
   },
   {
-    bg: "url('/images/hero-main.jpg') center 30%/cover no-repeat,linear-gradient(150deg,#E3EFE9,#A9C8B8)",
+    bg: "url('/images/hero-main.jpg') center 30%/cover no-repeat,linear-gradient(150deg,var(--color-primary-soft),var(--color-primary-light))",
   },
   {
     bg: "url('/images/panel-girl.png') center 15%/cover no-repeat,linear-gradient(150deg,#F3EEE7,#D9C7B2)",
   },
   {
-    bg: "url('/images/hero-check.jpg') 60% 40%/cover no-repeat,linear-gradient(150deg,#FCE9DE,#F4A97A)",
+    bg: "url('/images/hero-check.jpg') 60% 40%/cover no-repeat,linear-gradient(150deg,var(--color-accent-soft),var(--color-warm-soft))",
   },
   {
-    bg: "url('/images/hero-main.jpg') center 30%/cover no-repeat,linear-gradient(150deg,#E8F0EC,#8FB9A5)",
+    bg: "url('/images/hero-main.jpg') center 30%/cover no-repeat,linear-gradient(150deg,var(--color-primary-soft),var(--color-primary-light))",
   },
   {
     bg: "url('/images/panel-girl.png') center 15%/cover no-repeat,linear-gradient(150deg,#F6EDE3,#E2CDB6)",
@@ -166,7 +166,8 @@ export default function ReviewsSection() {
     >
       <SectionHeading title={t.reviews.title} accent={t.reviews.accent} />
       <div
-        className="rvw-stage rv"
+        className="rvw-stage"
+        data-reveal="group"
         id="rvw"
         ref={stageRef}
         onMouseEnter={() => {
@@ -237,7 +238,7 @@ export default function ReviewsSection() {
           />
         ))}
       </div>
-      <p className="rvw-note">
+      <p className="rvw-note" data-reveal>
         {t.reviews.note}
       </p>
     </section>

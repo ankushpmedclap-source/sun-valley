@@ -4,10 +4,11 @@ import { useDict, fill } from "./DictProvider";
 import { useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
 import Gauge from "./Gauge";
+import { useTween } from "./useTween";
 import { ONBOARD_URL } from "../lib/onboard";
 
-// Transparent cut-out images for the middle card. Add or swap file paths here.
-const PHOTOS = ["/images/panel-girl.png", "/images/hero-main-model.png"];
+// Video for the middle card
+const VIDEO = "/videos/bmi-card.mp4";
 
 // Average loss in the STEP 1 trial (FDA-approved semaglutide 2.4 mg, 68 weeks, with diet and exercise)
 const AVG_LOSS = 0.15;
@@ -37,28 +38,27 @@ const LINE = POINTS.slice(1).reduce((d, p, i) => {
 
 const ZONES = [
   { from: 15, to: 18.5, color: "#9CC3D5" },
-  { from: 18.5, to: 25, color: "#6FB58F" },
-  { from: 25, to: 30, color: "#F4C16A" },
-  { from: 30, to: 45, color: "#E8783C" },
+  { from: 18.5, to: 25, color: "#52b788" },
+  { from: 25, to: 30, color: "#f4a261" },
+  { from: 30, to: 45, color: "#e76f51" },
 ];
 
 const angle = (bmi: number) => ((Math.min(45, Math.max(15, bmi)) - 15) / 30) * 180;
 
-// Each image slides in from the right and leaves to the left
-function SlidingPhotos() {
-  const [{ now, prev }, setShown] = useState({ now: 0, prev: -1 });
+// Silent looping video. It stays on its first frame for visitors who ask for reduced motion.
+function CardVideo() {
+  const video = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
-    if (PHOTOS.length < 2 || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    const t = setInterval(() => setShown((s) => ({ now: (s.now + 1) % PHOTOS.length, prev: s.now })), 3200);
-    return () => clearInterval(t);
+    const v = video.current;
+    if (!v || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    v.muted = true;
+    v.play().catch(() => {});
   }, []);
 
   return (
-    <div className="bmi-photo" aria-hidden="true">
-      {PHOTOS.map((src, i) => (
-        <img key={src} src={src} alt="" loading="lazy" className={i === now ? "on" : i === prev ? "out" : undefined} />
-      ))}
+    <div className="bmi-photo" aria-hidden="true" data-reveal="group">
+      <video ref={video} src={VIDEO} muted loop playsInline preload="metadata" />
     </div>
   );
 }
@@ -80,6 +80,24 @@ export default function BmiSection() {
   const popup = useRef<HTMLDialogElement>(null);
   const close = () => popup.current?.close();
 
+  // the numbers count up the first time the cards are seen, and glide when they change
+  const grid = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(true);
+  useEffect(() => {
+    if (!grid.current || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setSeen(entry.isIntersecting);
+        if (entry.isIntersecting) io.disconnect();
+      },
+      { rootMargin: "0px 0px -20% 0px" },
+    );
+    io.observe(grid.current);
+    return () => io.disconnect();
+  }, []);
+  const shownBmi = useTween(bmi, seen);
+  const shownLoss = useTween(loss, seen);
+
   const gauge = (
     <div className="bmi-gauge">
       <Gauge
@@ -87,7 +105,8 @@ export default function BmiSection() {
         needle={angle(bmi)}
       />
       <output aria-live="polite">
-        <b>{bmi.toFixed(1)}</b>
+        <b aria-hidden="true">{shownBmi.toFixed(1)}</b>
+        <em className="ny-sr">{bmi.toFixed(1)}</em>
         <span style={{ background: zone.color }}>{zone.label}</span>
       </output>
     </div>
@@ -98,7 +117,7 @@ export default function BmiSection() {
       <div className="bmi-head" aria-live="polite">
         <small>{fill(t.bmi.estimated, { month: point.month })}</small>
         <p className="bmi-num">
-          −{loss}
+          −{Math.round(shownLoss)}
           <span>lbs*</span>
         </p>
       </div>
@@ -109,7 +128,7 @@ export default function BmiSection() {
             <path key={g} className="grid" d={`M14 ${py(g)}H306`} />
           ))}
           <path className="area" d={`${LINE} V118 H14Z`} />
-          <path className="line" d={LINE} />
+          <path className="line" d={LINE} pathLength={1} />
           <path className="mark" d={`M${px(point.month)} ${py(point.share)}V118`} />
           {POINTS.map((p, i) => (
             <circle key={p.month} className={i === at ? "on" : undefined} cx={px(p.month)} cy={py(p.share)} r={i === at ? 7 : 4} />
@@ -150,8 +169,8 @@ export default function BmiSection() {
       <div className="wrap">
         <SectionHeading title={t.bmi.title} accent={t.bmi.accent} />
 
-        <div className="bmi-grid">
-          <div className="bmi-card">
+        <div className="bmi-grid" ref={grid}>
+          <div className="bmi-card" data-reveal="group">
             {/* The guide page does not exist yet; app/[lang] makes the linter think it does */}
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a href={BMI_GUIDE_URL} className="bmi-info" aria-label={t.bmi.howLabel}>
@@ -183,17 +202,17 @@ export default function BmiSection() {
             </button>
           </div>
 
-          <SlidingPhotos />
+          <CardVideo />
 
-          <div className="bmi-card bmi-result">
+          <div className="bmi-card bmi-result" data-reveal="group">
             {estimate}
             <a href={ONBOARD_URL} className="btn btn-ink">
-              {t.bmi.checkMine} <span aria-hidden="true">→</span>
+              {t.bmi.checkMine}
             </a>
           </div>
         </div>
 
-        <p className="bmi-fine">
+        <p className="bmi-fine" data-reveal>
           {t.bmi.fine}
         </p>
       </div>
@@ -222,7 +241,7 @@ export default function BmiSection() {
 
           <div className="bmi-pop-foot">
             <a href={ONBOARD_URL} className="btn btn-ink" onClick={close}>
-              {t.bmi.checkMine} <span aria-hidden="true">→</span>
+              {t.bmi.checkMine}
             </a>
             <p>
               {eligible && `${t.bmi.popFine} `}

@@ -1,5 +1,6 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useDict } from "./DictProvider";
 import SectionHeading from "./SectionHeading";
 
@@ -9,11 +10,11 @@ export default function FaqSection() {
     <section className="faqs" id="faq">
       <div className="wrap">
         <div className="faq-grid">
-          <div className="rv">
+          <div className="">
             <SectionHeading align="left" title={t.faq.title} accent={t.faq.accent} />
             <div className="acc">
               {t.faq.items.map((item, i) => (
-                <details key={item.q} open={i === 0}>
+                <details key={item.q} open={i === 0} data-reveal style={{ "--reveal-delay": `${i * 90}ms` } as CSSProperties}>
                   <summary>
                     {item.q}
                     <i />
@@ -22,13 +23,14 @@ export default function FaqSection() {
                 </details>
               ))}
             </div>
-            <a href="#" className="btn btn-outline faq-more">
+            <a href="#" className="btn btn-outline faq-more" data-reveal>
               {t.faq.seeAll}
             </a>
           </div>
 
           <div
-            className="faq-photo rv"
+            className="faq-photo"
+            data-reveal="group"
             role="img"
             aria-label={t.faq.photoLabel}
           />
