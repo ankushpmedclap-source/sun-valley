@@ -466,6 +466,46 @@
     "label": "Ready when you are",
     "title": "Your next step",
     "accent": "can be a small one.",
-    "text": "Answer a few questions online. A licensed doctor decides if treatment is right for you."
+    "text": "Answer a few questions online. A licensed doctor decides if treatment is right for you.",
+    "quiz": {
+      "name": "Is this right for you? Find your next step.",
+      "count": "Question {n} of {total}",
+      "ready": "All done",
+      "back": "Back",
+      "restart": "Start over",
+      "privacy": "A preview only. Nothing you tap is saved or sent.",
+      "steps": [
+        {
+          "q": "How much would you like to lose?",
+          "options": [
+            "10–20 lbs",
+            "20–50 lbs",
+            "50+ lbs",
+            "Not sure yet"
+          ]
+        },
+        {
+          "q": "What is your age?",
+          "options": [
+            "18–34",
+            "35–49",
+            "50–64",
+            "65 or older"
+          ]
+        },
+        {
+          "q": "How would you like to see a doctor?",
+          "options": [
+            "Video call",
+            "Phone call",
+            "Either is fine"
+          ]
+        }
+      ],
+      "doneTitle": "That was the easy part.",
+      "doneText": "The full assessment takes a few minutes. A licensed doctor then decides if treatment is right for you.",
+      "time": "3 taps · 10 seconds",
+      "hint": "Tap an answer to start"
+    }
   }
 }

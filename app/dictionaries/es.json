@@ -466,6 +466,46 @@
     "label": "Cuando usted esté listo",
     "title": "Su siguiente paso",
     "accent": "puede ser pequeño.",
-    "text": "Responda unas preguntas en línea. Un médico con licencia decide si el tratamiento es adecuado para usted."
+    "text": "Responda unas preguntas en línea. Un médico con licencia decide si el tratamiento es adecuado para usted.",
+    "quiz": {
+      "name": "¿Es para usted? Descubra su siguiente paso.",
+      "count": "Pregunta {n} de {total}",
+      "ready": "Listo",
+      "back": "Atrás",
+      "restart": "Empezar de nuevo",
+      "privacy": "Es solo una vista previa. No se guarda ni se envía nada.",
+      "steps": [
+        {
+          "q": "¿Cuánto le gustaría bajar?",
+          "options": [
+            "10–20 lbs",
+            "20–50 lbs",
+            "50+ lbs",
+            "Aún no lo sé"
+          ]
+        },
+        {
+          "q": "¿Qué edad tiene?",
+          "options": [
+            "18–34",
+            "35–49",
+            "50–64",
+            "65 o más"
+          ]
+        },
+        {
+          "q": "¿Cómo le gustaría ver al médico?",
+          "options": [
+            "Videollamada",
+            "Llamada telefónica",
+            "Cualquiera"
+          ]
+        }
+      ],
+      "doneTitle": "Esa fue la parte fácil.",
+      "doneText": "La evaluación completa toma unos minutos. Después, un médico con licencia decide si el tratamiento es adecuado para usted.",
+      "time": "3 toques · 10 segundos",
+      "hint": "Toque una respuesta para empezar"
+    }
   }
 }
