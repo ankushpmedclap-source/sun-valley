@@ -4,9 +4,25 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { useDict } from "./DictProvider";
 import { ONBOARD_URL } from "../lib/onboard";
+import Cta from "./Cta";
 
-// Background photo: the subject sits in the middle, with open sky around her
-const BACKGROUND = "/images/hero/fitness.webp";
+// Background video: plays only while on screen; the poster shows for visitors who ask for less motion
+function CtaVideo() {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = video.current;
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const watch = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    });
+    watch.observe(el.closest("section") ?? el);
+    return () => watch.disconnect();
+  }, []);
+  return (
+    <video ref={video} className="cta-bg" src="/videos/cta-banner-video.mp4" poster="/videos/cta-banner-video-poster.jpg" muted loop playsInline preload="none" aria-hidden="true" />
+  );
+}
 
 export default function ClosingCta() {
   const t = useDict();
@@ -15,7 +31,7 @@ export default function ClosingCta() {
     <section className="cta" id="next-step" aria-labelledby="next-step-title">
       <div className="cta-photo">
         <div className="cta-fix">
-          <Image className="cta-bg" src={BACKGROUND} alt="" fill sizes="(max-width: 900px) 100vw, 80vw" />
+          <CtaVideo />
         </div>
       </div>
       <div className="wrap cta-in">
@@ -25,6 +41,11 @@ export default function ClosingCta() {
             {c.title} <span>{c.accent}</span>
           </h2>
           <p className="cta-sub">{c.text}</p>
+          <Cta href={ONBOARD_URL} meter className="cta-go">
+            {t.common.seeIfEligible}
+          </Cta>
+        </div>
+        <div className="cta-check" data-reveal>
           <QuickCheck />
         </div>
       </div>
@@ -125,14 +146,14 @@ function QuickCheck() {
                 ))}
               </ul>
               <p>{q.doneText}</p>
-              <a href={ONBOARD_URL} className="btn btn-ink">
+              <Cta href={ONBOARD_URL} meter>
                 {t.common.seeIfEligible}
-              </a>
+              </Cta>
             </>
           ) : (
             <>
               {at === 0 && <p className="qc-hint">{q.hint}</p>}
-              <div className="qc-options">
+              <div data-interest data-delay="3000" className="qc-options">
                 {q.steps[at].options.map((option, n) => (
                   <button type="button" key={option} className={picked === option ? "picked" : undefined} onClick={() => pick(option)}>
                     <span className="qc-icon" aria-hidden="true">

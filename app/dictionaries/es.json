@@ -10,7 +10,8 @@
     "close": "Cerrar",
     "seeIfEligible": "Vea si califica",
     "fromPerMonth": "Desde {price}/mes · plan de 6 meses",
-    "videoAllStates": "Consultas por video en los 50 estados"
+    "videoAllStates": "Consultas por video en los 50 estados",
+    "backToTop": "Volver arriba"
   },
   "announce": {
     "text": "Consultas médicas disponibles en los 50 estados",
@@ -61,7 +62,8 @@
     "priceFrom": "Desde",
     "priceUnit": "/mes",
     "priceTerm": "plan de 6 meses · {total} por adelantado",
-    "checkEligibility": "Ver si califico"
+    "checkEligibility": "Ver si califico",
+    "mainLine": "Planes revisados por médicos, desde casa."
   },
   "trust": {
     "label": "Confianza y credenciales clínicas",
@@ -335,7 +337,8 @@
     "next": "Médico siguiente",
     "choose": "Elija un médico",
     "noState": "No se encontró ese estado",
-    "meetTeam": "Conozca a nuestros médicos"
+    "meetTeam": "Ver todos los médicos",
+    "meetDoctor": "Conozca al Dr. {name}"
   },
   "reviews": {
     "title": "Pacientes reales.",
@@ -358,31 +361,38 @@
     "items": [
       {
         "q": "¿Cómo funciona Ongo?",
-        "a": "Complete una breve evaluación en línea, hable con un médico con licencia por video o teléfono y, si califica, su medicamento se envía a su puerta. Su equipo de atención le da seguimiento."
+        "a": "Complete una breve evaluación en línea, hable con un médico con licencia por video o teléfono y, si califica, su medicamento se envía a su puerta. Su equipo de atención le da seguimiento.",
+        "key": "Cómo funciona"
       },
       {
         "q": "¿Califico para el tratamiento con GLP-1?",
-        "a": "Un profesional con licencia decide cada caso después de revisar su historial de salud. La receta nunca está garantizada."
+        "a": "Un profesional con licencia decide cada caso después de revisar su historial de salud. La receta nunca está garantizada.",
+        "key": "Elegibilidad"
       },
       {
         "q": "¿Necesito seguro médico?",
-        "a": "No. Ongo es de pago directo y verá los costos antes de comprometerse."
+        "a": "No. Ongo es de pago directo y verá los costos antes de comprometerse.",
+        "key": "Seguro y costo"
       },
       {
         "q": "¿La semaglutida y la tirzepatida compuestas están aprobadas por la FDA?",
-        "a": "No. Las preparan farmacias 503A con licencia estatal, no están aprobadas por la FDA y pueden diferir de los productos aprobados."
+        "a": "No. Las preparan farmacias 503A con licencia estatal, no están aprobadas por la FDA y pueden diferir de los productos aprobados.",
+        "key": "FDA y seguridad"
       },
       {
         "q": "¿Necesito análisis de laboratorio?",
-        "a": "Su profesional puede pedirle análisis recientes. Le indicaremos exactamente qué se necesita."
+        "a": "Su profesional puede pedirle análisis recientes. Le indicaremos exactamente qué se necesita.",
+        "key": "Análisis"
       },
       {
         "q": "¿Cómo se envía mi medicamento?",
-        "a": "Desde una farmacia con licencia en EE. UU., en un empaque discreto que cuida la temperatura, con rastreo. La mayoría de los pedidos llega en las 72 horas posteriores al envío."
+        "a": "Desde una farmacia con licencia en EE. UU., en un empaque discreto que cuida la temperatura, con rastreo. La mayoría de los pedidos llega en las 72 horas posteriores al envío.",
+        "key": "Envío"
       }
     ],
     "seeAll": "Ver todas las preguntas",
-    "photoLabel": "Una mujer disfrutando de un día activo y saludable"
+    "photoLabel": "Una mujer disfrutando de un día activo y saludable",
+    "topics": "Ir a una pregunta"
   },
   "footer": {
     "about": "Ongo Weight Loss, LLC conecta a pacientes que califican con médicos y farmacias con licencia en EE. UU. para bajar de peso con GLP-1 bajo receta.",
@@ -405,7 +415,18 @@
     "refund": "Reembolsos y cancelación",
     "consent": "Consentimiento de telesalud",
     "legit": "Certificado por LegitScript · Verificar",
-    "legal": "Los tratamientos con receta están disponibles solo tras la evaluación de un profesional de la salud con licencia y no están garantizados. La semaglutida y la tirzepatida compuestas son preparadas por farmacias 503A con licencia estatal, no están aprobadas por la FDA y pueden diferir de los productos aprobados. No usar si tiene antecedentes personales o familiares de carcinoma medular de tiroides o MEN 2. Los servicios solo están disponibles donde el profesional tratante tiene licencia. Los resultados individuales varían. No es para emergencias; llame al 911."
+    "legal": "Los tratamientos con receta están disponibles solo tras la evaluación de un profesional de la salud con licencia y no están garantizados. La semaglutida y la tirzepatida compuestas son preparadas por farmacias 503A con licencia estatal, no están aprobadas por la FDA y pueden diferir de los productos aprobados. No usar si tiene antecedentes personales o familiares de carcinoma medular de tiroides o MEN 2. Los servicios solo están disponibles donde el profesional tratante tiene licencia. Los resultados individuales varían. No es para emergencias; llame al 911.",
+    "news": {
+      "title": "Reciba consejos útiles por correo",
+      "text": "Consejos sencillos sobre comida, hábitos y tratamiento. Sin spam.",
+      "label": "Su correo electrónico",
+      "button": "Suscribirme",
+      "note": "Puede darse de baja cuando quiera.",
+      "done": "Gracias. Ya está en la lista.",
+      "preview": "Es una vista previa. Su correo no se guardó.",
+      "error": "No funcionó. Inténtelo de nuevo."
+    },
+    "call": "Hable con nosotros"
   },
   "popup": {
     "licensedDoctors": "Médicos con licencia",
@@ -441,26 +462,40 @@
     "title": "Primero infórmese.",
     "accent": "Empiece cuando esté listo.",
     "all": "Ver todos los artículos",
-    "startHere": "Empiece aquí",
-    "by": "Por {name}",
     "cards": {
       "glp1": {
-        "topic": "GLP-1",
+        "topic": "Pérdida de peso",
         "alt": "Viales de semaglutida y tirzepatida compuestas junto a una jeringa"
       },
       "semaglutide": {
         "topic": "Semaglutida",
         "alt": "Un vial de semaglutida compuesta"
       },
-      "safety": {
-        "topic": "Seguridad",
-        "alt": "Una persona embarazada sosteniendo su vientre, con el texto en inglés No GLP-1 During Pregnancy"
-      },
       "tirzepatide": {
         "topic": "Tirzepatida",
         "alt": "Una persona revisando un vial de tirzepatida compuesta"
+      },
+      "bariatric": {
+        "topic": "Pérdida de peso",
+        "alt": "Portada del artículo sobre GLP-1 después de la cirugía bariátrica"
+      },
+      "semaDosing": {
+        "topic": "Semaglutida",
+        "alt": "Portada de la guía de dosis de semaglutida"
+      },
+      "safety": {
+        "topic": "Pérdida de peso",
+        "alt": "Una persona embarazada se sostiene el vientre, con las palabras No GLP-1 During Pregnancy"
       }
-    }
+    },
+    "sub": "Guías sencillas sobre pérdida de peso, semaglutida y tirzepatida.",
+    "locale": "es-US",
+    "categories": {
+      "weight": "Pérdida de peso",
+      "sema": "Semaglutida",
+      "tirz": "Tirzepatida"
+    },
+    "show": "Ver artículo {n} de {total} de {name}"
   },
   "cta": {
     "label": "Cuando usted esté listo",

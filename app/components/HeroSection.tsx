@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import GoalOptions from "./GoalOptions";
 import { ONBOARD_URL } from "../lib/onboard";
 import { FROM_PRICE, FROM_PRICE_TOTAL } from "../lib/pricing";
+import Cta from "./Cta";
 
 export default function HeroSection() {
   const t = useDict();
@@ -134,7 +135,8 @@ export default function HeroSection() {
               className="ph"
               style={
                 {
-                  "--img": "url('/images/hero/park-lunge.webp')",
+                  // supplied AI-edited photo of models, not patients; the PARAGON logos need that brand's permission
+                  "--img": "url('/images/hero/duo-beige.webp')",
                 } as CSSProperties
               }
             />
@@ -142,6 +144,7 @@ export default function HeroSection() {
               {t.hero.start1}
               <br />
               {t.hero.start2}
+              <span className="t-line">{t.hero.mainLine}</span>
             </h2>
             <p className="hero-price">
               <span>{t.hero.priceFrom}</span>
@@ -203,9 +206,9 @@ export default function HeroSection() {
         >
           <span className="goal-q">{t.hero.goalQuestion}</span>
           <GoalOptions className="goal-opts" value={selectedGoal} onChange={setSelectedGoal} />
-          <a href={ONBOARD_URL} className="btn btn-ink goal-go">
+          <Cta href={ONBOARD_URL} meter className="goal-go">
             {t.hero.checkEligibility}
-          </a>
+          </Cta>
         </form>
       </div>
     </section>

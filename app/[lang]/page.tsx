@@ -15,6 +15,7 @@ import ClosingCta from "../components/ClosingCta";
 import Footer from "../components/Footer";
 import OnboardPopup from "../components/OnboardPopup";
 import SmoothMotion from "../components/SmoothMotion";
+import BackToTop from "../components/BackToTop";
 
 export default function Home() {
   return (
@@ -37,6 +38,7 @@ export default function Home() {
       </main>
       <Footer />
       <OnboardPopup />
+      <BackToTop />
       <SmoothMotion />
     </>
   );

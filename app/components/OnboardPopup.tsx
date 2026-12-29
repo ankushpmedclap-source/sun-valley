@@ -6,13 +6,17 @@ import { ONBOARD_URL } from "../lib/onboard";
 import { OFFER_END_MS, offerDate } from "../lib/offer";
 import { FROM_PRICE } from "../lib/pricing";
 import { GOALS } from "./GoalOptions";
+import Cta from "./Cta";
 
 const AVATARS = ["/images/doc-do.png", "/images/doc-zk.png", "/images/doc-gp.png"];
 
 // How long the visitor must pause after using a field before the popup opens
 const PAUSE_MS = 1200;
 
-// Opens once per visit, after someone uses a field marked data-interest. CTAs go straight to the portal.
+// Opens once per visit, after someone uses a field marked data-interest, any dropdown, radio or slider,
+// or a link that has no page yet (href="#"). Links to the portal go straight there.
+const DEAD_LINK = 'a[href="#"]:not(.logo):not(.sb-logo)';
+const INTEREST = `[data-interest],select,textarea,input[type="radio"],input[type="checkbox"],input[type="range"],${DEAD_LINK}`;
 export default function OnboardPopup() {
   const t = useDict();
   const ref = useRef<HTMLDialogElement>(null);
@@ -34,7 +38,10 @@ export default function OnboardPopup() {
 
     // Each new use restarts the wait, so nobody is interrupted while still adjusting
     const onUse = (e: Event) => {
-      const used = (e.target as Element).closest<HTMLElement>("[data-interest]");
+      const used = (e.target as Element).closest<HTMLElement>(INTEREST);
+      // a link with nowhere to go should not throw the page back to the top
+      const dead = used?.matches(DEAD_LINK);
+      if (dead) e.preventDefault();
       // A dropdown counts once a value is picked, so the popup never closes its open list
       if (used?.tagName === "SELECT" && e.type !== "input") return;
       clearTimeout(timer);
@@ -42,12 +49,12 @@ export default function OnboardPopup() {
       if (!used || shown) return;
       field = used;
       // data-delay gives the visitor longer to read what the field just showed
-      timer = setTimeout(open, Number(used.dataset.delay) || PAUSE_MS);
+      timer = setTimeout(open, dead ? 150 : Number(used.dataset.delay) || PAUSE_MS);
     };
     // Hold the popup back while a slider is being dragged
     const onDown = () => clearTimeout(timer);
     const onUp = (e: Event) => {
-      if ((e.target as Element).closest("[data-interest]")) onUse(e);
+      if ((e.target as Element).closest(INTEREST)) onUse(e);
     };
 
     document.addEventListener("click", onUse);
@@ -128,9 +135,9 @@ export default function OnboardPopup() {
             </p>
           )}
 
-          <a href={ONBOARD_URL} className="btn btn-ink ob-go">
+          <Cta href={ONBOARD_URL} className="ob-go">
             {t.popup.startAssessment}
-          </a>
+          </Cta>
           <p className="ob-fine">
             {t.popup.fine}
           </p>

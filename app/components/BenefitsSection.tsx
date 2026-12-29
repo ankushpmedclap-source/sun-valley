@@ -9,6 +9,7 @@ import Gauge from "./Gauge";
 import { useCarouselPeek } from "./useCarouselPeek";
 import { ONBOARD_URL } from "../lib/onboard";
 import { FROM_PRICE, FROM_PRICE_TOTAL } from "../lib/pricing";
+import Cta from "./Cta";
 
 // One entry per card. The words are in benefits.cards.<id> in the dictionaries.
 const CARDS = [
@@ -340,9 +341,9 @@ export default function BenefitsSection() {
               />
             ))}
           </div>
-          <a href={ONBOARD_URL} className="btn btn-ink">
+          <Cta href={ONBOARD_URL} meter>
             {t.common.seeIfEligible}
-          </a>
+          </Cta>
         </div>
         <p className="bmi-fine">{b.fine}</p>
       </div>

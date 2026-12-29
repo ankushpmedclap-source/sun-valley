@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SectionHeading from "./SectionHeading";
 import { ONBOARD_URL } from "../lib/onboard";
+import Cta from "./Cta";
 
 export default function HowItWorksSection() {
   const t = useDict();
@@ -101,13 +102,13 @@ export default function HowItWorksSection() {
               ))}
             </ol>
             <div className="hx-cta" data-reveal style={{ "--reveal-delay": "650ms" } as CSSProperties}>
-              <a href={ONBOARD_URL} className="btn btn-ink">
+              <Cta href={ONBOARD_URL} meter>
                 {t.common.seeIfEligible}
-              </a>
+              </Cta>
               {/* the full page lives on the main site, outside this homepage */}
-              <a href="/how-it-works/" className="btn btn-outline">
+              <Cta href="/how-it-works/" variant="secondary">
                 {t.how.more}
-              </a>
+              </Cta>
             </div>
           </div>
 

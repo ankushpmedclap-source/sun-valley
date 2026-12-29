@@ -5,6 +5,7 @@ import { useRef } from "react";
 import type { CSSProperties } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
 import { PRICES } from "../lib/pricing";
+import Cta from "./Cta";
 
 // Names are in plans.soon, in the same order
 const COMING_SOON = [
@@ -52,12 +53,12 @@ export default function TreatmentPanel() {
             {t.plans.sub}
           </p>
           <div className="panel-ctas" data-reveal style={{ "--reveal-delay": "150ms" } as CSSProperties}>
-            <a href={ONBOARD_URL} className="btn btn-ink">
+            <Cta href={ONBOARD_URL} meter>
               {t.common.getStarted}
-            </a>
-            <a href={ONBOARD_URL} className="btn btn-white">
+            </Cta>
+            <Cta href={ONBOARD_URL} variant="light">
               {t.plans.isRight}
-            </a>
+            </Cta>
           </div>
         </div>
       </div>
@@ -130,12 +131,12 @@ export default function TreatmentPanel() {
               <span>{t.plans.ladder}</span>
             </div>
             <div className="card-btns">
-              <a href={ONBOARD_URL} className="btn btn-white">
+              <Cta href={ONBOARD_URL} variant="light" solid>
                 {t.common.getStarted}
-              </a>
-              <a href="#" className="btn btn-line">
+              </Cta>
+              <Cta href="#" variant="line">
                 {t.plans.learnMore}
-              </a>
+              </Cta>
             </div>
           </article>
 
@@ -180,12 +181,12 @@ export default function TreatmentPanel() {
               <span>{t.plans.ladder}</span>
             </div>
             <div className="card-btns">
-              <a href={ONBOARD_URL} className="btn btn-white">
+              <Cta href={ONBOARD_URL} variant="light" solid>
                 {t.common.getStarted}
-              </a>
-              <a href="#" className="btn btn-line">
+              </Cta>
+              <Cta href="#" variant="line">
                 {t.plans.learnMore}
-              </a>
+              </Cta>
             </div>
           </article>
 

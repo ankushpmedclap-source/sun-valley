@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
 import { OFFER_END_MS, offerDate } from "../lib/offer";
 import { createPopperFx, type Side } from "./popperFx";
+import Cta from "./Cta";
 
 const CODE = "GLP40";
 const UNITS = ["Days", "Hours", "Mins", "Secs"];
@@ -175,13 +176,13 @@ export default function HolidayOfferSection() {
           ))}
         </div>
         {ended ? (
-          <button type="button" className="btn btn-ink ny-cta" disabled>
+          <Cta type="button" className="ny-cta" disabled>
             Claim my offer
-          </button>
+          </Cta>
         ) : (
-          <a className="btn btn-ink ny-cta" href={ONBOARD_URL}>
+          <Cta meter className="ny-cta" href={ONBOARD_URL}>
             Claim my offer
-          </a>
+          </Cta>
         )}
       </div>
       <p className="ny-end ny-up" aria-live="polite">

@@ -5,6 +5,7 @@ import { useState } from "react";
 import type { CSSProperties, ReactNode } from "react";
 import CountUp from "./CountUp";
 import { useDict } from "./DictProvider";
+import Cta from "./Cta";
 
 const LEGITSCRIPT = "https://www.legitscript.com/websites/?checker_keywords=https%3A%2F%2Fongoweightloss.com%2F";
 
@@ -81,13 +82,13 @@ export default function TrustBar() {
               <div className="tr-more" key={shown.key}>
                 <p>{shown.more}</p>
                 {shown.link && (
-                  <a
-                    className="btn btn-outline"
+                  <Cta
+                    variant="secondary"
                     href={shown.link.href}
                     {...(shown.link.href.startsWith("#") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
-                  >
+>
                     {shown.link.text}
-                  </a>
+                  </Cta>
                 )}
               </div>
             ) : (

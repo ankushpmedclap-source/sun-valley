@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef } from "react";
 import type { CSSProperties, KeyboardEvent, MouseEvent, RefObject } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
 import { PRICES } from "../lib/pricing";
+import Cta from "./Cta";
 
 const LINKS = [
   { n: "01", href: "#how" },
@@ -193,9 +194,9 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
         <div className="sb-bottom">
           <div className="sb-btns">
             <a href="#" className="sb-login" onClick={onClose}>{t.common.logIn}</a>
-            <a href={ONBOARD_URL} className="sb-elig" onClick={onClose}>
+            <Cta href={ONBOARD_URL} bare className="sb-elig" onClick={onClose}>
               {t.common.seeIfEligible}
-            </a>
+            </Cta>
           </div>
           <p className="sb-contact">
             <a href="tel:+18886555267">(888) 655-5267</a>

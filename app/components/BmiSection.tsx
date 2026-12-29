@@ -6,6 +6,7 @@ import SectionHeading from "./SectionHeading";
 import Gauge from "./Gauge";
 import { useTween } from "./useTween";
 import { ONBOARD_URL } from "../lib/onboard";
+import Cta from "./Cta";
 
 // Video for the middle card
 const VIDEO = "/videos/bmi-card.mp4";
@@ -197,18 +198,18 @@ export default function BmiSection() {
               </span>
               <input type="range" min={100} max={400} value={weight} style={{ "--p": percent(weight, 100, 400) } as React.CSSProperties} onChange={(e) => setWeight(+e.target.value)} />
             </label>
-            <button type="button" className="btn btn-outline bmi-see" onClick={() => popup.current?.showModal()}>
+            <Cta type="button" variant="secondary" className="bmi-see" onClick={() => popup.current?.showModal()}>
               {t.bmi.seeResult}
-            </button>
+            </Cta>
           </div>
 
           <CardVideo />
 
           <div className="bmi-card bmi-result" data-reveal="group">
             {estimate}
-            <a href={ONBOARD_URL} className="btn btn-ink">
+            <Cta href={ONBOARD_URL}>
               {t.bmi.checkMine}
-            </a>
+            </Cta>
           </div>
         </div>
 
@@ -240,9 +241,9 @@ export default function BmiSection() {
           <div className="bmi-pop-col">{estimate}</div>
 
           <div className="bmi-pop-foot">
-            <a href={ONBOARD_URL} className="btn btn-ink" onClick={close}>
+            <Cta href={ONBOARD_URL} onClick={close}>
               {t.bmi.checkMine}
-            </a>
+            </Cta>
             <p>
               {eligible && `${t.bmi.popFine} `}
               {t.bmi.popWarning}

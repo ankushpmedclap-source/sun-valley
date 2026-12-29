@@ -5,6 +5,7 @@ import { useRef, useState, useEffect } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
 import SectionHeading from "./SectionHeading";
 import { ONBOARD_URL } from "../lib/onboard";
+import Cta from "./Cta";
 
 // city (where the doctor is based) and states (where licensed) are copied from each doctor's page at
 // Page with all the doctors
@@ -12,11 +13,11 @@ const TEAM_URL = "https://ongoweightloss.com/medical-team/";
 
 // ongoweightloss.com/medical-team/ (checked 24 Dec 2026; schools checked 28 Dec 2026). Keep them in step with that site.
 const DOCTORS = [
-  { name: "David Okonkwo", title: "MD, MBA", years: "15", img: "/images/doc-do.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(","), schools: ["American University of Antigua College of Medicine", "University at Buffalo"] },
-  { name: "Zachary B. Kramer", title: "MD", years: "15", img: "/images/doc-zk.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(","), schools: ["Medical College of Georgia", "University of Florida College of Medicine"] },
-  { name: "Gaurav K. Patel", title: "MD", years: "7", img: "/images/doc-gp.png", city: "New York", states: "AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WV,WI,WY".split(","), schools: ["Windsor University School of Medicine", "Illinois Institute of Technology"] },
-  { name: "Johnathan Chance Miller", title: "MD", years: "8", img: "/images/doc-jm.png", city: "Missouri", states: "AL,AZ,AR,CA,CO,CT,DC,FL,GA,IL,IN,IA,KY,LA,MD,MA,MI,MN,MS,MO,MT,NJ,NM,NY,NC,OH,OK,PA,TN,TX,UT,VA,WA,WV,WI".split(","), schools: ["Columbia University Vagelos College of Physicians and Surgeons", "Washington University in St. Louis"] },
-  { name: "Benjamin H. Krasne", title: "MD", years: "10", img: "/images/doc-bk.png", city: "Florida", states: "CO,FL,GA,IL,LA,MO,NY,NC,OH,OK,PA,VA".split(","), schools: ["University of Miami Miller School of Medicine", "University of Florida"] },
+  { name: "David Okonkwo", slug: "dr-david-okonkwo", title: "MD, MBA", years: "15", img: "/images/doc-do.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(","), schools: ["American University of Antigua College of Medicine", "University at Buffalo"] },
+  { name: "Zachary B. Kramer", slug: "dr-zachary-kramer", title: "MD", years: "15", img: "/images/doc-zk.png", city: "Missouri", states: "AR,CA,DE,IA,LA,MD,MA,MI,MN,MO,MT,NV,NJ,NY,NC,OH,OK,PA,TX,VA,WV".split(","), schools: ["Medical College of Georgia", "University of Florida College of Medicine"] },
+  { name: "Gaurav K. Patel", slug: "dr-gaurav-patel", title: "MD", years: "7", img: "/images/doc-gp.png", city: "New York", states: "AL,AK,AZ,AR,CA,CO,CT,DE,DC,FL,GA,HI,ID,IL,IN,IA,KS,KY,LA,ME,MD,MI,MN,MS,MO,MT,NE,NV,NH,NJ,NM,NC,ND,OH,OK,OR,PA,RI,SC,SD,TN,TX,UT,VT,VA,WV,WI,WY".split(","), schools: ["Windsor University School of Medicine", "Illinois Institute of Technology"] },
+  { name: "Johnathan Chance Miller", slug: "dr-johnathan-miller", title: "MD", years: "8", img: "/images/doc-jm.png", city: "Missouri", states: "AL,AZ,AR,CA,CO,CT,DC,FL,GA,IL,IN,IA,KY,LA,MD,MA,MI,MN,MS,MO,MT,NJ,NM,NY,NC,OH,OK,PA,TN,TX,UT,VA,WA,WV,WI".split(","), schools: ["Columbia University Vagelos College of Physicians and Surgeons", "Washington University in St. Louis"] },
+  { name: "Benjamin H. Krasne", slug: "dr-benjamin-krasne", title: "MD", years: "10", img: "/images/doc-bk.png", city: "Florida", states: "CO,FL,GA,IL,LA,MO,NY,NC,OH,OK,PA,VA".split(","), schools: ["University of Miami Miller School of Medicine", "University of Florida"] },
 ];
 
 const COUNT = DOCTORS.length;
@@ -190,9 +191,12 @@ export default function DoctorsSection() {
                   ))}
                 </ul>
               </div>
-              <a className="btn btn-outline dr-team" href={TEAM_URL}>
-                {t.doctors.meetTeam}
-              </a>
+              <div className="dr-team">
+                <Cta href={TEAM_URL}>{t.doctors.meetTeam}</Cta>
+                <Cta variant="secondary" href={`${TEAM_URL}${doc.slug}/`}>
+                  {fill(t.doctors.meetDoctor, { name: lastName(doc.name) })}
+                </Cta>
+              </div>
             </div>
           </div>
 
@@ -251,9 +255,9 @@ export default function DoctorsSection() {
                 )}
               </div>
 
-              <a href={ONBOARD_URL} className="btn btn-ink dr-go">
+              <Cta href={ONBOARD_URL} className="dr-go">
                 {t.doctors.book}
-              </a>
+              </Cta>
               <a href={PHONE.href} className="dr-call">
                 {fill(t.doctors.call, { phone: PHONE.text })}
               </a>

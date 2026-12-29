@@ -1,60 +1,64 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import type { CSSProperties } from "react";
 import { useDict } from "./DictProvider";
 import LangToggle from "./LangToggle";
+import Newsletter from "./Newsletter";
 import { ONBOARD_URL } from "../lib/onboard";
-// The big name is drawn letter by letter, so each one can drop in on its own
-const NAME = [..."Ongo"];
+
+const LEGITSCRIPT = "https://www.legitscript.com/websites/?checker_keywords=https%3A%2F%2Fongoweightloss.com%2F";
 
 export default function Footer() {
   const t = useDict();
-  const markRef = useRef<HTMLDivElement>(null);
-
-  // The letters drop in once. They are visible without JavaScript; this only hides them
-  // while the name is still below the screen.
-  useEffect(() => {
-    const mark = markRef.current;
-    if (!mark || window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
-    if (mark.getBoundingClientRect().top < window.innerHeight) return;
-    mark.classList.add("wait");
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        mark.classList.remove("wait");
-        observer.disconnect();
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(mark);
-    return () => {
-      observer.disconnect();
-      mark.classList.remove("wait");
-    };
-  }, []);
+  const f = t.footer;
+  const tr = t.trust;
+  // the same facts and seals as the trust bar near the top of the page
+  const seals = [
+    { key: "legit", img: "/images/badges/legitscript.png", ...tr.legit, href: LEGITSCRIPT },
+    { key: "pharmacy", img: "/images/badges/pharmacy-503a.png", ...tr.pharmacy },
+    { key: "hipaa", img: "/images/badges/hipaa.png", ...tr.hipaa },
+    { key: "states", img: "", ...tr.states },
+  ];
 
   return (
-    <footer className="ft">
+    <footer className="fz">
       <div className="wrap">
-      <div className="ft-top" data-reveal="group">
-        <div className="ft-brand">
-          <a href="#" className="logo" aria-label={t.common.homeLabel}>
-            <img
-              src="/images/ongo-main-logo.svg"
-              alt="Ongo Weight Loss"
-              width={112}
-              height={64}
-            />
-          </a>
-          <p>
-            {t.footer.about}
-          </p>
-          <div className="ft-contact">
-            <a href="mailto:info@ongoweightloss.com">info@ongoweightloss.com</a>
-            <a href="tel:+18886555267">+1 (888) 655-5267</a>
-            <span>8 The Green, Ste A, Dover, DE 19901</span>
-          </div>
+        <div className="fz-news">
+          <Newsletter />
+        </div>
+
+        <ul className="fz-seals">
+          {seals.map((seal) => {
+            const body = (
+              <>
+                <span className="fz-seal" aria-hidden="true">
+                  {seal.img ? <img src={seal.img} alt="" loading="lazy" /> : "50"}
+                </span>
+                <span>
+                  <b>{seal.label}</b>
+                  <small>{seal.sublabel}</small>
+                </span>
+              </>
+            );
+            return (
+              <li key={seal.key} className={`fz-${seal.key}`}>
+                {"href" in seal ? (
+                  <a href={seal.href} target="_blank" rel="noopener">
+                    {body}
+                  </a>
+                ) : (
+                  <div>{body}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="fz-main">
+          <div className="fz-brand">
+            <a href="#" className="logo" aria-label={t.common.homeLabel}>
+              <img src="/images/ongo-main-logo.svg" alt="Ongo Weight Loss" width={112} height={64} />
+            </a>
+            <p>{f.about}</p>
           <div className="soc">
             <a
               href="https://www.facebook.com/ongoweightlossusa"
@@ -100,67 +104,53 @@ export default function Footer() {
               </svg>
             </a>
           </div>
+          </div>
+          <nav>
+            <h3>{f.forYou}</h3>
+            <a href="#how">{f.how}</a>
+            <a href={ONBOARD_URL}>{f.eligible}</a>
+            <a href="#doctors">{f.doctors}</a>
+            <a href="#plans">{f.pricing}</a>
+            <a href="#">{f.locations}</a>
+            <a href="#">{f.blog}</a>
+          </nav>
+          <nav>
+            <h3>{f.company}</h3>
+            <a href="#">{f.aboutOngo}</a>
+            <a href="#">{f.editorialTeam}</a>
+            <a href="#">{f.editorialPolicy}</a>
+            <a href="#">{f.quality}</a>
+            <a href="#">{f.contact}</a>
+          </nav>
+          <nav>
+            <h3>{f.legalHeading}</h3>
+            <a href="#">{f.terms}</a>
+            <a href="#">{f.privacy}</a>
+            <a href="#">{f.refund}</a>
+            <a href="#">{f.consent}</a>
+          </nav>
+          <div className="fz-call">
+            <h3>{f.call}</h3>
+            <a className="fz-phone" href="tel:+18886555267">
+              (888) 655-5267
+            </a>
+            <a href="mailto:info@ongoweightloss.com">info@ongoweightloss.com</a>
+            <span>8 The Green, Ste A, Dover, DE 19901</span>
+          </div>
         </div>
-        <div className="ft-col">
-          <h3>{t.footer.forYou}</h3>
-          <a href="#how">{t.footer.how}</a>
-          <a href={ONBOARD_URL}>{t.footer.eligible}</a>
-          <a href="#doctors">{t.footer.doctors}</a>
-          <a href="#plans">{t.footer.pricing}</a>
-          <a href="#">{t.footer.locations}</a>
-          <a href="#">{t.footer.blog}</a>
+
+        <div className="fz-row">
+          <span>© 2026 Ongo Weight Loss, LLC</span>
+          <a
+            href="https://www.legitscript.com/websites/?checker_keywords=https%3A%2F%2Fongoweightloss.com%2F"
+            target="_blank"
+            rel="noopener"
+          >
+            ✓ {f.legit}
+          </a>
+          <LangToggle />
         </div>
-        <div className="ft-col">
-          <h3>{t.footer.company}</h3>
-          <a href="#">{t.footer.aboutOngo}</a>
-          <a href="#">{t.footer.editorialTeam}</a>
-          <a href="#">{t.footer.editorialPolicy}</a>
-          <a href="#">{t.footer.quality}</a>
-          <a href="#">{t.footer.contact}</a>
-        </div>
-        <div className="ft-col">
-          <h3>{t.footer.legalHeading}</h3>
-          <a href="#">{t.footer.terms}</a>
-          <a href="#">{t.footer.privacy}</a>
-          <a href="#">{t.footer.refund}</a>
-          <a href="#">{t.footer.consent}</a>
-        </div>
-      </div>
-      <div className="ft-row">
-        <span>© 2026 Ongo Weight Loss, LLC</span>
-        <a
-          className="legit"
-          href="https://www.legitscript.com/websites/?checker_keywords=https%3A%2F%2Fongoweightloss.com%2F"
-          target="_blank"
-          rel="noopener"
-        >
-          <i>✓</i>{t.footer.legit}
-        </a>
-        <LangToggle />
-      </div>
-      <p className="ft-legal">{t.footer.legal}</p>
-      </div>
-      <div className="ft-mark" ref={markRef} aria-hidden="true">
-        <svg viewBox="0 0 1000 400" focusable="false">
-          {NAME.map((letter, at) => (
-            /* the same full word every time, with one letter showing, so the spacing never shifts */
-            <text
-              className="ft-letter"
-              style={{ "--i": at } as CSSProperties}
-              key={letter + at}
-              x="0"
-              y="305"
-              textLength="990"
-              lengthAdjust="spacingAndGlyphs"
-            >
-              {NAME.map((char, i) => (
-                <tspan key={i} visibility={i === at ? "visible" : "hidden"}>
-                  {char}
-                </tspan>
-              ))}
-            </text>
-          ))}
-        </svg>
+        <p className="fz-legal">{f.legal}</p>
       </div>
     </footer>
   );

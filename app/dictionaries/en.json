@@ -10,7 +10,8 @@
     "close": "Close",
     "seeIfEligible": "See if I’m eligible",
     "fromPerMonth": "From {price}/mo · 6-month plan",
-    "videoAllStates": "Video visits in all 50 states"
+    "videoAllStates": "Video visits in all 50 states",
+    "backToTop": "Back to top"
   },
   "announce": {
     "text": "Doctor visits now available in all 50 states",
@@ -61,7 +62,8 @@
     "priceFrom": "Starts from",
     "priceUnit": "/month",
     "priceTerm": "6-month plan · {total} upfront",
-    "checkEligibility": "Check eligibility"
+    "checkEligibility": "Check eligibility",
+    "mainLine": "Doctor-reviewed plans, from home."
   },
   "trust": {
     "label": "Trust and clinical credentials",
@@ -335,7 +337,8 @@
     "next": "Next doctor",
     "choose": "Choose a doctor",
     "noState": "No state found",
-    "meetTeam": "Meet our doctors"
+    "meetTeam": "View all doctors",
+    "meetDoctor": "Meet Dr. {name}"
   },
   "reviews": {
     "title": "Real patients.",
@@ -358,31 +361,38 @@
     "items": [
       {
         "q": "How does Ongo work?",
-        "a": "Complete a short online assessment, talk to a licensed doctor by video or phone, and if eligible, your medication ships to your door. Your care team checks in as you go."
+        "a": "Complete a short online assessment, talk to a licensed doctor by video or phone, and if eligible, your medication ships to your door. Your care team checks in as you go.",
+        "key": "How it works"
       },
       {
         "q": "Am I eligible for GLP-1 treatment?",
-        "a": "Eligibility is decided individually by a licensed provider after reviewing your health history. A prescription is never guaranteed."
+        "a": "Eligibility is decided individually by a licensed provider after reviewing your health history. A prescription is never guaranteed.",
+        "key": "Eligibility"
       },
       {
         "q": "Do I need insurance?",
-        "a": "No. Ongo is self-pay, and you'll see your costs before you commit."
+        "a": "No. Ongo is self-pay, and you'll see your costs before you commit.",
+        "key": "Insurance & cost"
       },
       {
         "q": "Are compounded semaglutide and tirzepatide FDA-approved?",
-        "a": "No. They're prepared by state-licensed 503A pharmacies, are not FDA-approved, and may differ from approved products."
+        "a": "No. They're prepared by state-licensed 503A pharmacies, are not FDA-approved, and may differ from approved products.",
+        "key": "FDA & safety"
       },
       {
         "q": "Do I need lab work?",
-        "a": "Your provider may ask for recent labs. We'll guide you on exactly what's needed."
+        "a": "Your provider may ask for recent labs. We'll guide you on exactly what's needed.",
+        "key": "Lab work"
       },
       {
         "q": "How is my medication shipped?",
-        "a": "From a licensed U.S. pharmacy in discreet, temperature-conscious packaging, with tracking. Most orders arrive within 72 hours of shipment."
+        "a": "From a licensed U.S. pharmacy in discreet, temperature-conscious packaging, with tracking. Most orders arrive within 72 hours of shipment.",
+        "key": "Shipping"
       }
     ],
     "seeAll": "See all FAQs",
-    "photoLabel": "A woman enjoying an active, healthy day"
+    "photoLabel": "A woman enjoying an active, healthy day",
+    "topics": "Jump to a question"
   },
   "footer": {
     "about": "Ongo Weight Loss, LLC connects eligible patients with U.S.-licensed doctors and pharmacies for prescription-based GLP-1 weight loss.",
@@ -405,7 +415,18 @@
     "refund": "Refund & cancellation",
     "consent": "Telehealth consent",
     "legit": "LegitScript certified · Verify",
-    "legal": "Prescription treatments are available only after evaluation by a licensed healthcare provider and are not guaranteed. Compounded semaglutide and tirzepatide are prepared by state-licensed 503A pharmacies, are not FDA-approved, and may differ from approved products. Do not use with a personal or family history of medullary thyroid carcinoma or MEN 2. Services are available only where the treating provider is licensed. Individual results vary. Not for emergencies, call 911."
+    "legal": "Prescription treatments are available only after evaluation by a licensed healthcare provider and are not guaranteed. Compounded semaglutide and tirzepatide are prepared by state-licensed 503A pharmacies, are not FDA-approved, and may differ from approved products. Do not use with a personal or family history of medullary thyroid carcinoma or MEN 2. Services are available only where the treating provider is licensed. Individual results vary. Not for emergencies, call 911.",
+    "news": {
+      "title": "Get helpful tips by email",
+      "text": "Simple advice on food, habits and treatment. No spam.",
+      "label": "Your email address",
+      "button": "Subscribe",
+      "note": "You can unsubscribe at any time.",
+      "done": "Thank you. You’re on the list.",
+      "preview": "This is a preview. Your email was not saved.",
+      "error": "That didn’t work. Please try again."
+    },
+    "call": "Talk to us"
   },
   "popup": {
     "licensedDoctors": "Licensed doctors",
@@ -441,26 +462,40 @@
     "title": "Learn first.",
     "accent": "Start when you’re ready.",
     "all": "See all articles",
-    "startHere": "Start here",
-    "by": "By {name}",
     "cards": {
       "glp1": {
-        "topic": "GLP-1",
+        "topic": "Weight loss",
         "alt": "Vials of compounded semaglutide and tirzepatide beside a syringe"
       },
       "semaglutide": {
         "topic": "Semaglutide",
         "alt": "A vial of compounded semaglutide"
       },
-      "safety": {
-        "topic": "Safety",
-        "alt": "A pregnant person holding their belly, with the words No GLP-1 During Pregnancy"
-      },
       "tirzepatide": {
         "topic": "Tirzepatide",
         "alt": "A person checking a vial of compounded tirzepatide"
+      },
+      "bariatric": {
+        "topic": "Weight loss",
+        "alt": "Cover of the article on GLP-1 medication after bariatric surgery"
+      },
+      "semaDosing": {
+        "topic": "Semaglutide",
+        "alt": "Cover of the semaglutide dosing guide"
+      },
+      "safety": {
+        "topic": "Weight loss",
+        "alt": "A pregnant person holding their belly, with the words No GLP-1 During Pregnancy"
       }
-    }
+    },
+    "sub": "Simple guides on weight loss, semaglutide and tirzepatide.",
+    "locale": "en-US",
+    "categories": {
+      "weight": "Weight loss",
+      "sema": "Semaglutide",
+      "tirz": "Tirzepatide"
+    },
+    "show": "Show {name} article {n} of {total}"
   },
   "cta": {
     "label": "Ready when you are",

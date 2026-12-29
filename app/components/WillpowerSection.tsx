@@ -7,6 +7,7 @@ import type { CSSProperties } from "react";
 import SectionHeading from "./SectionHeading";
 import PhotoSlot from "./PhotoSlot";
 import { ONBOARD_URL } from "../lib/onboard";
+import Cta from "./Cta";
 
 // Photo paths; a slot without one shows its name and size
 const PHOTOS: { hungry?: string; full?: string } = {
@@ -99,9 +100,9 @@ export default function WillpowerSection() {
             </p>
 
             <div className="hl-foot" data-reveal>
-              <a href={ONBOARD_URL} className="btn btn-ink">
+              <Cta href={ONBOARD_URL} meter>
                 {t.common.seeIfEligible}
-              </a>
+              </Cta>
             </div>
           </div>
 

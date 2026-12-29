@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ONBOARD_URL } from "../lib/onboard";
 import { PRICES } from "../lib/pricing";
+import Cta from "./Cta";
 
 const MEDICATIONS = [
   {
@@ -207,12 +208,12 @@ export default function PricingSection() {
                   Discreet, tracked delivery
                 </li>
               </ul>
-              <a
+              <Cta
                 href={ONBOARD_URL}
-                className="btn btn-ink pc-cta"
-              >
+                className="pc-cta"
+>
                 Get started
-              </a>
+              </Cta>
             </article>
             );
           })}
