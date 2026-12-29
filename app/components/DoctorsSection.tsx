@@ -6,6 +6,7 @@ import type { CSSProperties, KeyboardEvent } from "react";
 import SectionHeading from "./SectionHeading";
 import { ONBOARD_URL } from "../lib/onboard";
 import Cta from "./Cta";
+import Arrow from "./Arrow";
 
 // city (where the doctor is based) and states (where licensed) are copied from each doctor's page at
 // Page with all the doctors
@@ -30,14 +31,6 @@ const STATES = `AL:Alabama,AK:Alaska,AZ:Arizona,AR:Arkansas,CA:California,CO:Col
   .map((entry) => entry.split(":") as [code: string, name: string]);
 
 const lastName = (name: string) => name.split(" ").pop() as string;
-
-function Arrow({ back }: { back?: boolean }) {
-  return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={back ? "M20 12H4M10 6l-6 6 6 6" : "M4 12h16M14 6l6 6-6 6"} />
-    </svg>
-  );
-}
 
 // A state box that can be typed in. Arrow keys move through the list and Enter picks.
 function StatePicker({ value, onPick }: { value: string; onPick: (code: string) => void }) {
@@ -192,7 +185,6 @@ export default function DoctorsSection() {
                 </ul>
               </div>
               <div className="dr-team">
-                <Cta href={TEAM_URL}>{t.doctors.meetTeam}</Cta>
                 <Cta variant="secondary" href={`${TEAM_URL}${doc.slug}/`}>
                   {fill(t.doctors.meetDoctor, { name: lastName(doc.name) })}
                 </Cta>
@@ -296,6 +288,9 @@ export default function DoctorsSection() {
                 </span>
               </button>
             ))}
+          </div>
+          <div className="wrap dr-all">
+            <Cta href={TEAM_URL}>{t.doctors.meetTeam}</Cta>
           </div>
         </div>
       </div>

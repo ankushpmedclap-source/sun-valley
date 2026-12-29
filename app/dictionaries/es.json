@@ -106,9 +106,8 @@
     "title": "El problema nunca fue la fuerza de voluntad.",
     "accent": "Eran sus hormonas.",
     "sub": "Rompamos el ciclo.",
-    "switch": "Con atención GLP-1",
     "on": "El GLP-1 es la hormona que le avisa que ya está satisfecho. El tratamiento puede ayudar a que ese mensaje dure más.",
-    "off": "Por sí solo, el GLP-1 natural desaparece pronto después de comer. Por eso el hambre puede volver antes.",
+    "off": "Después de comer, su cuerpo debería avisarle que ya está satisfecho. Cuando ese mensaje es débil o se apaga rápido, el hambre vuelve pronto.",
     "label": "Atención guiada con GLP-1",
     "message1": "Un hambre más tranquila.",
     "message2": "Una vida más sana.",
@@ -123,13 +122,25 @@
     "altHero": "Una mesa con comida saludable compartida",
     "altHungry": "Una comida fresca y nutritiva",
     "altFull": "Un plato terminado en una mesa tranquila",
-    "fine": "Solo ilustrativo. Los resultados varían. Receta solo si califica. Los medicamentos compuestos no están aprobados por la FDA.",
-    "without": "Sin atención",
+    "fine": "Las gráficas son ilustrativas, no datos de pacientes. Los medicamentos GLP-1 requieren receta. Los resultados y efectos secundarios varían.",
     "withUs": "Estamos con usted en cada paso.",
-    "hungerLoud": "Puede volver a sentir hambre poco después de comer.",
+    "hungerLoud": "El hambre vuelve una y otra vez durante el día.",
     "hungerQuiet": "El hambre puede mantenerse más calmada entre comidas.",
-    "fullFaint": "Puede costar más notar que ya comió suficiente.",
-    "fullStrong": "Puede sentirse satisfecho antes y por más tiempo."
+    "fullFaint": "La saciedad se apaga poco después de comer.",
+    "fullStrong": "Puede sentirse satisfecho antes y por más tiempo.",
+    "toggleLabel": "Elija qué ver",
+    "problem": "El problema",
+    "solution": "La solución",
+    "morning": "Mañana",
+    "noon": "Tarde",
+    "night": "Noche",
+    "afterMeal": "Al comer",
+    "hoursLater": "Horas después",
+    "hungerGraphProblem": "Ilustración: el hambre sube mucho por la mañana, por la tarde y por la noche",
+    "hungerGraphSolution": "Ilustración: con tratamiento, los picos de hambre son más bajos que la línea punteada sin atención",
+    "fullGraphProblem": "Ilustración: la saciedad baja rápido después de comer",
+    "fullGraphSolution": "Ilustración: con tratamiento, la saciedad se mantiene alta más tiempo que la línea punteada sin atención",
+    "dotted": "Línea punteada: sin atención."
   },
   "benefits": {
     "label": "Beneficios",
@@ -170,7 +181,7 @@
         "title": "Una dosis a su medida",
         "text": "Empieza con una dosis baja. Su médico la ajusta según responda su cuerpo.",
         "pill": "Empieza baja",
-        "alt": "Un paciente hablando con una doctora por videollamada"
+        "alt": "Una mujer sonriendo frente a su computadora portátil en un sillón"
       },
       "checkins": {
         "title": "Seguimiento semanal",
@@ -265,7 +276,8 @@
     "steady": "firme.",
     "sub": "Su médico comienza con una dosis baja y la ajusta según responda su cuerpo.",
     "isRight": "¿Es para mí?",
-    "railTitle": "Planes GLP‑1 con receta médica",
+    "railTitle": "Planes GLP‑1",
+    "railAccent": "con receta médica",
     "railSub": "Opciones compuestas, recetadas solo si califica. Pronto habrá más tratamientos.",
     "previous": "Anterior",
     "next": "Siguiente",
@@ -511,24 +523,6 @@
       "privacy": "Es solo una vista previa. No se guarda ni se envía nada.",
       "steps": [
         {
-          "q": "¿Cuánto le gustaría bajar?",
-          "options": [
-            "10–20 lbs",
-            "20–50 lbs",
-            "50+ lbs",
-            "Aún no lo sé"
-          ]
-        },
-        {
-          "q": "¿Qué edad tiene?",
-          "options": [
-            "18–34",
-            "35–49",
-            "50–64",
-            "65 o más"
-          ]
-        },
-        {
           "q": "¿Cómo le gustaría ver al médico?",
           "options": [
             "Videollamada",
@@ -539,8 +533,9 @@
       ],
       "doneTitle": "Esa fue la parte fácil.",
       "doneText": "La evaluación completa toma unos minutos. Después, un médico con licencia decide si el tratamiento es adecuado para usted.",
-      "time": "3 toques · 10 segundos",
-      "hint": "Toque una respuesta para empezar"
+      "time": "1 toque · 5 segundos",
+      "hint": "Toque una respuesta para empezar",
+      "book": "Reserve su cita"
     }
   }
 }

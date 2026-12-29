@@ -1,7 +1,7 @@
 "use client";
 
 import { useDict } from "./DictProvider";
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import NavLinks from "./NavLinks";
 import LangToggle from "./LangToggle";
 import SidebarMenu from "./SidebarMenu";
@@ -18,9 +18,19 @@ export default function Navbar() {
   const burgerRef = useRef<HTMLButtonElement>(null);
   const close = useCallback(() => setOpen(false), []);
 
+  // The header is stuck once the bar above it has scrolled away
+  const [stuck, setStuck] = useState(false);
+  const announceRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const check = () => setStuck(window.scrollY >= (announceRef.current?.offsetHeight ?? 0));
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, []);
+
   return (
     <>
-      <div className="announce">
+      <div className="announce" ref={announceRef}>
         <div className="wrap">
           <p><span className="ac-dot" aria-hidden="true" />{t.announce.text}</p>
           <ul className="announce-contact">
@@ -65,7 +75,7 @@ export default function Navbar() {
           </a>
           <NavLinks />
           <div className="nav-r">
-            <a className="nav-call" href="tel:+18886555267" aria-label={`${t.announce.call} +1 (888) 655-5267`} title="+1 (888) 655-5267">
+            <a className={stuck ? "nav-call on" : "nav-call"} href="tel:+18886555267" aria-label={`${t.announce.call} +1 (888) 655-5267`} title="+1 (888) 655-5267">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" />
               </svg>

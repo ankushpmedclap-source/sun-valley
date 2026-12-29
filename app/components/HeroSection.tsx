@@ -130,13 +130,13 @@ export default function HeroSection() {
         </div>
 
         <div className="bento">
-          <a href={ONBOARD_URL} className="tile t-main">
+          <div className="tile t-main">
             <div
               className="ph"
               style={
                 {
-                  // supplied AI-edited photo of models, not patients; the PARAGON logos need that brand's permission
-                  "--img": "url('/images/hero/duo-beige.webp')",
+                  // stock photo of models, not patients; widened on the left with sky for the text
+                  "--img": "url('/images/hero/beach-friends.webp')",
                 } as CSSProperties
               }
             />
@@ -154,14 +154,14 @@ export default function HeroSection() {
               </strong>
               <small>{fill(t.hero.priceTerm, { total: FROM_PRICE_TOTAL })}</small>
             </p>
-          </a>
+          </div>
 
-          <a href="#doctors" className="tile t-doc">
+          <div className="tile t-doc">
             <div
               className="ph hd"
               style={
                 {
-                  "--img": "url('/images/hero/telehealth-home.webp')",
+                  "--img": "url('/images/hero/ongo-telehealth-card.webp')",
                 } as CSSProperties
               }
             />
@@ -170,13 +170,9 @@ export default function HeroSection() {
               <br />
               {t.hero.doctors2}
             </h2>
-          </a>
+          </div>
 
-          <a
-            href={ONBOARD_URL}
-            className="t-stat t-check"
-            aria-label={t.hero.checkLabel}
-          >
+          <div className="t-stat t-check">
             <span className="chk-img" />
             <div className="stat-top">
               <span className="pulse" />
@@ -192,10 +188,7 @@ export default function HeroSection() {
             <div className="qbar">
               <i style={{ width: `${progressPct}%` }} />
             </div>
-            <div className="chk-foot">
-              <span>{t.hero.duration}</span>
-            </div>
-          </a>
+          </div>
         </div>
 
         <form

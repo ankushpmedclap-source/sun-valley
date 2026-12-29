@@ -16,8 +16,8 @@ const LINKS = [
 ];
 
 const MEDS = [
-  { name: "Semaglutide" as const, img: "/images/vial-semaglutide.png" },
-  { name: "Tirzepatide" as const, img: "/images/vial-tirzepatide.png" },
+  { name: "Semaglutide" as const, img: "/images/semaglutide-matte-vial-2000.webp" },
+  { name: "Tirzepatide" as const, img: "/images/tirzepatide-matte-vial-2000.webp" },
 ];
 
 const AVATARS = ["/images/doc-do.png", "/images/doc-zk.png", "/images/doc-gp.png"];
@@ -99,7 +99,7 @@ export default function SidebarMenu({ id, open, onClose, returnFocusRef }: Props
         const target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          e.stopPropagation(); // this handler does the scrolling, not Lenis
+          e.stopPropagation(); // this handler does the scrolling, not the link
           requestAnimationFrame(() =>
             requestAnimationFrame(() => {
               target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth", block: "start" });

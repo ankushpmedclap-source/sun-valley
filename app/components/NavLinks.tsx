@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 
 // Swap these hrefs for real routes once the pages exist.
 const MEDICATIONS = [
-  { name: "Semaglutide" as const, img: "/images/vial-semaglutide.png", href: "#plans" },
-  { name: "Tirzepatide" as const, img: "/images/vial-tirzepatide.png", href: "#plans" },
+  { name: "Semaglutide" as const, img: "/images/semaglutide-matte-vial-2000.webp", href: "#plans" },
+  { name: "Tirzepatide" as const, img: "/images/tirzepatide-matte-vial-2000.webp", href: "#plans" },
 ];
 
 const LINKS = [

@@ -10,12 +10,13 @@ import { useCarouselPeek } from "./useCarouselPeek";
 import { ONBOARD_URL } from "../lib/onboard";
 import { FROM_PRICE, FROM_PRICE_TOTAL } from "../lib/pricing";
 import Cta from "./Cta";
+import Arrow from "./Arrow";
 
 // One entry per card. The words are in benefits.cards.<id> in the dictionaries.
 const CARDS = [
   { id: "hunger", variant: "visual", tone: "peach", visual: "dial" },
   // `position` is the focal point: it keeps faces in view at both card widths
-  { id: "dose", variant: "photo", src: "/images/hero/telehealth.webp", position: "74% 50%", sizes: "750px" },
+  { id: "dose", variant: "photo", src: "/images/hero/ongo-telehealth-card.webp", position: "86% 50%", sizes: "890px" },
   { id: "checkins", variant: "visual", tone: "white", visual: "chat" },
   { id: "insurance", variant: "photo", src: "/images/faq-banner.avif", position: "50% 56%", sizes: "(max-width: 860px) 100vw, 616px" },
   { id: "online", variant: "visual", tone: "green", visual: "phone" },
@@ -294,10 +295,10 @@ export default function BenefitsSection() {
         >
           <div className="arrows" data-reveal>
             <button type="button" aria-label={b.previous} onClick={() => go(active - 1)}>
-              <span aria-hidden="true">←</span>
+              <Arrow back />
             </button>
             <button type="button" aria-label={b.next} onClick={() => go(active + 1)}>
-              <span aria-hidden="true">→</span>
+              <Arrow />
             </button>
           </div>
           <div

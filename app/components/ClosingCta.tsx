@@ -55,32 +55,7 @@ export default function ClosingCta() {
 
 const FACES = ["/images/doc-do.png", "/images/doc-gp.png", "/images/doc-jm.png"];
 
-// line icons for the last question: video, phone, either
-const WAYS = [
-  "M3 7a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM16 10l5-3v10l-5-3",
-  "M6 3h3l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z",
-  "M4 12l5 5L20 6",
-];
-
-// The picture on an answer: growing bars for amounts and ages, a symbol for the kind of visit
-function AnswerIcon({ step, n }: { step: number; n: number }) {
-  if (step === 2 || (step === 0 && n === 3)) {
-    return (
-      <svg viewBox="0 0 24 24">
-        <path d={step === 2 ? WAYS[n] : "M9 9a3 3 0 1 1 4.500 2.600C12.500 12.200 12 13 12 14M12 18.500v.010"} />
-      </svg>
-    );
-  }
-  return (
-    <span className="qc-levels">
-      {[0, 1, 2, 3].map((bar) => (
-        <i key={bar} className={bar <= n ? "on" : undefined} />
-      ))}
-    </span>
-  );
-}
-
-// A three-tap preview of the assessment. Nothing is saved or sent: it only shows what to expect.
+// A one-tap preview of the assessment. Nothing is saved or sent: it only shows what to expect.
 function QuickCheck() {
   const t = useDict();
   const q = t.cta.quiz;
@@ -125,13 +100,6 @@ function QuickCheck() {
             <span className="qc-time">{q.time}</span>
           </div>
           <b>{q.name}</b>
-          <ol className="qc-steps" aria-label={done ? q.ready : q.count.replace("{n}", String(at + 1)).replace("{total}", String(q.steps.length))}>
-            {q.steps.map((s, i) => (
-              <li key={s.q} className={i < at ? "full" : i === at ? "now" : undefined} aria-hidden="true">
-                <span>{i < at ? "✓" : i + 1}</span>
-              </li>
-            ))}
-          </ol>
         </div>
 
         <div className="qc-body" key={at}>
@@ -146,19 +114,14 @@ function QuickCheck() {
                 ))}
               </ul>
               <p>{q.doneText}</p>
-              <Cta href={ONBOARD_URL} meter>
-                {t.common.seeIfEligible}
-              </Cta>
+              <Cta href={ONBOARD_URL}>{q.book}</Cta>
             </>
           ) : (
             <>
               {at === 0 && <p className="qc-hint">{q.hint}</p>}
               <div data-interest data-delay="3000" className="qc-options">
-                {q.steps[at].options.map((option, n) => (
+                {q.steps[at].options.map((option) => (
                   <button type="button" key={option} className={picked === option ? "picked" : undefined} onClick={() => pick(option)}>
-                    <span className="qc-icon" aria-hidden="true">
-                      <AnswerIcon step={at} n={n} />
-                    </span>
                     {option}
                   </button>
                 ))}
