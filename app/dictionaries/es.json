@@ -103,11 +103,13 @@
     }
   },
   "willpower": {
+    "hungerHint": "Línea más alta = más hambre",
+    "fullHint": "Línea más alta = más saciedad",
+    "stepsProblem": ["Usted come","Su mensaje de “estoy lleno” es débil o se apaga rápido","Pronto vuelve a tener hambre"],
+    "stepsSolution": ["Usted come","El tratamiento actúa como GLP-1 y el mensaje puede durar más","Puede sentirse lleno más tiempo y con menos hambre"],
     "title": "El problema nunca fue la fuerza de voluntad.",
     "accent": "Eran sus hormonas.",
-    "sub": "Rompamos el ciclo.",
-    "on": "El GLP-1 es la hormona que le avisa que ya está satisfecho. El tratamiento puede ayudar a que ese mensaje dure más.",
-    "off": "Después de comer, su cuerpo debería avisarle que ya está satisfecho. Cuando ese mensaje es débil o se apaga rápido, el hambre vuelve pronto.",
+    "sub": "Las hormonas son los mensajeros de su cuerpo. Una de ellas, GLP-1, le avisa que ya está lleno.",
     "label": "Atención guiada con GLP-1",
     "message1": "Un hambre más tranquila.",
     "message2": "Una vida más sana.",
@@ -115,10 +117,10 @@
     "full": "Ya me llené",
     "hungerSignal": "Señal de hambre",
     "fullSignal": "Señal de saciedad",
-    "quiet": "Suave",
-    "loud": "Fuerte",
-    "strong": "Clara",
-    "faint": "Débil",
+    "quiet": "Calmada",
+    "loud": "Seguido",
+    "strong": "Duradera",
+    "faint": "Breve",
     "altHero": "Una mesa con comida saludable compartida",
     "altHungry": "Una comida fresca y nutritiva",
     "altFull": "Un plato terminado en una mesa tranquila",
@@ -129,8 +131,8 @@
     "fullFaint": "La saciedad se apaga poco después de comer.",
     "fullStrong": "Puede sentirse satisfecho antes y por más tiempo.",
     "toggleLabel": "Elija qué ver",
-    "problem": "El problema",
-    "solution": "La solución",
+    "problem": "Sin tratamiento",
+    "solution": "Con tratamiento",
     "morning": "Mañana",
     "noon": "Tarde",
     "night": "Noche",
@@ -140,7 +142,7 @@
     "hungerGraphSolution": "Ilustración: con tratamiento, los picos de hambre son más bajos que la línea punteada sin atención",
     "fullGraphProblem": "Ilustración: la saciedad baja rápido después de comer",
     "fullGraphSolution": "Ilustración: con tratamiento, la saciedad se mantiene alta más tiempo que la línea punteada sin atención",
-    "dotted": "Línea punteada: sin atención."
+    "dotted": "Línea punteada: sin tratamiento."
   },
   "benefits": {
     "label": "Beneficios",
@@ -334,15 +336,18 @@
         "plain": "Anestesia, control de peso y metabolismo"
       }
     ],
-    "canSee": "¿Puede atenderle Dr. {name}?",
-    "chooseState": "Busque su estado",
-    "yes": "Dr. {name} tiene licencia registrada en {state}.",
-    "otherDoctors": "Dr. {name} no registra {state}. Estos médicos sí:",
+    "nextTitle": "Qué pasa después",
+    "nextSteps": ["Responda unas preguntas de salud","Vea a un médico por video o teléfono","Si califica, haga seguimiento desde casa"],
+    "findTitle": "Revise su estado",
+    "findHelp": "Vea qué médico puede atenderle donde vive.",
+    "chooseState": "Elija su estado",
+    "yes": "Buenas noticias: Dr. {name} tiene licencia en {state}.",
+    "otherDoctors": "Dr. {name} no registra {state}. Elija uno de estos médicos:",
     "noneListed": "Ninguno de estos cinco médicos registra {state}. Llámenos para saber quién puede atenderle:",
     "experience": "Más de {years} años de experiencia",
     "education": "Formación",
     "statStates": "estados con licencia",
-    "call": "o llame al {phone}",
+    "call": "¿Prefiere hablar? Llame al {phone}",
     "book": "Reservar mi consulta",
     "portrait": "Retrato de Dr. {name}",
     "previous": "Médico anterior",
@@ -523,12 +528,8 @@
       "privacy": "Es solo una vista previa. No se guarda ni se envía nada.",
       "steps": [
         {
-          "q": "¿Cómo le gustaría ver al médico?",
-          "options": [
-            "Videollamada",
-            "Llamada telefónica",
-            "Cualquiera"
-          ]
+          "q": "¿Cuánto le gustaría bajar?",
+          "options": ["10–20 lbs","20–50 lbs","50+ lbs","No sé"]
         }
       ],
       "doneTitle": "Esa fue la parte fácil.",

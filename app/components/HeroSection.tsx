@@ -3,17 +3,13 @@
 import { useDict, fill } from "./DictProvider";
 import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import GoalOptions from "./GoalOptions";
-import { ONBOARD_URL } from "../lib/onboard";
 import { FROM_PRICE, FROM_PRICE_TOTAL } from "../lib/pricing";
-import Cta from "./Cta";
 
 export default function HeroSection() {
   const t = useDict();
   const { title, phrases, questions } = t.hero;
   const rotRef = useRef<HTMLSpanElement>(null);
   const h1Ref = useRef<HTMLHeadingElement>(null);
-  const [selectedGoal, setSelectedGoal] = useState("20–50 lbs");
   const [typedQuestion, setTypedQuestion] = useState(questions[0]);
   const [progressPct, setProgressPct] = useState(25);
 
@@ -190,19 +186,6 @@ export default function HeroSection() {
             </div>
           </div>
         </div>
-
-        <form
-          className="goal"
-          onSubmit={(e) => {
-            e.preventDefault();
-          }}
-        >
-          <span className="goal-q">{t.hero.goalQuestion}</span>
-          <GoalOptions className="goal-opts" value={selectedGoal} onChange={setSelectedGoal} />
-          <Cta href={ONBOARD_URL} meter className="goal-go">
-            {t.hero.checkEligibility}
-          </Cta>
-        </form>
       </div>
     </section>
   );

@@ -64,8 +64,8 @@ export default function WillpowerSection() {
   const mix = useMorph(on ? 1 : 0);
 
   const cards = [
-    { key: "hungry", label: w.hungerSignal, words: [w.loud, w.quiet], means: [w.hungerLoud, w.hungerQuiet], line: hungerLine, graph: [w.hungerGraphProblem, w.hungerGraphSolution], axis: [w.morning, w.noon, w.night], photo: PHOTOS.hungry, alt: w.altHungry },
-    { key: "full", label: w.fullSignal, words: [w.faint, w.strong], means: [w.fullFaint, w.fullStrong], line: fullnessLine, graph: [w.fullGraphProblem, w.fullGraphSolution], axis: [w.afterMeal, w.hoursLater], photo: PHOTOS.full, alt: w.altFull },
+    { key: "hungry", label: w.hungerSignal, words: [w.loud, w.quiet], means: [w.hungerLoud, w.hungerQuiet], line: hungerLine, graph: [w.hungerGraphProblem, w.hungerGraphSolution], hint: w.hungerHint, axis: [w.morning, w.noon, w.night], photo: PHOTOS.hungry, alt: w.altHungry },
+    { key: "full", label: w.fullSignal, words: [w.faint, w.strong], means: [w.fullFaint, w.fullStrong], line: fullnessLine, graph: [w.fullGraphProblem, w.fullGraphSolution], hint: w.fullHint, axis: [w.afterMeal, w.hoursLater], photo: PHOTOS.full, alt: w.altFull },
   ];
   const state = on ? 1 : 0;
 
@@ -93,10 +93,15 @@ export default function WillpowerSection() {
                     </button>
                   ))}
                 </div>
-                {/* both texts share one space, so the card keeps the longer one's height */}
+                {/* cause and effect in three steps; both lists share one space, so the card keeps the longer one's height */}
                 <div className="hl-explain" aria-live="polite">
-                  <p className={on ? "show" : undefined}>{w.on}</p>
-                  <p className={on ? undefined : "show"}>{w.off}</p>
+                  {[w.stepsProblem, w.stepsSolution].map((steps, i) => (
+                    <ol key={i} className={i === (on ? 1 : 0) ? "show" : undefined}>
+                      {steps.map((step) => (
+                        <li key={step}>{step}</li>
+                      ))}
+                    </ol>
+                  ))}
                 </div>
               </article>
             </div>
@@ -130,6 +135,7 @@ export default function WillpowerSection() {
                       <span key={text} className={i === state ? "show" : undefined}>{text}</span>
                     ))}
                   </p>
+                  <p className="hl-hint">{card.hint}</p>
                   <svg className="hl-graph" viewBox="0 0 200 72" preserveAspectRatio="none" role="img">
                     <title>{card.graph[state]}</title>
                     <path className="area" d={`${card.line(mix)} V68 H0 Z`} />

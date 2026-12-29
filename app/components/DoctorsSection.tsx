@@ -217,11 +217,8 @@ export default function DoctorsSection() {
 
           <div className="dr-book">
             <div className="dr-find" data-reveal="group">
-              <p className="dr-live">
-                <i aria-hidden="true" />
-                {t.common.videoAllStates}
-              </p>
-              <label htmlFor="dr-state">{fill(t.doctors.canSee, { name: lastName(doc.name) })}</label>
+              <label htmlFor="dr-state">{t.doctors.findTitle}</label>
+              <p className="dr-help">{t.doctors.findHelp}</p>
               <StatePicker value={state} onPick={setState} />
               <div role="status">
                 {state && seesState && (
@@ -247,12 +244,20 @@ export default function DoctorsSection() {
                 )}
               </div>
 
-              <Cta href={ONBOARD_URL} className="dr-go">
-                {t.doctors.book}
-              </Cta>
+              <div className="dr-next">
+                <h4>{t.doctors.nextTitle}</h4>
+                <ol>
+                  {t.doctors.nextSteps.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ol>
+              </div>
               <a href={PHONE.href} className="dr-call">
                 {fill(t.doctors.call, { phone: PHONE.text })}
               </a>
+              <Cta href={ONBOARD_URL} className="dr-go">
+                {t.doctors.book}
+              </Cta>
             </div>
           </div>
         </div>

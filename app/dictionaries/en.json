@@ -103,11 +103,13 @@
     }
   },
   "willpower": {
+    "hungerHint": "Higher line = more hunger",
+    "fullHint": "Higher line = feeling fuller",
+    "stepsProblem": ["You eat a meal","Your “I’m full” message is weak or fades fast","You feel hungry again soon"],
+    "stepsSolution": ["You eat a meal","Treatment acts like GLP-1, so the message can last longer","You may stay full longer and feel less hungry"],
     "title": "Willpower was never the problem.",
     "accent": "Your hormones were.",
-    "sub": "Let’s break the cycle.",
-    "on": "GLP-1 is the hormone that tells you you’re full. Treatment can help that message last longer.",
-    "off": "After you eat, your body should tell you that you’re full. When that message is weak or fades fast, hunger comes back soon.",
+    "sub": "Hormones are your body’s messengers. One of them, GLP-1, tells you that you’re full.",
     "label": "GLP-1 guided care",
     "message1": "A quieter hunger.",
     "message2": "A healthier you.",
@@ -115,10 +117,10 @@
     "full": "I’m full",
     "hungerSignal": "Hunger signal",
     "fullSignal": "Fullness signal",
-    "quiet": "Quiet",
-    "loud": "Loud",
-    "strong": "Strong",
-    "faint": "Faint",
+    "quiet": "Calmer",
+    "loud": "Often",
+    "strong": "Longer",
+    "faint": "Short",
     "altHero": "A table with healthy food being shared",
     "altHungry": "A fresh, nutritious meal",
     "altFull": "A finished meal on a calm table",
@@ -129,8 +131,8 @@
     "fullFaint": "Fullness fades soon after you eat.",
     "fullStrong": "You may feel satisfied sooner, and for longer.",
     "toggleLabel": "Choose what to show",
-    "problem": "The problem",
-    "solution": "The solution",
+    "problem": "Without treatment",
+    "solution": "With treatment",
     "morning": "Morning",
     "noon": "Noon",
     "night": "Night",
@@ -140,7 +142,7 @@
     "hungerGraphSolution": "Illustration: with treatment, hunger peaks are lower than the dotted line without care",
     "fullGraphProblem": "Illustration: fullness drops quickly after a meal",
     "fullGraphSolution": "Illustration: with treatment, fullness stays high for longer than the dotted line without care",
-    "dotted": "Dotted line: without care."
+    "dotted": "Dotted line: without treatment."
   },
   "benefits": {
     "label": "Benefits",
@@ -334,15 +336,18 @@
         "plain": "Anesthesia, weight management and metabolism"
       }
     ],
-    "canSee": "Can Dr. {name} see you?",
-    "chooseState": "Search your state",
-    "yes": "Dr. {name} lists a license in {state}.",
-    "otherDoctors": "Dr. {name} does not list {state}. These doctors do:",
-    "noneListed": "None of these five doctors lists {state}. Call us to ask who can see you:",
+    "nextTitle": "What happens next",
+    "nextSteps": ["Answer a few health questions","See a doctor by video or phone","If you qualify, follow up from home"],
+    "findTitle": "Check your state",
+    "findHelp": "See which doctor can treat you where you live.",
+    "chooseState": "Choose your state",
+    "yes": "Good news: Dr. {name} is licensed in {state}.",
+    "otherDoctors": "Dr. {name} is not listed for {state}. Choose one of these doctors:",
+    "noneListed": "None of these five doctors is listed for {state}. Call us to ask who can see you:",
     "experience": "{years}+ years experience",
     "education": "Education",
     "statStates": "states licensed",
-    "call": "or call {phone}",
+    "call": "Prefer to talk? Call {phone}",
     "book": "Book my visit",
     "portrait": "Portrait of Dr. {name}",
     "previous": "Previous doctor",
@@ -523,12 +528,8 @@
       "privacy": "A preview only. Nothing you tap is saved or sent.",
       "steps": [
         {
-          "q": "How would you like to see a doctor?",
-          "options": [
-            "Video call",
-            "Phone call",
-            "Either is fine"
-          ]
+          "q": "How much would you like to lose?",
+          "options": ["10–20 lbs","20–50 lbs","50+ lbs","Not sure"]
         }
       ],
       "doneTitle": "That was the easy part.",
